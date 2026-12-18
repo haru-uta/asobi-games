@@ -420,6 +420,50 @@ html.touchdev .pcnote{display:block;font-family:var(--font-body);font-weight:700
   .big.red,.big.bl,.big.green{-webkit-text-stroke:4px var(--frame)} .rt td:first-child{-webkit-text-stroke:3px var(--frame)}}
 .padf{outline:4px solid #ffd54a!important;outline-offset:3px;box-shadow:0 0 0 8px rgba(255,213,74,.35)!important}
 #unlockToast{position:fixed;z-index:60;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:grid;gap:8px;pointer-events:none}#unlockToast .ut{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#fff6d6,#ffd75a);color:#15223c;border:4px solid #15223c;border-radius:16px;padding:8px 18px 8px 8px;box-shadow:0 6px 0 #15223c,0 10px 30px rgba(0,0,0,.35);font-family:'Mochiy Pop One',sans-serif}#unlockToast img{width:64px;height:64px;border-radius:12px;border:3px solid #15223c;object-fit:cover}#unlockToast small{display:block;font-size:13px}#unlockToast b{font-size:clamp(18px,2.4vw,26px)}#unlockToast.go{animation:utIn .5s cubic-bezier(.2,1.5,.4,1) both}@keyframes utIn{from{transform:translate(-50%,-140%)}to{transform:translate(-50%,0)}}.card.locked .pic{position:relative}.card.locked .pic img{filter:grayscale(1) brightness(.32) contrast(1.6) blur(2.5px)}.card.locked .pic::after{content:'？';position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(34px,5vw,60px) 'Mochiy Pop One',sans-serif;color:#fffaf0;text-shadow:0 3px 0 #15223c,0 0 12px rgba(0,0,0,.6)}.card.locked .stat{visibility:hidden}.card.locked .kd{font-size:12px;line-height:1.35}.card.locked{background:linear-gradient(180deg,#d9dde6,#b9bfcc)!important}
+
+/* iPad landscape readability and consistent press feedback */
+#title .menu{gap:16px;width:100vw;max-width:100vw;padding-inline:66px;box-sizing:border-box}
+#title .menu .big{flex:0 0 250px;width:250px;max-width:250px;min-height:76px;box-sizing:border-box;padding:13px 12px;font-size:24px;white-space:nowrap}
+#title .menu .pcnote{display:none!important}
+#sndBtn{width:96px;height:48px;min-width:96px;min-height:48px;box-sizing:border-box;padding:0;font-size:22px;line-height:1;border-radius:12px}
+#sndBtn[aria-pressed="true"]{background:linear-gradient(180deg,#8ecbff,#2f86e8 60%,#1c62c0);color:#fffaf0}
+#sndBtn[aria-pressed="false"]{background:linear-gradient(180deg,#f0f2f5,#b9bfcc);color:#15223c}
+.cards{gap:16px}
+.card{min-width:150px;min-height:190px;box-sizing:border-box}
+.card .nm{font-size:24px;line-height:1.25;white-space:nowrap}
+.card .kd,.card .tr{font-size:18px;line-height:1.35}
+.stat{font-size:14px;gap:3px 7px}
+.stat i{height:9px}
+.card.p1,.card.p2{border:6px solid #ffd21f;outline:none;box-shadow:0 0 0 3px #15223c,0 0 0 8px rgba(255,210,31,.55),0 6px 0 #15223c}
+.tag.ok::after{content:" \3053\308c\306b\3059\308b"}
+.card.locked .pic::after{content:"\FF1F"}
+.card.locked .nm{font-size:0}
+.card.locked .nm::after{content:"\FF1F";font-size:24px}
+.card.locked .kd{font-size:0}
+.card.locked .kd::after{content:"\3042\3068\3067 \3042\305D\3079\308B";font-size:16px}
+.selbar .big{min-height:64px;min-width:180px;padding:14px 24px;font-size:26px;white-space:nowrap}
+#selGo{min-width:220px}
+#selGo:disabled{filter:grayscale(1) brightness(.85)}
+.hp .lap{font-size:30px;min-width:220px;padding:8px 14px;background:rgba(15,28,54,.82);border:3px solid rgba(255,250,240,.65);border-radius:14px;box-sizing:border-box;text-shadow:0 2px 0 #000}
+.hp .lap small{font-size:24px}
+.hp .place{font-size:clamp(54px,9vw,110px);padding:8px 18px 12px;background:rgba(15,28,54,.82);border:3px solid rgba(255,250,240,.65);border-radius:16px;box-sizing:border-box}
+.hp .spd{font-size:26px;padding:7px 12px;background:rgba(15,28,54,.82);border:3px solid rgba(255,250,240,.65);border-radius:12px;box-sizing:border-box}
+.rt{font-size:20px}
+.rt th{font-size:16px;padding:6px 8px}
+.rt tr{height:52px}
+.rt td{padding:10px 8px}
+.rt td:first-child{font-size:24px}
+.rt .face{width:36px;height:36px}
+.rt tr.me{font-weight:800;box-shadow:inset 8px 0 #ffc832,inset 0 0 0 3px #d99b00}
+.rt tr.me td{font-size:22px}
+.badge{font-size:16px;padding:3px 9px}
+button{transition:transform 120ms ease,filter 120ms ease,box-shadow 120ms ease}
+button:active:not([disabled]){transform:scale(.96)!important;filter:brightness(.9)!important}
+#touch .tbtn.on{transform:scale(.96)!important;filter:brightness(.9)}
+#touch .td,#touch .ti{width:180px;height:120px;border-radius:28px}
+#touch .td svg{width:54px;height:54px}
+#touch .ti svg.bx{width:48px;height:48px}
+#intro .th{font-size:32px}
 </style>
 
 <canvas id="gl"></canvas>
@@ -442,7 +486,7 @@ html.touchdev .pcnote{display:block;font-family:var(--font-body);font-weight:700
   </svg>
   <p class="rot1">横にしてね</p><p class="rot2">スマホを よこむきに すると<br>あそべるよ</p>
 </div>
-<button id="sndBtn" type="button" aria-pressed="true">♪ 音 ON</button>
+<button id="sndBtn" type="button" aria-pressed="false">&#9834; &#38899; OFF</button>
 <button id="pauseBtn" type="button" hidden>Ⅱ 一時停止</button>
 
 <section id="title" class="screen">
@@ -1568,7 +1612,7 @@ function burstStars(x,y,z,n){for(let k=0;k<n;k++){const a=Math.random()*6.28,e=r
   for(let k=0;k<6;k++)spawn(x,y,z,rand(-3,3),rand(1,3),rand(-3,3),'#ffffff',rand(2.4,3.4),.5,0,{tex:1,grow:1.4,a:.7,drag:2})}
 
 // ================= sound
-const SND={ctx:null,on:true,master:null,music:null,engines:[]};
+const SND={ctx:null,on:false,master:null,music:null,engines:[]};
 function audioInit(){
   if(SND.ctx)return;try{SND.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   const c=SND.ctx;SND.master=c.createGain();SND.master.gain.value=SND.on?.9:0;SND.master.connect(c.destination);
@@ -1671,8 +1715,9 @@ function engineSet(i,speed,on){const c=SND.ctx;if(!c)return;let e=SND.engines[i]
     o.connect(f);o2.connect(f);f.connect(g);g.connect(SND.master);o.start();o2.start();e=SND.engines[i]={o,o2,g}}
   const t=c.currentTime;e.o.frequency.setTargetAtTime(55+speed*1.5,t,.05);e.o2.frequency.setTargetAtTime(56.5+speed*1.52,t,.05);e.g.gain.setTargetAtTime(on?.028:0,t,.1)}
 function enginesOff(){engineSet(0,0,false);engineSet(1,0,false)}
-function setSound(on){SND.on=on;const b=$('#sndBtn');b.textContent=on?'♪ 音 ON':'♪ 音 OFF';b.setAttribute('aria-pressed',on);if(SND.master)SND.master.gain.value=on?.9:0;try{localStorage.setItem('schnaSnd',on?'1':'0')}catch(e){}}
+function setSound(on){SND.on=on;const b=$('#sndBtn');b.textContent=on?'\u266a \u97f3 ON':'\u266a \u97f3 OFF';b.setAttribute('aria-pressed',on);if(SND.master)SND.master.gain.value=on?.9:0;try{localStorage.setItem('schnaSnd',on?'1':'0')}catch(e){}}
 
+setSound(false);
 // ================= input
 const keys={};
 addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&G.state!=='menu')e.preventDefault();
@@ -2356,7 +2401,7 @@ document.querySelectorAll('.chip[data-diff]').forEach(c=>c.onclick=()=>{cpuDiff=
 document.querySelectorAll('.qchip').forEach(c=>c.onclick=()=>{setQuality(c.dataset.q,true);Q.checked=true});
 document.querySelectorAll('[data-pl]').forEach(c=>c.onclick=()=>{setPadLayout(c.dataset.pl);sfx('tick')});setPadLayout(PADL.mode);
 $('#itemList').innerHTML=Object.values(ITEMS).map(i=>`<span class="ic">${i.icon}</span><span><b>${i.name}</b>　${i.desc}</span>`).join('');
-try{const s=localStorage.getItem('schnaSnd');if(s==='0')setSound(false);const d=localStorage.getItem('schnaDiff');if(d!=null){cpuDiff=+d;document.querySelectorAll('.chip[data-diff]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.diff===d))}}catch(e){}
+try{const s=localStorage.getItem('schnaSnd');if(s==='1')setSound(true);const d=localStorage.getItem('schnaDiff');if(d!=null){cpuDiff=+d;document.querySelectorAll('.chip[data-diff]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.diff===d))}}catch(e){}
 if(KEYART.startsWith('data:'))$('#title').style.backgroundImage=`url(${KEYART})`;
 makePortraits();
 let ql='high';try{const v=localStorage.getItem('schnaQ');if(v){ql=v;Q.checked=true}}catch(e){}setQuality(ql,false);
