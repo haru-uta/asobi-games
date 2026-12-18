@@ -498,6 +498,80 @@ button:active:not([disabled]){transform:scale(.96)!important;filter:brightness(.
 .rt tr.me td{padding:13px 8px;font-size:22px;border-top:3px solid #d99b00;border-bottom:3px solid #d99b00}
 @media (max-width:1000px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:620px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ===== touch race readability pass (round 3) =====
+body.touchui .hp .place{
+  top:auto;
+  right:max(18px,env(safe-area-inset-right,0px));
+  bottom:calc(146px + env(safe-area-inset-bottom,0px));
+  min-width:150px;
+  text-align:center;
+  font-size:clamp(54px,9vw,110px);
+  padding:8px 18px 12px;
+  background:rgba(15,28,54,.9);
+  border:4px solid rgba(255,250,240,.9);
+  border-radius:16px;
+  box-shadow:0 6px 0 rgba(10,20,40,.65),inset 0 2px 0 rgba(255,255,255,.18);
+  box-sizing:border-box;
+}
+#intro .s.th{
+  display:block;
+  width:fit-content;
+  max-width:min(92vw,1100px);
+  margin:10px auto 0;
+  padding:12px 24px;
+  color:#fffaf0;
+  background:rgba(15,28,54,.88);
+  border:3px solid rgba(255,250,240,.82);
+  border-radius:16px;
+  font-size:clamp(18px,2.2vw,32px);
+  line-height:1.25;
+  -webkit-text-stroke:0;
+  text-shadow:0 2px 0 rgba(0,0,0,.45);
+  box-sizing:border-box;
+}
+#stick .ring{
+  border-width:5px;
+  border-color:rgba(255,250,240,.98);
+  background:radial-gradient(circle,rgba(255,255,255,.2) 0,rgba(15,28,54,.55) 30%,rgba(15,28,54,.78) 72%);
+  box-shadow:0 0 0 4px rgba(21,34,60,.82),inset 0 0 10px rgba(255,255,255,.22);
+}
+#stick .ring::before{border-width:3px;border-color:rgba(255,250,240,.78)}
+#stick .ring::after{border-width:4px;border-color:rgba(255,250,240,.86);box-shadow:inset 0 0 10px rgba(255,255,255,.3)}
+#stick .knob{
+  left:calc(var(--R)*-.5556);
+  top:calc(var(--R)*-.5556);
+  width:calc(var(--R)*1.1112);
+  height:calc(var(--R)*1.1112);
+  border-width:5px;
+  box-shadow:inset 0 5px 0 rgba(255,255,255,.5),inset 0 -6px 0 rgba(0,0,0,.24),0 6px 0 rgba(21,34,60,.7);
+}
+#touch .tbtn{
+  border-width:5px;
+  border-color:rgba(255,250,240,.98);
+  background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.28) 0,rgba(15,28,54,.78) 60%,rgba(15,28,54,.92) 100%);
+  box-shadow:0 0 0 4px rgba(21,34,60,.82),0 7px 0 rgba(21,34,60,.7),inset 0 2px 0 rgba(255,255,255,.28);
+  text-shadow:0 2px 0 rgba(0,0,0,.55);
+}
+#touch .ti.has{border-color:var(--sun);background:radial-gradient(circle at 50% 28%,rgba(255,248,190,.72) 0,rgba(255,190,40,.72) 68%,rgba(176,106,0,.78) 100%)}
+#count{font-size:clamp(120px,22vw,260px);-webkit-text-stroke:12px var(--ink)}
+#title #b1p,#title #b2p,#selGo,#pResume,#pRetry,#resBtns .big:first-child,#podAgain{
+  background:linear-gradient(180deg,#8ce68f,#33ad4a 55%,#1f8a37);
+  color:#fffaf0;
+  -webkit-text-stroke:5px var(--frame);
+  paint-order:stroke fill;
+  text-shadow:0 3px 0 var(--frame);
+}
+#modeBack,#selBack,#courseBack,#gBack,#howBack,#crashBack,#pQuit,#resBtns .big:not(:first-child),#podTitleBtn{
+  background:linear-gradient(180deg,#fff,#efe8d8);
+  color:var(--ink);
+  -webkit-text-stroke:0;
+  text-shadow:none;
+}
+#title .menu .big,.selbar .big,.btnrow .big{min-width:160px;min-height:72px;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:520px){
+  #count{font-size:clamp(120px,28vh,180px);-webkit-text-stroke:9px var(--ink)}
+  #intro .s.th{font-size:clamp(18px,4.4vh,26px);padding:9px 18px}
+}
 </style>
 
 <canvas id="gl"></canvas>
@@ -1773,7 +1847,7 @@ function goFull(){if(!touchDev)return;try{const d=document.documentElement,rq=d.
 // floating arcade stick: appears where the left thumb lands, knob follows the finger
 const STK={id:null,ox:0,oy:0,R:54,sx:0,sy:0,steer:0};
 const zone=$('#stickZone'),stickEl=$('#stick'),knob=stickEl.querySelector('.knob'),dirEl=stickEl.querySelector('.dir'),tItem=document.querySelector('#touch .ti'),tItemIc=$('#tItemIc'),tDrift=document.querySelector('#touch .td');
-function stickSize(){const R=STK.R=clamp(VIH()*.14,40,60);stickEl.style.setProperty('--R',R+'px');return R}
+function stickSize(){const R=STK.R=clamp(VIH()*.182,52,78);stickEl.style.setProperty('--R',R+'px');return R}
 function stickGhost(){const r=zone.getBoundingClientRect(),R=stickSize();stickEl.classList.add('ghost');stickEl.classList.remove('brk');
   stickEl.style.transform=`translate(${Math.round(28+R*1.25)}px,${Math.round(r.height-30-R*1.25)}px)`;knob.style.transform='';dirEl.style.background=''}
 function stickSet(cx,cy){const r=zone.getBoundingClientRect(),R=STK.R;let dx=cx-r.left-STK.ox,dy=cy-r.top-STK.oy,d=Math.hypot(dx,dy);

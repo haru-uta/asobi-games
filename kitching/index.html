@@ -607,7 +607,24 @@ button.asobi-pressed,#mission.asobi-pressed,.actb.asobi-pressed,.ing.asobi-press
 }
 #title button.asobi-pressed{transform:translateX(-50%) scale(.96)}
 #tchoice button.asobi-pressed{transform:scale(.96)}
-</style>
+@media (min-width:900px) and (min-height:700px){
+  #btns{right:32px;top:24px;width:min(580px,calc(100vw - 64px));display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));gap:14px;align-items:stretch}
+  #btns button{min-width:0;width:100%;min-height:72px;height:72px;padding:10px 8px;font-size:20px}
+  #btnMemo{order:1}#btnHint{order:2}#btnShop{order:3}#btnDev{order:4}#btnSound{order:5}
+  #btns button:focus-visible,#btns button.asobi-pressed{background:#D8B98E;color:#3F2C21;outline:4px solid #FFF;outline-offset:2px}
+  #mission{width:min(520px,calc(100vw - 64px));max-width:520px;height:52px;min-height:52px;padding:0 16px;box-sizing:border-box;background:#FFF7E8;color:#5B4035;border:3px solid #8B634E;border-radius:14px;box-shadow:0 4px 0 rgba(80,50,30,.2);font-size:20px;line-height:1.2}
+  #mission .mtag{font-size:18px;background:#6B4A3A;color:#FFF7E8}
+  #btnOpen{right:32px;bottom:calc(112px + env(safe-area-inset-bottom,0px));width:180px;height:56px;min-height:56px;padding:0;border-radius:16px;background:#E8DCCB;color:#5B4035;border:3px solid #9B7E65;box-shadow:0 4px 0 rgba(80,50,30,.18);font-size:20px;line-height:1.2}
+  #act{right:32px;bottom:calc(32px + env(safe-area-inset-bottom,0px));width:220px;min-width:220px;height:68px;min-height:68px;padding:0 18px;border-radius:18px;background:#CDBFAE;color:#5B4035;box-shadow:0 5px 0 rgba(80,50,30,.24);font-size:24px;line-height:1.2}
+  #act.ready{background:#3F7A45;color:#FFF;border:3px solid #315F36;animation:asobi-ready 1.1s ease-in-out infinite alternate}
+  #hud *{font-size:18px}#hud #money{font-size:28px;line-height:1.25}#hud #btns button{font-size:20px}#hud #act{font-size:24px}#hud #btnOpen{font-size:20px}
+  #modal,.panel,.panel *{font-size:18px}
+  #title #tbtn{left:50%;bottom:64px;width:520px;max-width:calc(100vw - 64px);height:108px;min-height:68px;font-size:32px}
+}
+@media (min-width:900px) and (min-height:700px){
+  #title #tbtn:active,#title #tbtn.asobi-pressed{transform:translateX(-50%) translateY(4px) scale(.96);filter:brightness(.84)}
+  #btns button:active,#btns button.asobi-pressed,#btnOpen:active,#btnOpen.asobi-pressed,#act:active,#act.asobi-pressed{transform:translateY(4px) scale(.95);filter:brightness(.84);box-shadow:0 1px 0 rgba(80,50,30,.3);transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}
+  #act.ready:active,#act.ready.asobi-pressed{animation:none}</style>
 </head>
 <body>
 <canvas id="c"></canvas>
