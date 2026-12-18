@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NS = 'http://www.w3.org/2000/svg';
-const GC = ['', 'var(--g1)', 'var(--g2)', 'var(--g3)', 'var(--g4)', 'var(--g5)', 'var(--g6)'];
+const GC = ['', 'var(--g1)', 'var(--g2)', 'var(--g3)', 'var(--g4)', 'var(--g5)', 'var(--g6)', 'var(--g7)', 'var(--g8)'];
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -13,7 +13,8 @@ const KEY = 'kanjiPita.v1';
 const fresh = () => ({ set: { grade: 1, range: 'only', n: 5, tm: 'A', sound: true, bgm: true, timer: false, tol: 'easy', voice: true, calm: false, twist: true }, kj: {}, miss: {}, recent: [], days: {}, total: { q: 0, ok: 0 }, byg: {}, bym: {}, stamps: 0, pt: 0, wear: { head: '', face: '', neck: '', back: '' }, stage: -1, bonusDay: '', gkSeen: 0 });
 const QNS = [5, 10, 20, 30]; // 1回の もんだい数
 const TMS = [['A', 'えらぶ', '2つの もんから 正しい かんじを えらんで、'], ['C', 'よむ', '2つの もんから 正しい よみかたを えらんで、'], ['B', 'かく', 'かんじを かくと もんが ひらく。'], ['M', 'まぜる', 'えらぶ・よむ・かくが まざって 出る。']]; // トロッコの あそびかた
-const KYU = g => 11 - g; // 漢字検定の級。10〜5級の対象の漢字は 1〜6年の配当漢字と同じ（80・240・440・642・835・1026字）
+const KYU = g => 11 - g; // 漢字検定の級。10〜5級の対象の漢字は 1〜6年の配当漢字と同じ（80・240・440・642・835・1026字）。4級=7・3級=8 は協会の級別漢字表（2020年2月発表）の313字・284字
+const GS = [1, 2, 3, 4, 5, 6, 7, 8], GN = g => g <= 6 ? g + '年' : KYU(g) + '級'; // 学年（7・8 は中学の字）と その短い呼び名
 let S = fresh();
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 try {
@@ -35,10 +36,10 @@ try {
       if (typeof o.bonusDay === 'string') f.bonusDay = o.bonusDay;
       if (isObj(o.wear)) for (const k of Object.keys(f.wear)) if (typeof o.wear[k] === 'string') f.wear[k] = o.wear[k];
       if (isObj(o.set)) for (const k of Object.keys(f.set)) if (typeof o.set[k] === typeof f.set[k]) f.set[k] = o.set[k];
-      if (![1, 2, 3, 4, 5, 6].includes(f.set.grade)) f.set.grade = 1;
+      if (!GS.includes(f.set.grade)) f.set.grade = 1;
       if (!QNS.includes(f.set.n)) f.set.n = 5;
       if (!TMS.some(t => t[0] === f.set.tm)) f.set.tm = 'A';
-      for (const [w, v] of Object.entries(f.miss)) if (!isObj(v) || ![1, 2, 3, 4, 5, 6].includes(v.g) || !['A', 'B', 'C'].includes(v.m)) delete f.miss[w];
+      for (const [w, v] of Object.entries(f.miss)) if (!isObj(v) || !GS.includes(v.g) || !['A', 'B', 'C'].includes(v.m)) delete f.miss[w];
       S = f;
     }
   }
@@ -341,11 +342,11 @@ $('#goSet').addEventListener('click', async () => { audio(); SFX.tap(); renderSe
 
 /* ---------- 学年と遊び方 ---------- */
 /* 意味が重い字などで、問題に出さない字。図鑑には のせるが、あつめた数・トロフィーの合計には入れない（学年の字数 80・160・200・202・193・191 から引いてある） */
-const NOQ = '死酒兵墓殺犯罪貧亡', GTOT = [0, 80, 160, 198, 201, 188, 190];
+const NOQ = '死酒兵墓殺犯罪貧亡', GTOT = [0, 80, 160, 198, 201, 188, 190, 294, 253]; // 7・8 は言葉に出る字だけ（q:0 の字は数えない。check_data.py が照合）
 function gotInGrade(g) { if (!D.kanji) return 0; let n = 0; for (const [c, v] of Object.entries(S.kj)) if (D.kanji[c] && D.kanji[c].g === g && !NOQ.includes(c) && (v.a || 0) + (v.c || 0) + (v.b || 0) > 0) n++; return n; }
 async function renderPick() {
   await need([], false).catch(() => {});
-  $('#grades').innerHTML = [1, 2, 3, 4, 5, 6].map(g => { const got = gotInGrade(g), t = metInGrade(g); return `<button class="gcard${S.set.grade === g ? ' sel' : ''}" data-g="${g}"><span class="num" style="background:${GC[g]}">${KYU(g)}</span><span class="nm">${KYU(g)}級</span><span class="gn">${g}年生の かんじ</span><span class="meter"><i style="width:${got / GTOT[g] * 100}%;background:${GC[g]}"></i>${t ? `<i class="mt" style="width:${(got + t) / GTOT[g] * 100}%;background:${GC[g]}"></i>` : ''}</span><span class="cnt">${got} / ${GTOT[g]}字${t ? `<br>であった ${t}字` : ''}</span></button>`; }).join('');
+  $('#grades').innerHTML = GS.map(g => { const got = gotInGrade(g), t = metInGrade(g); return `<button class="gcard${S.set.grade === g ? ' sel' : ''}" data-g="${g}"><span class="num" style="background:${GC[g]}">${KYU(g)}</span><span class="nm">${KYU(g)}級</span><span class="gn">${g <= 6 ? g + '年生の' : 'ちゅうがくの'} かんじ</span><span class="meter"><i style="width:${got / GTOT[g] * 100}%;background:${GC[g]}"></i>${t ? `<i class="mt" style="width:${(got + t) / GTOT[g] * 100}%;background:${GC[g]}"></i>` : ''}</span><span class="cnt">${got} / ${GTOT[g]}字${t ? `<br>であった ${t}字` : ''}</span></button>`; }).join('');
   PG.pickTrophies();
   $$('#rangeSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === S.set.range));
   $('#rangeSeg').style.display = $('#rangeLbl').style.display = S.set.grade === 1 ? 'none' : '';
@@ -378,7 +379,7 @@ function blankPos(w, mode) {
 const twinPos = w => Object.keys(w.a || {}).filter(i => w.z && w.z[i] > 0).map(Number); // まぎらわしい字がある所（w.z: 頭から何個が まぎらわしいか）
 function okFor(w, mode) { if (mode === 'T') return !!w.a && twinPos(w).length > 0; if (mode === 'A') return w.a && Object.keys(w.a).length > 0; if (mode === 'C') return !!(w.c && w.c.length === 3 && !w.amb); return true; }
 function pickWords(mode, n) {
-  const G = S.set.grade, gs = S.set.range === 'upto' && G > 1 ? [1, 2, 3, 4, 5, 6].filter(g => g <= G) : [G];
+  const G = S.set.grade, gs = S.set.range === 'upto' && G > 1 ? GS.filter(g => g <= G) : [G];
   const recent = new Set(S.recent.slice(-60));
   const cand = [];
   for (const g of gs) for (const w of D.words[g]) {
@@ -414,7 +415,7 @@ async function start(mode) {
     }
     save();
   } else {
-    const gs = S.set.range === 'upto' && G > 1 ? [1, 2, 3, 4, 5, 6].filter(g => g <= G) : [G];
+    const gs = S.set.range === 'upto' && G > 1 ? GS.filter(g => g <= G) : [G];
     await need(gs, mode === 'B');
     qs = pickWords(mode, n);
   }
@@ -642,7 +643,7 @@ const TR = (() => {
   }
   async function start() {
     const my = ++tok, late = () => my !== tok; // 読みこみ中に ほかの画面へ うつったら、ここから先は 何もしない
-    const G = S.set.grade, gs = S.set.range === 'upto' && G > 1 ? [1, 2, 3, 4, 5, 6].filter(g => g <= G) : [G];
+    const G = S.set.grade, gs = S.set.range === 'upto' && G > 1 ? GS.filter(g => g <= G) : [G];
     getJSON('data/trolley.json').catch(() => {}); for (const g of gs) getJSON(`data/strokes_g${g}.json`).catch(() => {}); // 立体の画面と 書き順は 待たずに 先に取りはじめる
     const tm = S.set.tm, kinds = tm === 'M' ? shuffle(['A', 'A', 'C', 'C']) : Array(N5).fill(tm); if (tm === 'M') kinds.splice(1 + Math.floor(Math.random() * 4), 0, 'B'); // まぜる: えらぶ2・よむ2・かく1（かくは 2〜5もん目）
     await need(gs, kinds.includes('B')); if (late()) return;
@@ -870,10 +871,10 @@ let zGrade = 1, zTok = 0;
 const starsOf = c => { const v = S.kj[c]; if (!v) return 0; return ((v.a || 0) + (v.c || 0) > 0 ? 1 : 0) + ((v.b || 0) > 0 ? 1 : 0) + ((v.bp || 0) > 0 ? 1 : 0); };
 function renderZukan() {
   zTok++;
-  $('#zSeg').innerHTML = [1, 2, 3, 4, 5, 6].map(g => `<button data-g="${g}" class="${g === zGrade ? 'on' : ''}">${g}年</button>`).join('');
-  const list = Object.entries(D.kanji).filter(([, v]) => v.g === zGrade).map(([c]) => c);
+  $('#zSeg').innerHTML = GS.map(g => `<button data-g="${g}" class="${g === zGrade ? 'on' : ''}">${GN(g)}</button>`).join('');
+  const list = Object.entries(D.kanji).filter(([, v]) => v.g === zGrade && v.q !== 0).map(([c]) => c); // q:0＝どの言葉にも出ない字（4級・3級）
   const all = list.filter(c => !NOQ.includes(c)).length, got = gotInGrade(zGrade), met = metInGrade(zGrade);
-  $('#zInfo').innerHTML = `もんだいに でる ${zGrade}年生の ${all}字のうち <b>${got}字</b> あつめたよ${met ? `（ほかに トロッコで <b>${met}字</b> であったよ）` : ''}<span class="meter" style="display:block;height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:${got / all * 100}%;background:${GC[zGrade]}"></i></span>`;
+  $('#zInfo').innerHTML = `もんだいに でる ${zGrade <= 6 ? zGrade + '年生' : KYU(zGrade) + '級'}の ${all}字のうち <b>${got}字</b> あつめたよ${met ? `（ほかに トロッコで <b>${met}字</b> であったよ）` : ''}<span class="meter" style="display:block;height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:${got / all * 100}%;background:${GC[zGrade]}"></i></span>`;
   $('#zGrid').innerHTML = list.map(c => { const s = starsOf(c); return `<button class="z s${s}${!s && S.kj[c] && S.kj[c].t ? ' met' : ''}" data-c="${esc(c)}">${esc(c)}<i>${'★'.repeat(s)}</i></button>`; }).join('');
 }
 $('#zSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SFX.tap(); zGrade = +b.dataset.g; renderZukan(); });
@@ -881,7 +882,7 @@ $('#zGrid').addEventListener('click', async e => {
   const b = e.target.closest('.z'); if (!b) return; SFX.tap();
   const c = b.dataset.c, g = D.kanji[c].g, my = ++zTok;
   try { await need([g], true); } catch (err) { return; }
-  let full = false; const rest = Promise.all([1, 2, 3, 4, 5, 6].map(h => D.words[h] || getJSON(`data/words_g${h}.json`).then(v => { D.words[h] = v; }, () => 1))).then(a => { full = !a.includes(1); });
+  let full = false; const rest = Promise.all(GS.map(h => D.words[h] || getJSON(`data/words_g${h}.json`).then(v => { D.words[h] = v; }, () => 1))).then(a => { full = !a.includes(1); });
   await Promise.race([rest, new Promise(r => setTimeout(r, 2500))]);
   if (my !== zTok || cur !== 'zukan') return;
   const late = !full; zCard(c, g, full); if (late) rest.then(() => { if (full && my === zTok && cur === 'zukan' && $('#zModal').classList.contains('on')) zCard(c, g, true); }); // おくれて とどいたら 書きたす
@@ -897,7 +898,7 @@ function zCard(c, g, full) {
   const yomi = ks.filter(k => !(/っ$/.test(k) && ks.some(q => q !== k && q[0] === k[0])) && !(sei(k) !== k && !yo.get(k).top && ks.includes(sei(k)))).flatMap(k => { const o = yo.get(k).o; const v = okuri(o); return v.length ? v.map(x => `${k}（${x}）`) : [k]; });
   const v = S.kj[c] || {}, cnt = [['えらぶ', v.a], ['よむ', v.c], ['かく', v.b], ['トロッコ', v.t]].filter(x => x[1]).map(x => `${x[0]} ${x[1]}かい`).join('・');
   const s = starsOf(c);
-  $('#zBody').innerHTML = `<div class="zbig"><svg class="anim" id="zAnim" viewBox="0 0 109 109"></svg><div><div style="font-weight:800;font-size:18px">${g}年生で ならう（${KYU(g)}級）</div><div class="muted">${D.kanji[c].s}かく</div>${yomi.length ? `<div style="font-weight:800;font-size:17px;margin:4px 0">よみ: ${yomi.slice(0, 6).map(esc).join('・')}</div>` : ''}${cnt ? `<div class="muted" style="font-size:15px">せいかい: ${cnt}</div>` : ''}<div class="muted" style="font-size:13px">★は えらぶ・よむ／かく／はなまる で ふえるよ</div><div style="color:#ffc93c;font-size:26px;letter-spacing:2px">${'★'.repeat(s)}<span style="color:var(--line)">${'★'.repeat(3 - s)}</span></div></div></div>
+  $('#zBody').innerHTML = `<div class="zbig"><svg class="anim" id="zAnim" viewBox="0 0 109 109"></svg><div><div style="font-weight:800;font-size:18px">${g <= 6 ? g + '年生' : 'ちゅうがく'}で ならう（${KYU(g)}級）</div><div class="muted">${D.kanji[c].s}かく</div>${yomi.length ? `<div style="font-weight:800;font-size:17px;margin:4px 0">よみ: ${yomi.slice(0, 6).map(esc).join('・')}</div>` : ''}${cnt ? `<div class="muted" style="font-size:15px">せいかい: ${cnt}</div>` : ''}<div class="muted" style="font-size:13px">★は えらぶ・よむ／かく／はなまる で ふえるよ</div><div style="color:#ffc93c;font-size:26px;letter-spacing:2px">${'★'.repeat(s)}<span style="color:var(--line)">${'★'.repeat(3 - s)}</span></div></div></div>
   <div class="wl">${ws.map(w => `<span${w.m ? ' class="m"' : ''}><b>${esc(w.w)}</b>${esc(w.r)}${w.m ? `<i>${esc(w.m)}</i>` : ''}</span>`).join('') || `<span class="muted">${full ? 'この かんじは、もんだいには でないよ' : 'ことばを よみこんで いるよ…'}</span>`}</div>
   <div class="row" style="margin-top:16px"><button class="btn sub" id="zAgain">かきじゅん</button><button class="btn main" id="zClose">とじる</button></div>`;
   $('#zModal').classList.add('on');
@@ -919,7 +920,7 @@ function renderCard() {
   let h = ['日', '月', '火', '水', '木', '金', '土'].map(d => `<b>${d}</b>`).join('') + '<i></i>'.repeat(first);
   for (let d = 1; d <= last; d++) { const k = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; h += `<span class="${S.days[k] ? 'on' : ''}${k === td ? ' today' : ''}">${d}</span>`; }
   $('#cal').innerHTML = h;
-  $('#gBars').innerHTML = [1, 2, 3, 4, 5, 6].map(g => { const got = gotInGrade(g); return `<div class="b"><span>${g}年</span><span class="t"><i style="width:${got / GTOT[g] * 100}%;background:${GC[g]}"></i></span><span>${got}字</span></div>`; }).join('');
+  $('#gBars').innerHTML = GS.map(g => { const got = gotInGrade(g); return `<div class="b"><span>${GN(g)}</span><span class="t"><i style="width:${got / GTOT[g] * 100}%;background:${GC[g]}"></i></span><span>${got}字</span></div>`; }).join('');
 }
 $('#calPrev').addEventListener('click', () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderCard(); });
 $('#calNext').addEventListener('click', () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderCard(); });
@@ -945,7 +946,7 @@ function renderSettings() {
   $('#report').innerHTML = `<p class="muted" style="margin:0 0 8px;line-height:1.8">最後に遊んだ日：${dates.length ? dates[dates.length - 1].replace(/-/g, '/') : 'まだありません'}<br>遊んだ日数：${dates.length}日<br>解いた問題：${S.total.q}問（1回目で正解 ${pct(S.total) ?? '－'}${pct(S.total) === null ? '' : '%'}）</p>
   <b style="font-size:15px">遊び方ごとの正答率（1回目で正解）</b><div class="bars" style="margin:6px 0 12px">${bar('選ぶ（4択）', S.bym.A, 'var(--coral)')}${bar('トロッコ（2択）', S.bym.D, '#d9822b')}${bar('書く', S.bym.B, 'var(--blue)')}${bar('読む', S.bym.C, 'var(--leaf)')}</div>
   <p class="muted" style="margin:0 0 12px;line-height:1.7">なぞって・おてほんを見て書けた：${(S.bym.N || {}).q || 0}回（正答率には入れません）<br>ヒントを使って正解：${(S.bym.H || {}).q || 0}回（正解に入れています）${TR.seen() ? `<br>さいごに のった トロッコの うごき：1秒に ${TR.seen().fps}コマ・おくれ ${TR.seen().late}%・軽くした回数 ${TR.seen().eased}${TR.seen().half ? '（30コマに固定）' : ''}・画面 ${TR.seen().w}×${TR.seen().h}` : ''}</p>
-  <b style="font-size:15px">学年ごとの正答率</b><div class="bars" style="margin:6px 0 12px">${[1, 2, 3, 4, 5, 6].map(g => bar(g + '年', S.byg[g], GC[g])).join('')}</div>
+  <b style="font-size:15px">学年ごとの正答率</b><div class="bars" style="margin:6px 0 12px">${GS.map(g => bar(GN(g), S.byg[g], GC[g])).join('')}</div>
   <b style="font-size:15px">復習待ちの言葉（${Object.keys(S.miss).length}語）</b><div class="wl">${misses.map(w => `<span>${esc(w)}</span>`).join('') || '<span class="muted">ありません</span>'}</div>`;
 }
 $('#setList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.closest('.seg').dataset.k, o = SETS.find(s => s[0] === k)[2][+b.dataset.i]; S.set[k] = o[0]; save(); SFX.tap(); if (k === 'bgm') { if (o[0]) { audio(); BGM.play('home'); BGM.wake(); } else BGM.stop(); } renderSettings(); });
@@ -996,7 +997,7 @@ const PG = (() => {
   const tierOf = g => { const got = gotInGrade(g), t = GTOT[g]; return got >= t ? 3 : got >= Math.ceil(t * TH[2]) ? 2 : got >= Math.ceil(t * TH[1]) ? 1 : 0; };
   const em = (r, cls = '') => `<svg class="em ${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#em${r}"/></svg>`;
   const itemSVG = it => `<svg class="it" viewBox="${it.vb}" aria-hidden="true"><use href="#it-${it.id}"/></svg>`;
-  const trophySVG = (g, t) => `<svg class="tr t${t}" viewBox="0 0 120 120" aria-hidden="true"><use href="#trophy" style="--trf:url(#trG${t || 2})"/><text x="60" y="109.5" text-anchor="middle" font-size="11" font-weight="900" fill="#ffe3a0">${g}年</text></svg>`;
+  const trophySVG = (g, t) => `<svg class="tr t${t}" viewBox="0 0 120 120" aria-hidden="true"><use href="#trophy" style="--trf:url(#trG${t || 2})"/><text x="60" y="109.5" text-anchor="middle" font-size="11" font-weight="900" fill="#ffe3a0">${GN(g)}</text></svg>`;
   const LOCK = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
   // 記録の中の きせかえ を たしかめる（ない物・カテゴリちがいは はずす）
@@ -1025,7 +1026,7 @@ const PG = (() => {
   }
 
   /* 1回の はじめ・1もんごと・おわり */
-  function begin() { R.pt0 = S.pt; R.pts = { ok: 0, tr: 0 }; R.tr0 = [0, 1, 2, 3, 4, 5, 6].map(g => g ? tierOf(g) : 0); }
+  function begin() { R.pt0 = S.pt; R.pts = { ok: 0, tr: 0 }; R.tr0 = [0, ...GS].map(g => g ? tierOf(g) : 0); }
   let flT = null;
   function answer(ok, m, perfect, traced) {
     if (!R.pts) begin();
@@ -1083,7 +1084,7 @@ const PG = (() => {
     for (const it of items) if (!S.wear[it.c]) S.wear[it.c] = it.id; // あいている ところは すぐ つけてみせる
     const r0 = rankOf(from), r1 = rankOf(to);
     const stages = STAGES.map((s, i) => i).filter(i => STAGES[i].r > r0 && STAGES[i].r <= r1);
-    const trophies = [1, 2, 3, 4, 5, 6].filter(g => tierOf(g) > R.tr0[g]).map(g => [g, tierOf(g)]);
+    const trophies = GS.filter(g => tierOf(g) > R.tr0[g]).map(g => [g, tierOf(g)]);
     save();
     if (r1 === r0) apply();
     return { from, to, parts, items, r0, r1, stages, trophies, got };
@@ -1112,7 +1113,7 @@ const PG = (() => {
       for (const b of (R.beat || []).slice(0, 3)) nw.push(`<span class="nw"><svg viewBox="0 0 24 24" fill="#ffc93c" stroke="#e8a400"><use href="#star"/></svg>にがてだった「${esc(b)}」を こくふく！</span>`);
       if (o.got) nw.push(`<span class="nw">${o.got.svg}${o.got.no}<br>「${o.got.name}」</span>`);
       for (const it of o.items) nw.push(`<span class="nw">${itemSVG(it)}あたらしい きせかえ「${it.n}」</span>`);
-      for (const [g, tt] of o.trophies) nw.push(`<span class="nw">${trophySVG(g, tt)}${g}年の ${TIERS[tt]}トロフィー！</span>`);
+      for (const [g, tt] of o.trophies) nw.push(`<span class="nw">${trophySVG(g, tt)}${GN(g)}の ${TIERS[tt]}トロフィー！</span>`);
       $('#rPt .ptnew').innerHTML = nw.join('');
       if (o.items.length || o.trophies.length) { SFX.chirp(); burst(24); }
     }, t + 1500);
@@ -1151,7 +1152,7 @@ const PG = (() => {
       const q = rides();
       h = `<p class="gknote">トロッコで さいごまで いくたびに、じゅんばんに 1つ もらえるよ（いま ${Math.min(q, TN)} / ${TN}こ）。</p><div class="treas">` + Array.from({ length: TN }, (_, i) => { const x = trea(i), o = i < q; return `<div class="trea${o ? '' : ' lock'}${i === q ? ' next' : ''}">${x.svg}<b>${o ? x.name : i === q ? 'つぎは これ' : '？'}</b></div>`; }).join('') + '</div>';
     } else {
-      h = '<div class="trs">' + [1, 2, 3, 4, 5, 6].map(g => {
+      h = '<div class="trs">' + GS.map(g => {
         const t = tierOf(g), got = gotInGrade(g), need = t < 3 ? Math.ceil(GTOT[g] * TH[t + 1]) - got : 0;
         return `<div class="trc t${t}">${trophySVG(g, t)}<b>${t ? TIERS[t] + 'トロフィー' : 'まだ ないよ'}</b><small>${got} / ${GTOT[g]}字</small><small class="nx">${t < 3 ? `あと ${need}字で ${TIERS[t + 1]}` : 'ぜんぶ あつめた！'}</small></div>`;
       }).join('') + '</div><p class="gknote">その学年の かんじを あつめると もらえるよ（どう 2わり・ぎん 5わり・きん ぜんぶ）。</p>';
@@ -1178,7 +1179,7 @@ const PG = (() => {
 
   /* 学年えらび・がんばりカード の トロフィー */
   function pickTrophies() { $$('#grades .gcard').forEach(b => { const t = tierOf(+b.dataset.g); if (t) b.insertAdjacentHTML('beforeend', `<span class="gtr">${trophySVG(+b.dataset.g, t)}</span>`); }); }
-  function cardTrophies() { $('#cTrophy').innerHTML = [1, 2, 3, 4, 5, 6].map(g => { const t = tierOf(g); return `<div class="trc t${t}">${trophySVG(g, t)}<small>${t ? TIERS[t] : 'まだ'}</small></div>`; }).join(''); }
+  function cardTrophies() { $('#cTrophy').innerHTML = GS.map(g => { const t = tierOf(g); return `<div class="trc t${t}">${trophySVG(g, t)}<small>${t ? TIERS[t] : 'まだ'}</small></div>`; }).join(''); }
 
   apply();
   return { apply, hud, begin, answer, round, resultHTML, reveal, renderGakuya, pickTrophies, cardTrophies, prize, ride, rides };
