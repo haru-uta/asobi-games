@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script src="../kpsave.js"></script>
@@ -653,6 +653,23 @@ button.asobi-pressed,#mission.asobi-pressed,.actb.asobi-pressed,.ing.asobi-press
   @media (prefers-reduced-motion: reduce){
     #mission,#mission.pop{animation:none}
   }
+}@media (min-width:900px) and (min-height:700px){
+  #stat{display:flex;flex-direction:column;gap:4px;font-size:20px;line-height:1.5}
+  #stat #goal{order:1;margin:0;padding:0;border-top:0;max-width:none;font-size:20px;line-height:1.5}
+  #stat #goal b{font-size:26px;line-height:1.5}
+  #stat #goal span{font-size:22px;line-height:1.5}
+  #stat #goal i{font-size:20px;line-height:1.5}
+  #stat #money{order:2;font-size:20px;line-height:1.5}
+  #stat #lv{order:3;font-size:20px;line-height:1.5}
+  #stat #day{order:4;font-size:20px;line-height:1.5}
+  #btnOpen{right:max(32px,env(safe-area-inset-right,0px));bottom:calc(112px + max(24px,env(safe-area-inset-bottom,0px)))}
+  #act{right:max(32px,env(safe-area-inset-right,0px));bottom:max(32px,env(safe-area-inset-bottom,0px))}
+  #title .tframe::after{content:"";position:absolute;left:4%;top:10%;width:78%;height:61%;z-index:1;pointer-events:none;border-radius:42px;background:rgba(255,247,232,.30)}
+  #title .tframe .tbg{z-index:0}
+  #title .tframe .titems{z-index:2}
+  #title .tframe .logo{z-index:3}
+  #title button,#hud button,#modal button,#mission,.item,.tk,.cell,.ing,.actb{min-width:52px;min-height:52px;box-sizing:border-box}
+  #stick{min-width:52px;min-height:52px}
 }</style>
 </head>
 <body>
