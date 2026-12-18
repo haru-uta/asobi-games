@@ -670,6 +670,11 @@ button.asobi-pressed,#mission.asobi-pressed,.actb.asobi-pressed,.ing.asobi-press
   #title .tframe .logo{z-index:3}
   #title button,#hud button,#modal button,#mission,.item,.tk,.cell,.ing,.actb{min-width:52px;min-height:52px;box-sizing:border-box}
   #stick{min-width:52px;min-height:52px}
+  /* 右上の5つのボタン：幅が狭いので、絵を上・字を下に並べて字がはみ出さないようにする（2026-12-19） */
+  #btns{width:min(600px,calc(100vw - 64px - 460px));min-width:520px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  #btns button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:80px;min-height:80px;padding:6px 4px;font-size:18px;line-height:1.15;overflow:hidden}
+  #hud #btns button{font-size:18px}
+  #btns button .bi{width:32px;height:32px;margin:0}
 }</style>
 </head>
 <body>
