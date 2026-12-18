@@ -671,11 +671,17 @@ const TR = (() => {
       const src = await getJSON('data/trolley.json'), bin = atob(src.b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
       page = new TextDecoder().decode(u); if (window.KPCloud && KPCloud.parts) { const p0 = page; page = await Promise.race([KPCloud.parts(p0).catch(() => p0), new Promise(r => setTimeout(() => r(p0), 10000))]); } // 立体の部品は 端末に覚えたものを使う
     } catch (e) { loading(true, 'よみこみに しっぱいしました。もういちど ひらいてね'); setTimeout(() => loading(false), 2500); throw e; }
+    // うごかなかった時に「どこで止まったか」を知らせに出すため、トロッコの画面の中の失敗を書きとめる（名前・記録は扱わない）
+    page = page.replace('<head>', () => '<head><script>window.__kpe=[];addEventListener("error",function(e){var t=e.target;__kpe.push(t&&t.src?"よめない:"+String(t.src).split("/").pop():String(e.message||"?").slice(0,80))},true);addEventListener("unhandledrejection",function(e){var r=e.reason;__kpe.push("R:"+String(r&&r.message||r).slice(0,80))})<\/script>');
     loading(false); if (late()) return;
     R = { mode: 'T', qs, i: 0, res: [], combo: 0 }; PG.begin(); show('trolley');
     const on = () => my === tok && cur === 'trolley', strokes = {}; for (const c of cs) strokes[c] = strokesOf(c);
     const broken = () => { if (!on()) return; if (R.res.length === N5) { showResult(); return; } // 5もん こたえ終わっていれば 結果へ
-      show('pick'); ask(`この きかいでは トロッコが うごきません。「${LBL[PL[S.set.tm] || 'A'][0]}」で あそぶ？`, { yes: 'あそぶ', no: 'もどる' }).then(y => { if (y) plain(); }); };
+      const why = (() => { try { // しるし: 何秒で・じゅんびが何%で・立体の表示(GL)が使えるか・外から読む部品がいくつ残ったか・最初の失敗
+        const w = frame && frame.contentWindow, e = (w && w.__kpe) || [], s = Math.round((Date.now() - opened) / 1000), ext = (page.match(/<script src="https/g) || []).length;
+        let gl = '?'; try { const c = document.createElement('canvas'); gl = c.getContext('webgl2') ? '2' : c.getContext('webgl') ? '1' : '0'; } catch (x) { gl = 'x'; }
+        return `（しるし：${s}びょう・${(w && w.__np) || 0}%・GL${gl}・そと${ext}${e.length ? '・' + e[0] : ''}）`; } catch (x) { return ''; } })();
+      show('pick'); ask(`この きかいでは トロッコが うごきません。「${LBL[PL[S.set.tm] || 'A'][0]}」で あそぶ？${why}`, { yes: 'あそぶ', no: 'もどる' }).then(y => { if (y) plain(); }); };
     clearTimeout(wait); wait = setTimeout(broken, 45000); const opened = Date.now();
     window.__trolley = {
       tm, qs: qs.map(make), strokes,
