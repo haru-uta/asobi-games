@@ -625,6 +625,67 @@ button:active:not([disabled]),#touch .tbtn.on,.card:active{
   transform:scale(.96)!important;filter:brightness(1.08)!important;
 }
 
+/* ===== あそぶ版の仕上げ（2026-12-19）：5項目の最終サイズと色 ===== */
+:root{--go:#27A84A;--back:#F4F1E8;--special:#F2B300;--deep:#18344B}
+
+/* 1. レース操作：スティック108px、右ボタン92px、端24px、間隔24px */
+#touch{--dz:108px;--iz:92px}
+#stick{--R:54px}
+#stick .ring{left:calc(var(--R)*-1);top:calc(var(--R)*-1);width:calc(var(--R)*2);height:calc(var(--R)*2)}
+#touch .tbtn{background:rgba(20,35,55,.82)!important;color:#fffaf0;border-color:#fffaf0}
+#touch .td,#touch .ti{width:92px!important;height:92px!important;min-width:92px!important;min-height:92px!important;border-radius:50%;box-sizing:border-box}
+#touch .td{right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#touch .ti{right:calc(140px + env(safe-area-inset-right,0px));bottom:calc(91px + env(safe-area-inset-bottom,0px))}
+#touch .tbtn.on{transform:scale(.92)!important;outline:3px solid #F2B300;outline-offset:0;filter:none!important;background:rgba(20,35,55,.92)!important;box-shadow:0 0 0 3px #F2B300,0 6px 0 rgba(10,20,40,.55)!important}
+#touch .ti.has{background:#F2B300!important;color:var(--deep);border-color:var(--deep)}
+/* 右の2つのボタンは112pxに戻す（92pxだと「アイテ／ム」「ドリフ／ト」と字が割れた）。字は1行に収める */
+#touch .td,#touch .ti{width:112px!important;height:112px!important;min-width:112px!important;min-height:112px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap;font-size:20px!important;line-height:1.05}
+#touch .ti{right:calc(160px + env(safe-area-inset-right,0px))!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+#touch .td svg,#touch .ti svg{width:44px!important;height:44px!important;margin:0 auto!important}
+#touch .td small{display:block;font-size:13px!important;line-height:1;margin-top:2px}
+#stick.active .ring{outline:3px solid #F2B300;outline-offset:0}
+
+/* 2. ボタンの意味を全画面で統一 */
+.big{height:60px;min-height:60px;box-sizing:border-box;background:#F4F1E8!important;color:#18344B!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+.big.green,#title #b1p,#title #b2p,#selGo,#pResume,#resBtns .big:first-child,#podAgain{background:#27A84A!important;color:#fffaf0!important}
+.big.gold,#title #bgar,#podGar,#pRetry{background:#F2B300!important;color:#18344B!important}
+#crashBack,#modeBack,#selBack,#courseBack,#gBack,#howBack,#pQuit,#resBtns .big:not(:first-child),#podTitleBtn,#bhow{background:#F4F1E8!important;color:#18344B!important}
+.selbar,.btnrow{gap:14px}
+
+/* 3. キャラ選び：読みやすい説明と選択表示 */
+#select .hint{font-size:18px;line-height:1.45}
+#select .card .kd{font-size:18px!important;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+#select .card .tr{font-size:16px!important;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+#select .card .stat{font-size:16px!important;line-height:1.25}
+#select .card.p1,#select .card.p2{border:4px solid #F2B300!important;outline:0!important;box-shadow:0 0 0 3px #18344B,0 0 0 7px rgba(242,179,0,.65),0 8px 0 #18344B!important}
+#select .card.p1::after,#select .card.p2::after{content:"\2713";width:36px;height:36px;top:-16px;right:-12px;border:3px solid #18344B;background:#F2B300;color:#18344B;font-size:24px}
+#select{scrollbar-width:auto;scrollbar-color:#18344B #d8dfe9}
+#select::-webkit-scrollbar{width:8px}
+#select::-webkit-scrollbar-thumb{background:#18344B;border-radius:8px}
+#select::-webkit-scrollbar-track{background:#d8dfe9}
+
+/* 4. レース上部：左にラップ、右に順位・地図・停止・音 */
+.hp .lap{width:140px;min-width:140px;height:56px;padding:6px 10px;box-sizing:border-box;font-size:22px;line-height:1.05}
+.hp .lap small{font-size:18px}
+.hp .place{top:calc(110px + env(safe-area-inset-top,0px));bottom:auto;right:calc(172px + env(safe-area-inset-right,0px))!important;width:96px;min-width:96px;height:64px;padding:4px 8px;box-sizing:border-box;font-size:32px;line-height:1;background:#18344B;color:#fffaf0;border:3px solid #fffaf0;border-radius:12px;text-align:center}
+.hp .place small{font-size:14px}
+.hp .place.c1,.hp .place.c2,.hp .place.c3,.hp .place.cx{color:#fffaf0!important}
+#mini{top:calc(110px + env(safe-area-inset-top,0px))!important;right:calc(24px + env(safe-area-inset-right,0px))!important;width:120px!important;height:100px!important;box-sizing:border-box;border:4px solid #fffaf0;background:#18344B}
+#sndBtn,#pauseBtn{top:calc(12px + env(safe-area-inset-top,0px));width:96px!important;min-width:96px!important;height:56px!important;min-height:56px!important;padding:0 6px!important;border-radius:12px;font-size:17px!important;background:#F2B300!important;color:#18344B!important}
+#sndBtn{right:calc(24px + env(safe-area-inset-right,0px))!important}
+#pauseBtn{right:calc(136px + env(safe-area-inset-right,0px))!important}
+
+/* 5. タイトルと結果：主要ボタン60px前後、結果表は大きく */
+#title .menu{gap:14px}
+#title .menu .big{flex:0 0 240px;width:240px;min-width:240px;max-width:240px;height:60px;min-height:60px;padding:8px 12px}
+#title #b1p{flex:0 0 280px;width:280px;min-width:280px;max-width:280px;height:64px;min-height:64px;font-size:28px}
+.result .rt tr{height:44px}
+.result .rt td{padding:8px;font-size:18px!important}
+.result .rt td:first-child{font-size:24px!important}
+.result .rt td.num{font-size:18px!important}
+.result .rt tr.me{height:44px;font-weight:800;background:#F2B300!important}
+.result .rt tr.me td{background:#F2B300!important;font-weight:800;font-size:18px!important}
+.result .btnrow .big{height:60px;min-height:60px}
 </style>
 
 <canvas id="gl"></canvas>
