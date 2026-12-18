@@ -551,33 +551,33 @@ body,button,input{word-break:keep-all;overflow-wrap:break-word;line-break:strict
     font-size:32px;line-height:1.2;letter-spacing:.08em;
   }
   #stat{
-    left:32px;top:24px;width:320px;max-width:none;
-    padding:16px 20px;border-radius:20px;
+    left:32px;top:24px;width:400px;max-width:none;
+    padding:18px 24px;border-radius:20px;
     background:rgba(255,247,232,.96);color:var(--asobi-ink);
-    font-size:18px;line-height:1.45;
+    font-size:18px;line-height:1.5;
   }
   #day,#lv{font-size:18px;color:var(--asobi-ink)}
   #money{font-size:28px;line-height:1.25}
   #goal{font-size:18px;max-width:none;line-height:1.4}
   #btns{
-    right:32px;top:24px;max-width:none;gap:12px;flex-wrap:nowrap;
+    right:32px;top:24px;max-width:none;gap:10px;flex-wrap:nowrap;
   }
   #btns button{
-    min-width:96px;min-height:64px;padding:12px 14px;
+    min-width:108px;min-height:72px;padding:12px 14px;
     border-radius:16px;background:var(--asobi-paper);color:var(--asobi-ink);
-    font-size:18px;line-height:1.2;white-space:nowrap;
+    font-size:20px;line-height:1.2;white-space:nowrap;
   }
-  #btns button .bi{width:28px;height:28px;margin-right:4px}
+  #btns button .bi{width:36px;height:36px;margin-right:5px}
   #mission{
     left:50%;top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));
-    width:420px;max-width:calc(100vw - 64px);min-height:84px;
-    padding:16px 22px;transform:translateX(-50%);
+    width:min(520px,calc(100vw - 64px));max-width:520px;min-height:84px;
+    padding:12px 14px;transform:translateX(-50%);
     background:var(--asobi-paper);color:var(--asobi-ink);
-    font-size:22px;line-height:1.4;text-align:left;
-    justify-content:center;
+    font-size:20px;line-height:1.3;text-align:left;
+    justify-content:center;flex-wrap:nowrap;white-space:nowrap;
   }
-  #mission .mtag{font-size:18px;padding:.12em .65em}
-  #mission .mic{width:2.1em;height:2.1em}
+  #mission .mtag{font-size:17px;padding:.1em .5em}
+  #mission .mic{width:1.6em;height:1.6em}
   #mission.pop{animation:asobi-mission-pop .5s}
   @keyframes asobi-mission-pop{
     0%{transform:translateX(-50%) scale(.92);filter:brightness(1)}
@@ -585,14 +585,14 @@ body,button,input{word-break:keep-all;overflow-wrap:break-word;line-break:strict
     100%{transform:translateX(-50%) scale(1);filter:brightness(1)}
   }
   #act{
-    right:32px;bottom:32px;width:240px;min-width:240px;height:88px;
-    padding:0 18px;border-radius:24px;font-size:28px;line-height:1.2;
+    right:32px;bottom:32px;width:240px;min-width:240px;height:76px;min-height:76px;
+    padding:0 18px;border-radius:18px;font-size:28px;line-height:1.2;
     background:#cdbfae;
   }
   #act.ready{background:#72a85f;animation:asobi-ready 1.1s ease-in-out infinite alternate}
   #btnOpen{
-    right:32px;bottom:calc(136px + env(safe-area-inset-bottom,0px));
-    width:180px;height:64px;padding:0;border-radius:20px;
+    right:32px;bottom:calc(120px + env(safe-area-inset-bottom,0px));
+    width:240px;height:76px;min-height:76px;padding:0;border-radius:18px;
     background:#a98667;font-size:24px;line-height:1.2;
   }
   @keyframes asobi-ready{to{transform:scale(1.035);filter:brightness(1.08)}}
