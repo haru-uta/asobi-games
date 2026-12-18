@@ -279,7 +279,7 @@ function buttons() {
     right: { x: ux(180),         y: VH - uy(84), r: ux(40) },
     jump:  { x: VW - ux(84),     y: VH - uy(84), r: ux(46) },
     throw: { x: VW - ux(200),    y: VH - uy(84), r: ux(40) },
-    sound: { x: VW - ux(44),     y: uy(40),       r: ux(28) },
+    sound: { x: VW - ux(44),     y: uy(46),       r: ux(28) },
   };
 }
 function toLogical(e) {
@@ -463,14 +463,15 @@ function selectCards() {
 }
 function clearButtons() {
   const list = [];
-  if (courseIdx + 1 < COURSES.length) list.push({ id: 'next', label: 'つぎへ ▶', color: '#FF8FB0', width: 112 });
-  list.push({ id: 'select', label: 'コースを えらぶ', color: '#6F8DA2', width: 150 }, { id: 'retry', label: 'もういちど', color: '#70B978', width: 126 });
-  const gap = ux(12), h = uy(64), widths = list.map(b => ux(b.width));
+  if (courseIdx + 1 < COURSES.length) list.push({ id: 'next', label: 'つぎへ ▶', color: '#FF8FB0', width: 126 });
+  list.push({ id: 'select', label: 'コースを えらぶ', color: '#6F8DA2', width: 160 }, { id: 'retry', label: 'もういちど', color: '#70B978', width: 144 });
+  const gap = ux(12), h = uy(83), widths = list.map(b => ux(b.width));
   const x0 = (VW - (widths.reduce((a, w) => a + w, 0) + (list.length - 1) * gap)) / 2;
-  return list.map((b, i) => ({ ...b, x: x0 + widths.slice(0, i).reduce((a, w) => a + w + gap, 0), y: VH - uy(24) - h, w: widths[i], h }));
+  const panelY = 64, panelH = 440;
+  return list.map((b, i) => ({ ...b, x: x0 + widths.slice(0, i).reduce((a, w) => a + w + gap, 0), y: panelY + panelH - uy(24) - h, w: widths[i], h }));
 }
 // 右上は「ハート → もどる → 音」。各間隔 8px、右端から 16px。
-const backButton = () => ({ x: VW - ux(176), y: uy(16), w: ux(96), h: uy(48) });
+const backButton = () => ({ x: VW - ux(176), y: uy(22), w: ux(96), h: uy(48) });
 const inRect = (p, r) => p && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
 function goSelect() { state = 'select'; musicStop(); selectT = 0; }
 function tapAnywhere(p) {
@@ -1395,7 +1396,7 @@ function drawSoundButtonStyled() {
   ctx.shadowColor = 'rgba(33,75,104,.2)'; ctx.shadowBlur = 7; ctx.shadowOffsetY = 3;
   ctx.fillStyle = pressed ? '#D5E4EE' : 'rgba(255,255,255,.96)'; ctx.strokeStyle = '#17445B'; ctx.lineWidth = ux(4);
   ctx.beginPath(); ctx.arc(0, 0, o.r, 0, 7); ctx.fill(); ctx.stroke();
-  ctx.shadowColor = 'transparent'; ctx.font = `700 ${ux(20)}px "Hiragino Maru Gothic ProN",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'transparent'; ctx.font = `700 ${ux(24)}px "Hiragino Maru Gothic ProN",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#17445B'; ctx.fillText(muted ? '音×' : '音', 0, uy(1));
   ctx.restore();
 }
@@ -1404,25 +1405,44 @@ function drawBackButton() {
   ctx.save(); ctx.translate(b.x + b.w / 2, b.y + b.h / 2); ctx.scale(pressed ? 0.9 : 1, pressed ? 0.9 : 1);
   ctx.fillStyle = pressed ? '#D5E4EE' : 'rgba(255,255,255,.96)'; ctx.strokeStyle = '#17445B'; ctx.lineWidth = ux(4);
   roundRect(-b.w / 2, -b.h / 2, b.w, b.h, ux(18)); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#17445B'; ctx.font = `700 ${ux(20)}px "Hiragino Maru Gothic ProN",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('もどる', 0, uy(1));
+  ctx.fillStyle = '#17445B'; ctx.font = `700 ${ux(24)}px "Hiragino Maru Gothic ProN",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('もどる', 0, uy(1));
   ctx.restore();
 }
 function drawScreenHud(showStats = false, showBack = false) {
   // 白い HUD 台は遊ぶ画面だけに表示する。タイトル・選択・ゴールは音だけ。
   if (showStats) {
-    ctx.fillStyle = 'rgba(255,255,255,.9)'; roundRect(ux(8), uy(8), VW - ux(16), uy(64), uy(24)); ctx.fill();
+    const hudY = uy(46), leftX = ux(20);
+    const fontFamily = '"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif';
+    const setHudFont = size => { ctx.font = `700 ${size}px ${fontFamily}`; };
+    const count = `${got} / ${totalStars}`;
+    const countSize = ux(24);
+    setHudFont(countSize);
+    const countW = ctx.measureText(count).width;
+    const slotR = ux(12), slotW = slotR * (bigStars.length ? (bigStars.length - 1) * 2.4 + 2 : 0);
+    const statsEnd = leftX + ux(16) + ux(12) + countW + ux(16) + slotW;
+    const bb = backButton();
+    const heartR = ux(19), heartGap = ux(44);
+    const heartStart = bb.x - ux(12) - heartR * 1.35 - (CONFIG.hearts - 1) * heartGap;
+    const rightStart = heartStart - heartR * 1.35;
+    const titleMax = Math.max(1, rightStart - statsEnd - ux(20));
+    let title = course.name;
+    let titleSize = ux(26.4);
+    setHudFont(titleSize);
+    if (ctx.measureText(title).width > titleMax) {
+      title = title.replace(/^レベル/, '');
+      if (ctx.measureText(title).width > titleMax) titleSize *= titleMax / ctx.measureText(title).width;
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; roundRect(ux(8), uy(8), VW - ux(16), uy(76), uy(26)); ctx.fill();
     const pulseT = Math.max(0, Math.min(1, (0.8 - starPulse) / 0.8));
     const pulse = 1 + 0.2 * Math.sin(Math.PI * pulseT);
-    ctx.save(); ctx.translate(ux(40), uy(40)); ctx.scale(pulse, pulse);
-    ctx.fillStyle = '#FFD84D'; star(0, 0, ux(16), ux(7)); ctx.strokeStyle = '#F2B632'; ctx.lineWidth = ux(2); ctx.stroke(); ctx.restore();
-    text(`${got} / ${totalStars}`, ux(68), uy(40), ux(20), '#17445B', 'left');
-    bigSlots(ux(160), uy(40), ux(10));
-    text(course.name, VW / 2, uy(40), ux(22), '#17445B');
-    const bb = backButton();
-    const heartStart = bb.x - ux(8) - ux(24) - (CONFIG.hearts - 1) * ux(38);
+    ctx.save(); ctx.translate(leftX + ux(16), hudY); ctx.scale(pulse, pulse);
+    ctx.fillStyle = '#FFD84D'; star(0, 0, ux(19), ux(8)); ctx.strokeStyle = '#F2B632'; ctx.lineWidth = ux(2); ctx.stroke(); ctx.restore();
+    text(count, leftX + ux(40), hudY, countSize, '#17445B', 'left');
+    bigSlots(leftX + ux(40) + countW + ux(16) + slotW / 2, hudY, slotR);
+    text(title, (statsEnd + rightStart) / 2, hudY, titleSize, '#17445B');
     for (let i = 0; i < CONFIG.hearts; i++) {
       const shake = heartHit > 0 && i === hearts ? Math.sin(heartHit * 60) * ux(3) : 0;
-      heart(heartStart + i * ux(38) + shake, uy(40), ux(16), i < hearts);
+      heart(heartStart + i * heartGap + shake, hudY, heartR, i < hearts);
     }
   }
   if (showBack) drawBackButton();
@@ -1432,7 +1452,7 @@ function drawSelect() {
   camX = (selectT * 30) % 1500;
   drawSky();
   ctx.fillStyle = 'rgba(255,255,255,.26)'; ctx.fillRect(0, 0, VW, VH);
-  text('コースを えらんでね', VW / 2, uy(76), ux(30), '#17445B');
+  text('コースを えらんでね', VW / 2, uy(76), ux(42), '#17445B');
   const LV = ['そうげん', 'もり', 'うみべ', 'ゆきやま', 'よぞら'], TH = ['grass', 'forest', 'beach', 'snow', 'night'];
   for (const c of selectCards()) {
     const co = COURSES[c.i], open = c.i < unlocked, b = bests[co.id], th = THEMES[co.theme];
@@ -1442,9 +1462,9 @@ function drawSelect() {
     const selected = open && c.i === courseIdx;
     ctx.strokeStyle = !open ? '#AAB9BF' : selected ? '#FFD84D' : th.speck; ctx.lineWidth = selected ? ux(4) : ux(2); ctx.stroke();
     if (selected) { ctx.fillStyle = 'rgba(255,216,77,.18)'; roundRect(c.x + ux(6), c.y + uy(6), c.w - ux(12), c.h - uy(12), ux(10)); ctx.fill(); ctx.strokeStyle = '#FFE98A'; ctx.lineWidth = ux(2); ctx.stroke(); }
-    if (!open) { text('🔒 まだ遊べません', c.x + c.w / 2, c.y + c.h / 2, ux(16), '#637680'); continue; }
+    if (!open) { text('🔒 まだ', c.x + c.w / 2, c.y + c.h / 2, ux(21), '#637680'); continue; }
     const isNew = c.i === unlocked - 1 && !b;
-    text(co.id, c.x + ux(33), c.y + c.h / 2, ux(19), '#17445B');
+    text(co.id, c.x + ux(33), c.y + c.h / 2, ux(25), '#17445B');
     for (let k = 0; k < 3; k++) {
       ctx.fillStyle = b && k < b.big ? '#FFD84D' : '#EEF0F4';
       star(c.x + ux(70 + k * 22), c.y + c.h / 2, ux(10), ux(4.5)); ctx.strokeStyle = b && k < b.big ? '#F2A626' : '#C9CCD8'; ctx.lineWidth = ux(1.5); ctx.stroke();
@@ -1488,9 +1508,9 @@ function drawActionButton(x, y, w, h, label, color, key) {
   ctx.fillStyle = pressed ? C(color, -0.15) : color; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = ux(4);
   roundRect(-w / 2, -h / 2, w, h, uy(18)); ctx.fill(); ctx.stroke();
   ctx.shadowColor = 'transparent';
-  const actionSize = ['next', 'select', 'retry'].includes(key) ? ux(18) : Math.min(30, h * 0.42);
+  const actionSize = ['next', 'select', 'retry'].includes(key) ? ux(23.4) : Math.min(30, h * 0.42);
   ctx.save();
-  if (key === 'select') ctx.scale(0.88, 1); // 18px のまま横幅だけを少し詰め、左右 14px を確保
+  if (key === 'select') ctx.scale(0.82, 1); // ボタン内に収めつつ文字を大きくする
   text(label, 0, uy(2), actionSize, '#FFFFFF', 'center', color);
   ctx.restore();
   ctx.restore();
@@ -1502,7 +1522,13 @@ function draw() {
   if (state === 'title') {
     camX = (time * 40) % 2000;
     drawSky(); drawTiles();
-    text('だんごくんの大冒険', VW / 2, uy(100), ux(52), '#17445B');
+    ctx.save();
+    ctx.font = `900 ${ux(52)}px "Hiragino Maru Gothic ProN","Yu Gothic",sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(33,75,104,.32)'; ctx.shadowBlur = ux(8); ctx.shadowOffsetY = uy(5);
+    ctx.lineWidth = ux(6); ctx.strokeStyle = '#FFFFFF'; ctx.strokeText('だんごくんの大冒険', VW / 2, uy(100));
+    ctx.shadowColor = 'transparent'; ctx.fillStyle = '#17445B'; ctx.fillText('だんごくんの大冒険', VW / 2, uy(100));
+    ctx.restore();
     drawDango(VW / 2 - ux(78), uy(360) - Math.abs(Math.sin(time * 3)) * uy(24), ux(42), 1, 0, Math.sin(time * 1.3) > 0.97);
     drawRabbit(VW / 2 + ux(78), uy(360) + uy(42), 0.62, Math.abs(Math.sin(time * 3 + 1)) * uy(12));
     const bigAll = Object.values(bests).reduce((a, b) => a + b.big, 0);
@@ -1560,7 +1586,7 @@ function draw() {
     const k = Math.min(1, clearT * 1.5);
     ctx.fillStyle = `rgba(255,255,255,${0.24 * k})`; ctx.fillRect(0, 0, VW, VH);
     ctx.globalAlpha = k;
-    const panelW = Math.min(560, VW - 48), panelX = (VW - panelW) / 2, panelY = 78, panelH = 486;
+    const panelW = Math.min(560, VW - 48), panelX = (VW - panelW) / 2, panelY = 64, panelH = 440;
     ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
     roundRect(panelX, panelY, panelW, panelH, 30); ctx.fill(); ctx.stroke();
     text('ゴール！', VW / 2, panelY + 38, 68, '#FF6F9A');
@@ -1570,7 +1596,7 @@ function draw() {
     const msg = last ? 'ぜんぶの コースを クリア！ おめでとう！'
       : got === totalStars && bigGot === bigStars.length ? 'ぜんぶ あつめたね！ すごい！'
       : bigGot < bigStars.length ? 'おおきなお星さまが まだ かくれているよ' : 'お星さま ぜんぶ あつめられるかな？';
-    text(msg, VW / 2, panelY + 328, 26, last ? '#D55378' : '#A87500');
+    text(msg, VW / 2, panelY + 270, 26, last ? '#D55378' : '#A87500');
     if (clearT > 1.2) for (const b of clearButtons()) {
       drawActionButton(b.x, b.y, b.w, b.h, b.label, b.color, b.id);
     }
