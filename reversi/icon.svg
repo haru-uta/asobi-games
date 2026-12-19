@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="リバーシ">
+  <rect width="64" height="64" rx="14" fill="#F6F1E7"/>
+  <rect x="8" y="8" width="48" height="48" fill="#285C44" stroke="#214c39" stroke-width="2"/>
+  <path d="M24 8v48M40 8v48M8 24h48M8 40h48" stroke="#F6F1E7" stroke-opacity=".3"/>
+  <circle cx="24" cy="24" r="8" fill="#2B2A28" stroke="#55514d" stroke-width="1.5"/>
+  <circle cx="40" cy="24" r="8" fill="#F3EBDD" stroke="#d8cfbc" stroke-width="1.5"/>
+  <circle cx="24" cy="40" r="8" fill="#F3EBDD" stroke="#d8cfbc" stroke-width="1.5"/>
+  <circle cx="40" cy="40" r="8" fill="#2B2A28" stroke="#55514d" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F1E7">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; font-src 'self'">
+  <title>リバーシ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ground: #F6F1E7;
+      --paper: #FFFDF8;
+      --ink: #2B2A28;
+      --muted: #4F4A44;
+      --green: #2F6B4F;
+      --green-dark: #285C44;
+      --pale-green: #DCEADF;
+      --line: #E4DCCB;
+      --ochre: #E3B23C;
+      --orange: #D9773B;
+      --blue: #2F5D8A;
+      --shadow: 0 2px 0 rgba(43,42,40,.12), 0 8px 24px rgba(43,42,40,.08);
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", sans-serif;
+      color: var(--ink);
+      background: var(--ground);
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; min-width: 320px; min-height: 100%; background: var(--ground); overflow: hidden; }
+    body { font-size: 20px; line-height: 1.6; }
+    button { font: inherit; color: inherit; line-height: 1.2; }
+    button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .app-shell { height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { height: 72px; flex: 0 0 72px; padding: 0 32px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+    #backButton { justify-self: start; }
+    .brand { font-weight: 700; letter-spacing: .08em; font-size: 20px; }
+    .brand { grid-column: 2; justify-self: center; }
+    .top-actions { grid-column: 3; justify-self: end; display: flex; gap: 8px; align-items: center; }
+    .icon-button, .text-button, .primary-button, .choice-button, .cell, .end-button { border: 0; cursor: pointer; }
+    .icon-button, .text-button { min-height: 60px; padding: 10px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 0 rgba(43,42,40,.08); }
+    .icon-button:hover, .text-button:hover { background: var(--pale-green); }
+    .icon-button[aria-pressed="true"] { background: var(--pale-green); box-shadow: inset 0 0 0 3px var(--green); }
+    .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .icon-mark { display: inline-block; width: 24px; height: 24px; position: relative; flex: 0 0 24px; }
+    .icon-mark::before, .icon-mark::after { content: ""; position: absolute; border: 2px solid currentColor; }
+    .icon-mark::before { width: 14px; height: 14px; border-radius: 50%; left: 2px; top: 4px; }
+    .icon-mark::after { width: 4px; height: 4px; border-radius: 50%; right: 1px; top: 1px; background: currentColor; }
+    .screen { flex: 1 1 auto; min-height: 0; width: 100%; }
+    .title-screen { height: 100%; max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(400px, .95fr); gap: 40px; align-items: center; align-content: center; overflow: hidden; }
+    .title-art { min-height: 0; display: grid; place-items: center; position: relative; }
+    .art-board { --size: 8; width: min(100%, 500px); aspect-ratio: 1; padding: 18px; background: var(--green-dark); border: 1.5px solid #214c39; border-radius: 14px; display: grid; grid-template-columns: repeat(var(--size), 1fr); gap: 0; box-shadow: var(--shadow); }
+    .art-cell { border: 1px solid rgba(246,241,231,.30); display: grid; place-items: center; background: var(--green-dark); }
+    .art-stone { width: 78%; height: 78%; border-radius: 50%; border: 1.5px solid rgba(43,42,40,.48); background: radial-gradient(circle at 35% 25%, #55514d 0 7%, #2B2A28 48%, #22211f 100%); box-shadow: inset 0 3px 4px rgba(255,255,255,.13); }
+    .art-stone.light { background: radial-gradient(circle at 35% 25%, #fffdf8 0 8%, #F3EBDD 48%, #d8cfbc 100%); }
+    .title-copy { max-width: 500px; justify-self: center; min-width: 0; }
+    .eyebrow { color: var(--blue); font-size: 18px; font-weight: 700; letter-spacing: .12em; margin: 0 0 16px; white-space: nowrap; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 44px; line-height: 1.2; margin-bottom: 20px; letter-spacing: .08em; }
+    h2 { font-size: 28px; line-height: 1.3; margin-bottom: 16px; }
+    h3 { font-size: 22px; line-height: 1.3; margin-bottom: 8px; }
+    .lead { color: var(--ink); margin-bottom: 32px; max-width: 25em; }
+    .title-buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .setup-panel { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .setup-label { margin: 0 0 8px; color: var(--muted); font-size: 18px; font-weight: 700; white-space: nowrap; }
+    .setup-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .setup-row .choice-button { min-width: 132px; }
+    .setup-row .choice-button.small { min-width: 90px; }
+    .primary-button, .end-button { min-height: 64px; padding: 14px 28px; border-radius: 14px; background: var(--green); color: var(--paper); font-weight: 700; box-shadow: var(--shadow); white-space: nowrap; }
+    .primary-button { font-size: 22px; min-width: 220px; }
+    .primary-button:hover, .end-button:hover { background: #255c43; }
+    .primary-button:active, .end-button:active, .choice-button:active, .text-button:active, .icon-button:active { filter: brightness(.94); transform: translateY(2px); }
+    .subtle-link { color: var(--blue); text-decoration: none; }
+    .game-screen { height: 100%; max-width: 1280px; margin: 0 auto; padding: 24px 32px; overflow: hidden; }
+    .game-layout { height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 24px; align-items: stretch; }
+    .board-column { width: 100%; min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); justify-self: center; }
+    .game-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+    .game-heading h2 { margin-bottom: 0; }
+    .small-note { color: var(--muted); font-size: 18px; }
+    .board-wrap { --size: 8; --cell: min(72px, calc((100vw - 64px - 240px - 24px - 16px) / var(--size)), calc((100vh - 72px - 48px - 72px - 102px - 64px) / var(--size))); width: calc(var(--size) * var(--cell) + 50px); height: calc(var(--size) * var(--cell) + 102px); min-height: 0; justify-self: center; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 12px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .board { --cell: inherit; width: calc(var(--size) * var(--cell)); display: grid; grid-template-columns: repeat(var(--size), var(--cell)); background: var(--green-dark); border: 2px solid #214c39; }
+    .cell { width: var(--cell); height: var(--cell); padding: 0; position: relative; display: grid; place-items: center; background: var(--green-dark); border: 1.5px solid rgba(246,241,231,.40); }
+    .cell.corner::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgba(246,241,231,.62); position: absolute; }
+    .cell.legal::before { content: ""; width: 62%; height: 62%; border: 3px solid var(--hint-ring); border-radius: 50%; background: transparent; position: absolute; z-index: 0; box-shadow: 0 0 0 2px rgba(255,253,248,.24); }
+    .cell.legal::after { content: ""; width: 10%; height: 10%; border: 0; border-radius: 50%; background: var(--hint-ring); position: absolute; z-index: 0; }
+    .board.turn-black, .board.turn-white { --hint-ring: #FFFDF8; }
+    .cell.last { box-shadow: inset 0 0 0 3px var(--ochre); }
+    .stone { width: 78%; height: 78%; border-radius: 50%; border: 1.5px solid rgba(43,42,40,.48); position: relative; z-index: 1; box-shadow: inset 0 3px 4px rgba(255,255,255,.13); }
+    .stone.black { background: radial-gradient(circle at 35% 25%, #55514d 0 7%, #2B2A28 48%, #22211f 100%); }
+    .stone.white { background: radial-gradient(circle at 35% 25%, #fffdf8 0 8%, #F3EBDD 48%, #d8cfbc 100%); }
+    .stone.flip { animation: flip-stone 120ms ease-out both; }
+    @keyframes flip-stone { 0% { transform: scaleX(1); } 48% { transform: scaleX(.08); } 100% { transform: scaleX(1); } }
+    .status-column { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+    .score-panel, .turn-panel, .control-panel { background: var(--paper); border: 1px solid var(--line); padding: 12px; }
+    .score-panel { border-radius: 20px 20px 10px 10px; }
+    .score-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .score-row:last-child { border-bottom: 0; }
+    .score-label { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .score-dot { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(43,42,40,.45); display: inline-block; }
+    .score-dot.black { background: var(--ink); }
+    .score-dot.white { background: #F3EBDD; }
+    .score-number { font-size: 32px; font-weight: 700; line-height: 1; }
+    .turn-panel { border-radius: 10px; border-left: 4px solid var(--green); }
+    .turn-panel.face-turned, .score-row.face-turned { transform: rotate(180deg); }
+    .turn-label { font-size: 17px; color: var(--muted); margin: 0; }
+    .turn-value { font-weight: 700; font-size: 22px; margin: 0; }
+    .notice { min-height: 56px; padding: 12px 16px; background: #EEF3F7; border-left: 4px solid var(--blue); color: var(--ink); font-size: 16px; line-height: 1.5; white-space: normal; line-break: strict; }
+    .control-panel { border-radius: 10px 10px 20px 20px; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+    .control-panel .text-button { width: 100%; text-align: left; border: 1px solid var(--line); }
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .choice-button { min-height: 60px; padding: 10px 12px; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; font-weight: 700; white-space: nowrap; }
+    .choice-button[aria-pressed="true"] { background: var(--pale-green); border: 3px solid var(--green); position: relative; padding-left: 32px; }
+    .choice-button[aria-pressed="true"]::before { content: "✓"; color: var(--green); position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font-size: 22px; line-height: 1; font-weight: 700; }
+    .difficulty-row { display: flex; gap: 6px; }
+    .difficulty-row .choice-button { min-height: 52px; flex: 1; font-size: 16px; }
+    .hidden { display: none !important; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 10; background: rgba(43,42,40,.28); display: grid; place-items: center; padding: 24px; }
+    .modal { width: min(720px, 100%); max-height: min(760px, 90vh); overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+    .modal h2 { display: flex; align-items: center; justify-content: space-between; }
+    .modal-close { min-height: 60px; min-width: 60px; border: 1px solid var(--line); background: var(--paper); border-radius: 14px; cursor: pointer; font-weight: 700; }
+    .setting-line { min-height: 72px; padding: 12px 0; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .setting-line p { margin: 0; font-size: 18px; color: var(--ink); }
+    .how-intro { color: var(--ink); margin-bottom: 16px; }
+    .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .how-step { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #FBF8F0; }
+    .how-step h3 { margin-bottom: 8px; font-size: 20px; white-space: nowrap; }
+    .how-step p { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 1.4; }
+    .mini-board { display: grid; grid-template-columns: repeat(4, 1fr); aspect-ratio: 1; background: var(--green-dark); border: 1.5px solid #214c39; }
+    .mini-cell { min-width: 0; min-height: 0; border: 1px solid rgba(246,241,231,.30); display: grid; place-items: center; position: relative; }
+    .mini-stone { width: 72%; height: 72%; border-radius: 50%; border: 1.5px solid rgba(43,42,40,.48); box-shadow: inset 0 2px 3px rgba(255,255,255,.13); }
+    .mini-stone.black { background: radial-gradient(circle at 35% 25%, #55514d 0 7%, #2B2A28 48%, #22211f 100%); }
+    .mini-stone.white { background: radial-gradient(circle at 35% 25%, #fffdf8 0 8%, #F3EBDD 48%, #d8cfbc 100%); }
+    .mini-cell.hint::after { content: ""; width: 62%; height: 62%; border-radius: 50%; border: 3px solid #FFFDF8; background: rgba(43,42,40,.62); }
+    .mini-cell.changed .mini-stone { background: radial-gradient(circle at 35% 25%, #fffdf8 0 8%, #F3EBDD 48%, #d8cfbc 100%); }
+    .end-panel { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; padding: 24px; background: rgba(246,241,231,.88); }
+    .end-card { width: min(600px, 100%); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 40px; box-shadow: var(--shadow); text-align: center; }
+    .end-card h2 { font-size: 32px; margin-bottom: 24px; }
+    .end-scores { display: flex; justify-content: center; gap: 40px; margin-bottom: 28px; }
+    .end-score { min-width: 120px; }
+    .end-score-head { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; }
+    .end-score .score-dot { width: 24px; height: 24px; }
+    .end-score strong { display: block; font-size: 40px; line-height: 1.1; white-space: nowrap; }
+    .end-unit { margin-left: 4px; font-size: 18px; font-weight: 700; }
+    .board-turn { width: 100%; min-height: 42px; padding: 6px 12px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--green); border-radius: 10px; background: var(--pale-green); color: var(--ink); font-weight: 700; white-space: nowrap; }
+    .board-turn-hint { color: var(--muted); font-size: .88em; font-weight: 600; }
+    .board-turn.turn-white { border-color: #8A806F; background: #F3EBDD; }
+    .turn-stone { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(43,42,40,.48); box-shadow: inset 0 2px 3px rgba(255,255,255,.13); }
+    .turn-stone.black { background: radial-gradient(circle at 35% 25%, #55514d 0 7%, #2B2A28 48%, #22211f 100%); }
+    .turn-stone.white { background: radial-gradient(circle at 35% 25%, #fffdf8 0 8%, #F3EBDD 48%, #d8cfbc 100%); }
+    .end-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .choice-button[aria-pressed="true"]::before { content: "✓"; }
+    .end-panel { background: rgba(43,42,40,.54); }
+    .end-card { box-shadow: 0 10px 36px rgba(20,25,22,.28); }
+    .end-score { padding: 12px 16px; border: 2px solid transparent; border-radius: 16px; }
+    .end-score.winner { background: var(--pale-green); border-color: var(--green); }
+    #winnerText { color: var(--green-dark); font-size: 26px; font-weight: 700; margin-bottom: 28px; }
+
+    /* 6回目: 盤を主役にし、情報はその横または下へ整理する。 */
+    .board-wrap { --cell: min(72px, calc((100vw - 64px - 264px - 24px - 16px) / var(--size)), calc((100vh - 72px - 48px - 70px - 76px) / var(--size))); width: calc(var(--size) * var(--cell) + 48px); height: auto; padding: 10px 20px 20px; gap: 8px; }
+    .board-turn { min-height: 38px; }
+    .game-heading { margin-bottom: 6px; }
+    .game-heading h2 { font-size: 26px; }
+    .small-note { font-size: 16px; }
+    .game-screen { padding: 18px 28px; }
+    .game-layout { grid-template-columns: minmax(0, 1fr) 264px; gap: 24px; }
+    .status-column { gap: 10px; }
+    .choice-button[aria-pressed="true"] { background: var(--pale-green); box-shadow: inset 0 0 0 999px rgba(47,107,79,.07); }
+    .title-buttons .text-button { min-width: 142px; }
+
+    @media (min-width: 561px) and (max-width: 900px) {
+      .title-screen { align-items: center; align-content: center; }
+      .title-art { width: 100%; height: auto; }
+      .art-board { width: min(72vw, 360px); }
+      .title-copy { justify-self: center; width: min(100%, 560px); text-align: center; }
+      .title-buttons, .setup-row { justify-content: center; }
+      .title-buttons { align-items: center; }
+      .setup-panel { width: min(100%, 560px); margin-left: auto; margin-right: auto; }
+      .game-screen { padding: 18px 28px; }
+      .board-wrap { --cell: min(88px, calc((100vw - 56px) / var(--size)), calc((100vh - 72px - 36px - 72px - 250px - 76px) / var(--size))); }
+    }
+    .end-button.secondary { background: var(--paper); color: var(--green); border: 2px solid var(--green); box-shadow: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 900px) {
+      .title-screen { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 16px; padding: 24px 32px; align-content: center; }
+      .title-art { min-height: 0; }
+      .art-board { width: min(82vw, 300px); }
+      .title-copy { justify-self: stretch; max-width: 600px; }
+      .game-screen { padding: 24px 32px; }
+      .game-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+      .board-wrap { --cell: min(64px, calc((100vw - 64px - 16px) / var(--size)), calc((100vh - 72px - 48px - 64px - 420px) / var(--size))); width: calc(var(--size) * var(--cell) + 50px); height: calc(var(--size) * var(--cell) + 102px); }
+      .status-column { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+      .control-panel { grid-column: 1 / -1; }
+    }
+    @media (min-width: 901px) and (max-height: 900px) {
+      .title-screen { padding: 20px 32px; gap: 32px; }
+      .art-board { width: min(100%, 430px); }
+      .title-copy { max-width: 500px; }
+      .eyebrow { margin-bottom: 8px; }
+      h1 { font-size: 38px; margin-bottom: 8px; }
+      .lead { font-size: 18px; margin-bottom: 12px; }
+      .title-buttons { flex-direction: row; gap: 8px; }
+      .primary-button { min-width: 180px; min-height: 60px; }
+      .setup-panel { margin-top: 12px; padding-top: 12px; }
+      .setup-row { margin-bottom: 8px; }
+      .setup-row .choice-button { min-height: 60px; }
+      .setup-row .choice-button.small { min-height: 60px; }
+      .difficulty-row .choice-button { min-height: 60px; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 18px; }
+      .topbar { height: 64px; flex-basis: 64px; padding: 0 16px; gap: 4px; }
+      .brand { font-size: 18px; }
+      .icon-button, .text-button { min-height: 60px; padding: 10px 12px; }
+      .top-actions { gap: 0; }
+      .top-actions .text-button { width: 76px; min-width: 76px; padding: 10px 2px; font-size: 17px; }
+      .top-actions .icon-button { width: 44px; min-width: 44px; padding: 10px; }
+      .sound-text { display: none; }
+      .title-screen { height: 100%; padding: 12px 16px 16px; gap: 4px; grid-template-rows: 220px minmax(0, 1fr); align-content: start; }
+      .title-art { min-height: 0; height: 220px; }
+      .art-board { padding: 12px; width: min(62vw, 220px); }
+      .eyebrow { font-size: 15px; margin-bottom: 4px; }
+      h1 { font-size: 28px; margin-bottom: 6px; }
+      h2 { font-size: 22px; }
+      .lead { font-size: 15px; line-height: 1.4; margin-bottom: 8px; }
+      .primary-button { font-size: 20px; min-width: 0; min-height: 56px; width: auto; }
+      .title-buttons { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+      .title-buttons .text-button { min-width: 100px; }
+      .setup-panel { margin-top: 8px; padding-top: 8px; }
+      .setup-label { font-size: 15px; margin-bottom: 4px; }
+      .setup-row { gap: 6px; margin-bottom: 6px; }
+      .setup-row .choice-button, .setup-row .choice-button.small { min-width: 0; min-height: 44px; flex: 1; padding: 6px 8px; font-size: 16px; }
+      .setup-row .choice-button[aria-pressed="true"] { padding-left: 32px; }
+      .game-screen { height: 100%; padding: 12px 16px; }
+      .game-layout { height: 100%; display: grid; grid-template-columns: 1.25fr .75fr; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "score turn" "heading heading" "board board" "controls controls"; gap: 8px; }
+      .board-column, .status-column { display: contents; }
+      .game-heading { grid-area: heading; min-width: 0; margin: 0; align-items: center; gap: 8px; }
+      .game-heading h2 { font-size: 20px; margin: 0; white-space: nowrap; }
+      .game-heading .small-note { font-size: 13px; white-space: nowrap; }
+      .board-wrap { --cell: min(60px, calc((100vw - 32px) / var(--size)), calc((100vh - 64px - 12px - 52px - 68px - 108px) / var(--size))); grid-area: board; width: calc(var(--size) * var(--cell)); height: calc(var(--size) * var(--cell) + 38px); padding: 0; border: 0; border-radius: 0; min-height: 0; align-self: center; gap: 4px; }
+      .board-turn { min-height: 34px; padding: 3px 6px; border-width: 2px; font-size: 14px; }
+      .turn-stone { width: 16px; height: 16px; }
+      .score-panel { grid-area: score; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; border-radius: 10px; }
+      .score-row { min-width: 0; padding: 2px; border-bottom: 0; justify-content: flex-start; }
+      .score-row + .score-row { border-left: 1px solid var(--line); padding-left: 8px; }
+      .score-label { min-width: 0; gap: 4px; font-size: 15px; }
+      .score-dot { width: 14px; height: 14px; flex: 0 0 14px; }
+      .score-number { margin-left: 4px; font-size: 22px; }
+      .turn-panel { grid-area: turn; min-width: 0; padding: 6px; border-left-width: 3px; border-radius: 8px; justify-content: center; }
+      .turn-label { font-size: 12px; line-height: 1.1; }
+      .turn-value { font-size: 16px; white-space: nowrap; line-height: 1.1; }
+      .control-panel { grid-area: controls; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; border-radius: 10px; }
+      .notice { grid-column: 1 / -1; min-height: 0; margin: 0; padding: 4px 8px; font-size: 13px; line-height: 1.2; white-space: nowrap; overflow: hidden; }
+      .control-panel .text-button { min-height: 60px; padding: 8px 4px; font-size: 18px; text-align: center; white-space: nowrap; }
+      .end-card { padding: 24px 16px; }
+      .end-card h2 { font-size: 26px; }
+      .end-scores { gap: 20px; }
+      .end-score { min-width: 104px; }
+      .end-score strong { font-size: 34px; }
+      .how-steps { grid-template-columns: 1fr; gap: 8px; }
+      .how-step { display: grid; grid-template-columns: 96px 1fr; grid-template-rows: auto 1fr; column-gap: 12px; align-items: center; padding: 8px; }
+      .how-step h3 { grid-column: 2; grid-row: 1; font-size: 18px; margin: 0; }
+      .how-step .mini-board { grid-column: 1; grid-row: 1 / span 2; width: 96px; }
+      .how-step p { grid-column: 2; grid-row: 2; font-size: 15px; margin: 4px 0 0; }
+    }
+    @media (max-width: 560px) {
+      .topbar { padding: 0 12px; }
+      .icon-button, .text-button { min-height: 60px; padding: 8px 10px; border-radius: 11px; }
+      .top-actions { gap: 4px; }
+      .top-actions .icon-button { width: auto; min-width: 88px; padding: 8px; }
+      .sound-text { display: inline; font-size: 14px; }
+      .top-actions .text-button { width: 76px; min-width: 76px; }
+      .title-screen { padding: 10px 12px 14px; grid-template-rows: 216px minmax(0, 1fr); }
+      .title-art { height: 216px; }
+      .art-board { width: min(68vw, 232px); padding: 12px; }
+      .title-copy { text-align: center; }
+      .title-buttons, .setup-row { justify-content: center; }
+      .title-buttons { align-items: center; }
+      .title-buttons .text-button { min-width: 116px; }
+      .setup-panel { text-align: left; }
+      .game-screen { padding: 8px 12px 10px; }
+      .game-layout { gap: 6px; }
+      .board-wrap { --cell: min(62px, calc((100vw - 24px) / var(--size)), calc((100vh - 64px - 24px - 50px - 50px - 110px) / var(--size))); width: calc(var(--size) * var(--cell)); height: calc(var(--size) * var(--cell) + 38px); }
+      .game-heading h2 { font-size: 20px; }
+      .game-heading .small-note { font-size: 13px; }
+      .end-panel { padding: 16px; }
+      .end-card { padding: 22px 12px; }
+      .end-score { min-width: 104px; padding: 8px 10px; }
+      #winnerText { font-size: 22px; margin-bottom: 20px; }
+    }
+    @media (min-width: 561px) and (max-width: 900px) {
+      .title-screen { align-items: center; align-content: center; }
+      .title-art { width: 100%; height: auto; min-height: calc(min(72vw, 360px) + 8px); }
+      .art-board { width: min(72vw, 360px); }
+      .title-copy { justify-self: center; width: min(100%, 560px); text-align: center; }
+      .title-buttons, .setup-row { justify-content: center; }
+      .setup-panel { width: min(100%, 560px); margin-left: auto; margin-right: auto; }
+      .game-screen { padding: 18px 28px; }
+      .status-column { grid-template-columns: 1fr 1fr 2fr; gap: 12px; align-items: stretch; }
+      .control-panel { grid-column: auto; grid-template-columns: 1fr 1fr; align-content: center; }
+      .control-panel .notice { grid-column: 1 / -1; }
+      .board-wrap { --cell: min(88px, calc((100vw - 56px) / var(--size)), calc((100vh - 72px - 36px - 72px - 310px - 76px) / var(--size))); width: calc(var(--size) * var(--cell) + 48px); height: auto; padding: 10px 20px 20px; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* 7回目: 盤の近くへ目線を集め、開始・設定画面の箱を軽くする */
+    .title-copy { display: flex; flex-direction: column; align-items: stretch; }
+    .title-buttons { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; width: min(100%, 440px); gap: 12px; }
+    .title-buttons .primary-button { width: 100%; min-width: 0; }
+    .setup-panel { margin-top: 24px; padding: 18px 0 0; border-top: 1px solid var(--line); }
+    .setup-label { color: var(--ink); font-size: 19px; letter-spacing: .02em; }
+    .setup-row { margin-bottom: 14px; }
+    .choice-button { border-width: 1.5px; border-color: var(--line); }
+    .choice-button[aria-pressed="true"] { border-width: 3px; }
+    .small-note { color: var(--ink); font-size: 18px; font-weight: 600; line-height: 1.45; }
+    .game-heading { margin-bottom: 10px; }
+    .game-heading h2 { margin-bottom: 4px; }
+    .board-wrap { padding-top: 10px; gap: 10px; }
+    .status-column { gap: 14px; }
+    .turn-panel, .notice { display: none; }
+    .control-panel { grid-template-columns: minmax(0, 1fr); align-content: start; }
+    .control-panel .text-button { text-align: center; }
+    .modal { border-radius: 18px; padding: 28px; }
+    .setting-line { min-height: 76px; }
+    .setting-line p { font-size: 19px; font-weight: 600; }
+    .modal > .small-note { color: var(--muted); font-size: 18px; font-weight: 600; }
+    .end-card h2 { white-space: nowrap; }
+    .end-score-head { white-space: nowrap; }
+    .end-score-head span { font-size: 18px; }
+    @media (max-width: 560px) {
+      .setup-label { font-size: 16px; }
+      .setup-panel { margin-top: 8px; padding-top: 10px; }
+      .setup-row { margin-bottom: 7px; }
+      .small-note { font-size: 13px; line-height: 1.3; white-space: nowrap; }
+      .board-turn { gap: 5px; font-size: 14px; }
+      .board-turn-hint { font-size: 12px; }
+      .end-score-head span { font-size: 14px; }
+      .end-scores { gap: 4px; }
+      .end-score { min-width: 0; padding-left: 2px; padding-right: 2px; }
+      .control-panel { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 561px) and (max-width: 900px) {
+      .status-column { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+      .score-panel, .control-panel { grid-column: 1 / -1; }
+      .control-panel { grid-template-columns: 1fr 1fr; }
+    }
+    /* 8回目: iPadの設定を段として整え、補助情報と盤の合図を見つけやすくする */
+    .sound-mark { width: 24px; height: 24px; position: relative; display: inline-block; flex: 0 0 24px; color: currentColor; }
+    .sound-mark::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 8px; border: 2px solid currentColor; border-right: 0; border-radius: 2px 0 0 2px; }
+    .sound-mark i, .sound-mark i::before, .sound-mark i::after { position: absolute; display: block; content: ""; border: 2px solid currentColor; border-left: 0; border-top-color: transparent; border-bottom-color: transparent; border-radius: 0 50% 50% 0; }
+    .sound-mark i { left: 7px; top: 6px; width: 9px; height: 12px; }
+    .sound-mark i::before { left: 4px; top: -4px; width: 13px; height: 20px; }
+    .sound-mark i::after { display: none; }
+    .sound-mark.off::after { content: ""; position: absolute; left: 11px; top: 1px; width: 2px; height: 23px; background: currentColor; transform: rotate(45deg); transform-origin: center; }
+    .sound-mark.on i, .sound-mark.on i::before { opacity: 1; }
+    .sound-mark.off i, .sound-mark.off i::before { opacity: .36; }
+    .title-copy h1 { display: flex; align-items: center; gap: 14px; }
+    .title-mark { display: inline-flex; align-items: center; gap: 4px; }
+    .title-mark i { display: block; width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(43,42,40,.48); box-shadow: inset 0 2px 3px rgba(255,255,255,.13); }
+    .title-mark .black { background: radial-gradient(circle at 35% 25%, #55514d 0 7%, #2B2A28 48%, #22211f 100%); }
+    .title-mark .white { background: radial-gradient(circle at 35% 25%, #fffdf8 0 8%, #F3EBDD 48%, #d8cfbc 100%); }
+    .quick-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .quick-how-item { min-width: 0; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 8px; }
+    .quick-how-item .mini-board { width: 48px; }
+    .quick-how-item p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.35; font-weight: 700; word-break: keep-all; overflow-wrap: normal; }
+    .setup-field { min-width: 0; }
+    .board .cell { border-color: rgba(246,241,231,.27); }
+    .cell.corner::after { background: rgba(246,241,231,.44); }
+    .cell.legal::before { width: 64%; height: 64%; border-width: 3px; box-shadow: 0 0 0 2px rgba(255,253,248,.2); }
+    .cell.legal::after { width: 9%; height: 9%; }
+    @media (min-width: 561px) {
+      .title-screen { align-content: center; }
+      .setup-panel { display: grid; gap: 0; margin-top: 20px; padding: 14px 0 0; }
+      .setup-field { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 16px; min-height: 80px; padding: 10px 0; border-top: 1px solid var(--line); }
+      .setup-field:last-child { border-bottom: 1px solid var(--line); }
+      .setup-label { margin: 0; font-size: 20px; line-height: 1.5; }
+      .setup-row { min-width: 0; display: flex; flex-wrap: nowrap; gap: 8px; margin: 0; }
+      .setup-row .choice-button, .setup-row .choice-button.small { min-width: 0; min-height: 64px; flex: 1 1 0; font-size: 18px; }
+      .small-note { font-size: 20px; line-height: 1.6; }
+      .quick-how { margin-top: 16px; }
+    }
+    @media (max-width: 900px) and (min-width: 561px) {
+      .quick-how-item { grid-template-columns: 42px minmax(0, 1fr); gap: 6px; }
+      .quick-how-item .mini-board { width: 42px; }
+      .quick-how-item p { font-size: 14px; }
+    }
+    @media (max-width: 560px) {
+      .quick-how { display: none; }
+      .sound-mark { width: 22px; height: 22px; flex-basis: 22px; }
+      .setup-field { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button id="backButton" class="text-button" type="button">もどる</button>
+      <div class="brand">リバーシ</div>
+      <div class="top-actions">
+        <button id="soundButton" class="icon-button" type="button" aria-pressed="false" aria-label="音をつける"><span class="sound-mark off" aria-hidden="true"><i></i></span><span class="sound-text">音なし</span></button>
+        <button id="settingsButton" class="text-button" type="button">せってい</button>
+      </div>
+    </header>
+
+    <main id="titleScreen" class="screen title-screen">
+      <section class="title-art" aria-label="リバーシの盤面の絵">
+        <div id="artBoard" class="art-board" aria-hidden="true"></div>
+      </section>
+      <section class="title-copy">
+        <p class="eyebrow">あそぶ盤のゲーム</p>
+        <h1><span>リバーシ</span><span class="title-mark" aria-hidden="true"><i class="black"></i><i class="white"></i></span></h1>
+        <p class="lead">石をはさんで、自分の色をふやそう。<br>ゆっくり考えても大丈夫。</p>
+        <div class="title-buttons">
+          <button id="startButton" class="primary-button" type="button">あそぶ</button>
+          <button id="howButton" class="text-button subtle-link" type="button">あそびかた</button>
+        </div>
+        <div class="setup-panel" aria-label="あそぶ設定">
+          <div class="setup-field"><p class="setup-label">あいて</p><div class="setup-row"><button id="twoPlayerChoice" class="choice-button" type="button" aria-pressed="false">ふたりで</button><button id="computerChoice" class="choice-button" type="button" aria-pressed="true">コンピューター</button></div></div>
+          <div class="setup-field"><p class="setup-label">盤の大きさ</p><div class="setup-row"><button id="smallBoardChoice" class="choice-button small" type="button" aria-pressed="false">6×6</button><button id="largeBoardChoice" class="choice-button small" type="button" aria-pressed="true">8×8</button></div></div>
+          <div id="difficultyChoices" class="setup-field"><p class="setup-label">強さ</p><div class="setup-row"><button class="choice-button small difficulty-choice" type="button" data-difficulty="weak" aria-pressed="false">よわい</button><button class="choice-button small difficulty-choice" type="button" data-difficulty="normal" aria-pressed="true">ふつう</button><button class="choice-button small difficulty-choice" type="button" data-difficulty="strong" aria-pressed="false">つよい</button></div></div>
+        </div>
+        <div class="quick-how" aria-label="あそびかたの3つの手順">
+          <div class="quick-how-item"><div class="mini-board" aria-hidden="true"><i class="mini-cell"></i><i class="mini-cell hint"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"><b class="mini-stone white"></b></i><i class="mini-cell"><b class="mini-stone black"></b></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i></div><p>① 白い輪に おく</p></div>
+          <div class="quick-how-item"><div class="mini-board" aria-hidden="true"><i class="mini-cell"></i><i class="mini-cell"><b class="mini-stone black"></b></i><i class="mini-cell"><b class="mini-stone white"></b></i><i class="mini-cell hint"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i></div><p>② あいての石を はさむ</p></div>
+          <div class="quick-how-item"><div class="mini-board" aria-hidden="true"><i class="mini-cell"></i><i class="mini-cell"><b class="mini-stone black"></b></i><i class="mini-cell changed"><b class="mini-stone white"></b></i><i class="mini-cell"><b class="mini-stone black"></b></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i></div><p>③ はさんだ石が じぶんの色に なる</p></div>
+        </div>
+      </section>
+    </main>
+
+    <main id="gameScreen" class="screen game-screen hidden">
+      <div class="game-layout">
+        <section class="board-column">
+          <div class="game-heading"><div><h2>盤をみて、置こう</h2><p id="sizeNote" class="small-note"><span id="sizeValue">8×8</span>・<span id="gameModeNote">コンピューターと</span>・ゆっくり遊べます</p></div></div>
+          <div class="board-wrap">
+            <div id="boardTurn" class="board-turn"><span id="boardTurnStone" class="turn-stone black" aria-hidden="true"></span><span id="boardTurnText">くろの番です</span><span class="board-turn-hint" aria-hidden="true">白い輪に置けるよ</span></div>
+            <div id="board" class="board" role="grid" aria-label="リバーシの盤"></div>
+          </div>
+        </section>
+        <aside class="status-column">
+          <section class="score-panel" aria-label="石の数">
+            <div class="score-row"><span class="score-label"><i class="score-dot black" aria-hidden="true"></i><span id="blackName">くろ</span></span><strong id="blackScore" class="score-number">2</strong></div>
+            <div class="score-row"><span class="score-label"><i class="score-dot white" aria-hidden="true"></i><span id="whiteName">しろ</span></span><strong id="whiteScore" class="score-number">2</strong></div>
+          </section>
+          <section class="control-panel">
+            <button id="undoButton" class="text-button" type="button">1手 もどす</button>
+            <button id="newGameButton" class="text-button" type="button">さいしょから</button>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <section id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <h2 id="settingsTitle">せってい <button class="modal-close" type="button" data-close="settingsModal">とじる</button></h2>
+      <div class="setting-line"><p>置けるところを輪で示す</p><button id="hintsButton" class="choice-button" type="button" aria-pressed="true">つかう</button></div>
+      <div class="setting-line"><p>うごきをへらす</p><button id="reduceButton" class="choice-button" type="button" aria-pressed="false">つかわない</button></div>
+      <div class="setting-line"><p>ふたりで向かい合わせ</p><button id="faceButton" class="choice-button" type="button" aria-pressed="false">つかわない</button></div>
+      <p class="small-note">音は右上のボタンで、あとからつけられます。</p>
+    </div>
+  </section>
+
+  <section id="howModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+    <div class="modal">
+      <h2 id="howTitle">あそびかた <button class="modal-close" type="button" data-close="howModal">とじる</button></h2>
+      <p class="how-intro">置く場所を見つけて、石をはさんで、色を変えよう。</p>
+      <div class="how-steps">
+        <article class="how-step"><h3>① おく</h3><div class="mini-board" aria-hidden="true"><i class="mini-cell"></i><i class="mini-cell hint"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"><b class="mini-stone white"></b></i><i class="mini-cell"><b class="mini-stone black"></b></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i></div><p>明るい輪の場所に置きます。</p></article>
+        <article class="how-step"><h3>② はさむ</h3><div class="mini-board" aria-hidden="true"><i class="mini-cell"></i><i class="mini-cell"><b class="mini-stone black"></b></i><i class="mini-cell"><b class="mini-stone white"></b></i><i class="mini-cell hint"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i></div><p>じぶんの石で、あいての石をはさみます。</p></article>
+        <article class="how-step"><h3>③ いろがかわる</h3><div class="mini-board" aria-hidden="true"><i class="mini-cell"></i><i class="mini-cell"><b class="mini-stone black"></b></i><i class="mini-cell changed"><b class="mini-stone white"></b></i><i class="mini-cell"><b class="mini-stone black"></b></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i><i class="mini-cell"></i></div><p>間の石が、じぶんの色になります。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="endPanel" class="end-panel hidden" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="end-card">
+      <p class="eyebrow">おわり</p>
+      <h2 id="endTitle">さいごまで できたね</h2>
+      <div class="end-scores"><div class="end-score"><div class="end-score-head"><i class="score-dot black" aria-hidden="true"></i><span id="endBlackName">くろ</span></div><strong><span id="endBlack">0</span><span class="end-unit">まい</span></strong></div><div class="end-score"><div class="end-score-head"><i class="score-dot white" aria-hidden="true"></i><span id="endWhiteName">しろ</span></div><strong><span id="endWhite">0</span><span class="end-unit">まい</span></strong></div></div>
+      <p id="winnerText" aria-live="polite">おなじてん！</p>
+      <div class="end-actions"><button id="againButton" class="end-button" type="button">もういちど あそぶ</button><button id="titleButton" class="end-button secondary" type="button">メニューへ</button></div>
+    </div>
+  </section>
+
+  <script id="logic">
+  (() => {
+    const EMPTY = 0, BLACK = 1, WHITE = 2;
+    const DIRECTIONS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+    const opponent = (player) => player === BLACK ? WHITE : BLACK;
+    const indexOf = (row, col, size) => row * size + col;
+    const rowOf = (index, size) => Math.floor(index / size);
+    const colOf = (index, size) => index % size;
+    function initialBoard(size = 8) {
+      const board = Array(size * size).fill(EMPTY);
+      const mid = size / 2;
+      board[indexOf(mid - 1, mid - 1, size)] = WHITE;
+      board[indexOf(mid - 1, mid, size)] = BLACK;
+      board[indexOf(mid, mid - 1, size)] = BLACK;
+      board[indexOf(mid, mid, size)] = WHITE;
+      return board;
+    }
+    function getFlips(board, move, player, size = Math.sqrt(board.length)) {
+      if (!Number.isInteger(move) || board[move] !== EMPTY) return [];
+      const flips = [];
+      const enemy = opponent(player);
+      const startRow = rowOf(move, size), startCol = colOf(move, size);
+      for (const [dr, dc] of DIRECTIONS) {
+        const line = [];
+        let r = startRow + dr, c = startCol + dc;
+        while (r >= 0 && r < size && c >= 0 && c < size && board[indexOf(r,c,size)] === enemy) {
+          line.push(indexOf(r,c,size)); r += dr; c += dc;
+        }
+        if (line.length && r >= 0 && r < size && c >= 0 && c < size && board[indexOf(r,c,size)] === player) flips.push(...line);
+      }
+      return flips;
+    }
+    function getLegalMoves(board, player, size = Math.sqrt(board.length)) {
+      const moves = [];
+      for (let i = 0; i < board.length; i++) if (board[i] === EMPTY && getFlips(board, i, player, size).length) moves.push(i);
+      return moves;
+    }
+    function applyMove(board, move, player, size = Math.sqrt(board.length)) {
+      const flips = getFlips(board, move, player, size);
+      if (!flips.length) return { board: board.slice(), flips: [], valid: false };
+      const next = board.slice(); next[move] = player; for (const index of flips) next[index] = player;
+      return { board: next, flips, valid: true };
+    }
+    function countStones(board) {
+      return board.reduce((counts, stone) => { if (stone === BLACK) counts.black++; if (stone === WHITE) counts.white++; return counts; }, {black:0, white:0});
+    }
+    function isGameOver(board, size = Math.sqrt(board.length)) { return getLegalMoves(board, BLACK, size).length === 0 && getLegalMoves(board, WHITE, size).length === 0; }
+    function seededRng(seed) {
+      let value = (Number(seed) >>> 0) || 1;
+      return () => { value += 0x6D2B79F5; let t = value; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    }
+    function chooseComputerMove(board, player, difficulty = 'normal', rng = Math.random, size = Math.sqrt(board.length)) {
+      const moves = getLegalMoves(board, player, size);
+      if (!moves.length) return null;
+      const cornerSet = new Set([0, size - 1, size * (size - 1), size * size - 1]);
+      const corners = moves.filter((move) => cornerSet.has(move));
+      if (corners.length) return corners[Math.floor(rng() * corners.length)];
+      const scored = moves.map((move) => ({move, flips: getFlips(board, move, player, size).length}));
+      if (difficulty === 'weak') {
+        const smallest = Math.min(...scored.map((entry) => entry.flips));
+        const gentle = scored.filter((entry) => entry.flips === smallest).map((entry) => entry.move);
+        if (rng() < .6) return gentle[Math.floor(rng() * gentle.length)];
+        return moves[Math.floor(rng() * moves.length)];
+      }
+      if (difficulty === 'normal') {
+        scored.sort((a,b) => b.flips - a.flips || a.move - b.move);
+        const best = scored[0].flips;
+        const candidates = scored.filter((entry) => entry.flips === best).map((entry) => entry.move);
+        return candidates[Math.floor(rng() * candidates.length)];
+      }
+      const weights = [120,-25,20,5,5,20,-25,120];
+      const value = (move) => { const r = rowOf(move,size), c = colOf(move,size); return weights[r] + weights[c] + getFlips(board,move,player,size).length * 3; };
+      let bestMove = moves[0], bestScore = -Infinity;
+      for (const move of moves) {
+        const result = applyMove(board, move, player, size);
+        const reply = getLegalMoves(result.board, opponent(player), size);
+        const replyBest = reply.length ? Math.max(...reply.map((next) => value(next))) : 0;
+        const score = value(move) - replyBest * .35 + getFlips(board,move,player,size).length;
+        if (score > bestScore) { bestScore = score; bestMove = move; }
+      }
+      return bestMove;
+    }
+    const api = { EMPTY, BLACK, WHITE, opponent, initialBoard, getFlips, getLegalMoves, applyMove, countStones, isGameOver, seededRng, chooseComputerMove };
+    const root = typeof window !== 'undefined' ? window : globalThis;
+    root.GameLogic = api;
+  })();
+  </script>
+  <script>
+  (() => {
+    const L = window.GameLogic;
+    const $ = (id) => document.getElementById(id);
+    const storageKey = 'reversi-settings-v2';
+    const saved = (() => { try { return JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) { return {}; } })();
+    const state = {
+      screen: 'title', size: window.matchMedia('(max-width: 560px)').matches ? 6 : 8,
+      mode: 'computer', difficulty: 'normal', board: [], turn: L.BLACK, lastMove: null,
+      history: [], busy: false, over: false, legal: [], notice: '',
+      settings: { sound: false, hints: true, reduce: false, face: false, ...saved }
+    };
+    let audioContext = null;
+    const timers = new Set();
+    const reduced = () => state.settings.reduce || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const later = (fn, ms) => { const id = window.setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
+    const stopTimers = () => { for (const id of timers) window.clearTimeout(id); timers.clear(); state.busy = false; };
+    const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(state.settings)); } catch (_) {} };
+    const rng = (() => { const value = new URLSearchParams(location.search).get('seed'); return value == null ? Math.random : L.seededRng(value); })();
+    const playerName = (player) => player === L.BLACK ? 'くろ' : 'しろ';
+    const resultName = (player) => state.mode === 'computer' ? (player === L.BLACK ? 'あなた（くろ）' : 'コンピューター（しろ）') : playerName(player);
+    const boardHint = () => {
+      if (state.over) return '';
+      if (state.busy && state.mode === 'computer' && state.turn === L.WHITE) return '考えています';
+      if (state.mode === 'computer' && state.turn === L.WHITE) return 'コンピューターが置くよ';
+      if (state.notice && !state.notice.endsWith('の番です') && state.notice.length <= 18) return state.notice;
+      return state.settings.hints ? '白い輪に置けるよ' : '置ける所を選んでね';
+    };
+    const snapshot = () => ({ board: state.board.slice(), turn: state.turn, lastMove: state.lastMove, over: state.over, notice: state.notice });
+    const restore = (item) => { state.board = item.board.slice(); state.turn = item.turn; state.lastMove = item.lastMove; state.over = item.over; state.notice = item.notice || ''; state.legal = L.getLegalMoves(state.board, state.turn, state.size); render(); };
+    function playTone() {
+      if (!state.settings.sound) return;
+      if (!audioContext) return;
+      try { const oscillator = audioContext.createOscillator(), gain = audioContext.createGain(); oscillator.frequency.value = 420; gain.gain.setValueAtTime(.035, audioContext.currentTime); gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + .12); oscillator.connect(gain).connect(audioContext.destination); oscillator.start(); oscillator.stop(audioContext.currentTime + .12); } catch (_) {}
+    }
+    function setScreen(screen) { stopTimers(); state.screen = screen; $('titleScreen').classList.toggle('hidden', screen !== 'title'); $('gameScreen').classList.toggle('hidden', screen !== 'game'); $('backButton').disabled = screen === 'title'; if (screen === 'game') render(); }
+    function startGame() { stopTimers(); state.board = L.initialBoard(state.size); state.turn = L.BLACK; state.lastMove = null; state.history = []; state.over = false; state.notice = '光る輪の中から、置きたい所を1つ押してね'; state.legal = L.getLegalMoves(state.board, state.turn, state.size); $('endPanel').classList.add('hidden'); setScreen('game'); }
+    function renderArtBoard() {
+      const art = $('artBoard'); art.style.setProperty('--size', state.size); art.innerHTML = '';
+      const opening = L.initialBoard(state.size);
+      opening.forEach((stoneValue) => {
+        const cell = document.createElement('i'); cell.className = 'art-cell';
+        if (stoneValue !== L.EMPTY) { const stone = document.createElement('b'); stone.className = `art-stone ${stoneValue === L.BLACK ? 'black' : 'light'}`; cell.appendChild(stone); }
+        art.appendChild(cell);
+      });
+    }
+    function renderBoard() {
+      const board = $('board'); board.classList.toggle('turn-black', state.turn === L.BLACK); board.classList.toggle('turn-white', state.turn === L.WHITE); board.style.setProperty('--size', state.size); board.parentElement.style.setProperty('--size', state.size); board.setAttribute('aria-rowcount', state.size); board.innerHTML = '';
+      const legal = new Set(state.legal);
+      const markerRows = new Set([1, state.size - 2]);
+      for (let i = 0; i < state.board.length; i++) {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'cell'; button.setAttribute('role','gridcell');
+        const row = Math.floor(i / state.size) + 1, col = i % state.size + 1;
+        button.setAttribute('aria-label', `${row}行 ${col}列 ${state.board[i] === L.BLACK ? 'くろの石' : state.board[i] === L.WHITE ? 'しろの石' : legal.has(i) ? '置ける場所' : '空き場所'}`);
+        if (markerRows.has(row - 1) && markerRows.has(col - 1)) button.classList.add('corner');
+        if (state.settings.hints && legal.has(i) && !state.busy) button.classList.add('legal');
+        if (state.lastMove === i) button.classList.add('last');
+        if (state.board[i] !== L.EMPTY) { const stone = document.createElement('span'); stone.className = `stone ${state.board[i] === L.BLACK ? 'black' : 'white'}`; stone.setAttribute('aria-hidden','true'); button.appendChild(stone); }
+        button.disabled = state.busy || state.over || state.turn === L.WHITE && state.mode === 'computer' || !legal.has(i);
+        button.addEventListener('click', () => handleMove(i)); board.appendChild(button);
+      }
+    }
+    function render() {
+      renderArtBoard(); renderBoard(); const counts = L.countStones(state.board);
+      $('blackScore').textContent = counts.black; $('whiteScore').textContent = counts.white;
+      $('boardTurn').classList.toggle('turn-white', state.turn === L.WHITE); $('boardTurn').classList.toggle('turn-black', state.turn === L.BLACK);
+      $('boardTurnStone').className = `turn-stone ${state.turn === L.BLACK ? 'black' : 'white'}`; $('boardTurnText').textContent = state.over ? 'おわり' : `${playerName(state.turn)}の番です`; $('boardTurn').querySelector('.board-turn-hint').textContent = boardHint();
+      $('whiteScore').closest('.score-row').classList.toggle('face-turned', state.mode === 'two' && state.settings.face);
+      $('sizeValue').textContent = `${state.size}×${state.size}`;
+      $('gameModeNote').textContent = state.mode === 'computer' ? 'コンピューターと' : 'ふたりで';
+      $('undoButton').disabled = state.history.length === 0 || state.busy;
+      $('hintsButton').setAttribute('aria-pressed', String(state.settings.hints)); $('hintsButton').textContent = state.settings.hints ? 'つかう' : 'つかわない';
+      $('reduceButton').setAttribute('aria-pressed', String(state.settings.reduce)); $('reduceButton').textContent = state.settings.reduce ? 'つかう' : 'つかわない';
+      $('faceButton').setAttribute('aria-pressed', String(state.settings.face)); $('faceButton').textContent = state.settings.face ? 'つかう' : 'つかわない';
+      $('soundButton').setAttribute('aria-pressed', String(state.settings.sound)); $('soundButton').setAttribute('aria-label', state.settings.sound ? '音をけす' : '音をつける'); $('soundButton').querySelector('.sound-mark').className = `sound-mark ${state.settings.sound ? 'on' : 'off'}`; $('soundButton').querySelector('.sound-text').textContent = state.settings.sound ? '音あり' : '音なし';
+      $('twoPlayerChoice').setAttribute('aria-pressed', String(state.mode === 'two')); $('computerChoice').setAttribute('aria-pressed', String(state.mode === 'computer'));
+      $('smallBoardChoice').setAttribute('aria-pressed', String(state.size === 6)); $('largeBoardChoice').setAttribute('aria-pressed', String(state.size === 8));
+      $('difficultyChoices').classList.toggle('hidden', state.mode !== 'computer'); document.querySelectorAll('.difficulty-choice').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.difficulty === state.difficulty)));
+    }
+    function finishIfNeeded() {
+      const other = L.opponent(state.turn), currentMoves = L.getLegalMoves(state.board, state.turn, state.size), otherMoves = L.getLegalMoves(state.board, other, state.size);
+      if (!currentMoves.length && !otherMoves.length || !state.board.includes(L.EMPTY)) { state.over = true; state.legal = []; render(); showEnd(); return true; }
+      return false;
+    }
+    function resolveTurn() {
+      if (finishIfNeeded()) return;
+      state.legal = L.getLegalMoves(state.board, state.turn, state.size);
+      if (!state.legal.length) {
+        state.notice = `${playerName(state.turn)}は置けるところがないので、パスします`;
+        state.turn = L.opponent(state.turn); state.legal = L.getLegalMoves(state.board, state.turn, state.size); render();
+        if (finishIfNeeded()) return;
+      } else { state.notice = `${playerName(state.turn)}の番です`; render(); }
+      maybeComputer();
+    }
+    function handleMove(index) { if (state.busy || state.over || !state.legal.includes(index) || (state.mode === 'computer' && state.turn === L.WHITE)) return; makeMove(index, state.turn); }
+    function makeMove(index, player) {
+      const result = L.applyMove(state.board, index, player, state.size); if (!result.valid) return;
+      state.history.push(snapshot()); state.board = result.board; state.lastMove = index; state.turn = L.opponent(player); state.notice = `${playerName(player)}が置きました`; state.busy = !reduced(); state.legal = L.getLegalMoves(state.board, state.turn, state.size); render(); playTone();
+      const wait = reduced() ? 0 : Math.min(360, Math.max(120, result.flips.length * 120)); later(() => { state.busy = false; resolveTurn(); }, wait);
+    }
+    function maybeComputer() {
+      if (state.over || state.mode !== 'computer' || state.turn !== L.WHITE || !state.legal.length) return;
+      state.busy = true; state.notice = 'コンピューターが考えています'; render();
+      later(() => { state.busy = false; const move = L.chooseComputerMove(state.board, L.WHITE, state.difficulty, rng, state.size); if (move == null) { resolveTurn(); return; } makeMove(move, L.WHITE); }, reduced() ? 0 : 420);
+    }
+    function undo() {
+      if (state.busy || !state.history.length) return;
+      const steps = state.mode === 'computer' && state.turn === L.BLACK ? Math.min(2, state.history.length) : 1;
+      let item; for (let i = 0; i < steps; i++) item = state.history.pop(); if (item) restore(item); state.notice = 'ひとつもどしました'; render();
+    }
+    function showEnd() {
+      const counts = L.countStones(state.board); $('endBlack').textContent = counts.black; $('endWhite').textContent = counts.white;
+      $('endBlackName').textContent = resultName(L.BLACK); $('endWhiteName').textContent = resultName(L.WHITE);
+      $('endBlack').closest('.end-score').classList.toggle('winner', counts.black > counts.white);
+      $('endWhite').closest('.end-score').classList.toggle('winner', counts.white > counts.black);
+      const winner = counts.black > counts.white ? L.BLACK : L.WHITE;
+      const winnerLabel = state.mode === 'computer' ? (winner === L.BLACK ? 'あなた' : 'コンピューター') : playerName(winner);
+      $('winnerText').textContent = counts.black === counts.white ? 'おなじてん！' : `${winnerLabel}のかち`;
+      $('endPanel').classList.remove('hidden');
+    }
+    function toggleSound() {
+      if (!state.settings.sound) { const AudioCtor = window.AudioContext || window.webkitAudioContext; if (AudioCtor) { try { audioContext = audioContext || new AudioCtor(); audioContext.resume?.(); } catch (_) {} } }
+      state.settings.sound = !state.settings.sound; save(); render();
+    }
+    function closeModals() { $('settingsModal').classList.add('hidden'); $('howModal').classList.add('hidden'); }
+    $('startButton').addEventListener('click', startGame); $('howButton').addEventListener('click', () => $('howModal').classList.remove('hidden'));
+    $('backButton').addEventListener('click', () => { if (state.screen === 'game') { closeModals(); $('endPanel').classList.add('hidden'); setScreen('title'); } });
+    $('settingsButton').addEventListener('click', () => $('settingsModal').classList.remove('hidden')); $('soundButton').addEventListener('click', toggleSound);
+    $('undoButton').addEventListener('click', undo); $('newGameButton').addEventListener('click', startGame);
+    $('againButton').addEventListener('click', startGame); $('titleButton').addEventListener('click', () => { $('endPanel').classList.add('hidden'); setScreen('title'); });
+    $('hintsButton').addEventListener('click', () => { state.settings.hints = !state.settings.hints; save(); render(); });
+    $('reduceButton').addEventListener('click', () => { state.settings.reduce = !state.settings.reduce; save(); render(); });
+    $('faceButton').addEventListener('click', () => { state.settings.face = !state.settings.face; save(); render(); });
+    $('twoPlayerChoice').addEventListener('click', () => { state.mode = 'two'; render(); });
+    $('computerChoice').addEventListener('click', () => { state.mode = 'computer'; render(); });
+    $('smallBoardChoice').addEventListener('click', () => { state.size = 6; render(); });
+    $('largeBoardChoice').addEventListener('click', () => { state.size = 8; render(); });
+    document.querySelectorAll('.difficulty-choice').forEach((button) => button.addEventListener('click', () => { state.difficulty = button.dataset.difficulty; render(); }));
+    document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeModals));
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => backdrop.addEventListener('click', (event) => { if (event.target === backdrop) backdrop.classList.add('hidden'); }));
+    state.board = L.initialBoard(state.size); state.legal = L.getLegalMoves(state.board, state.turn, state.size); render();
+  })();
+  </script>
+</body>
+</html>

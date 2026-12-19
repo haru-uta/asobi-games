@@ -1,0 +1,15 @@
+{
+  "name": "\u304d\u3082\u3061\u306e\u706b\u5c71",
+  "short_name": "\u304d\u3082\u3061\u306e\u706b\u5c71",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F1E7",
+  "theme_color": "#F6F1E7",
+  "icons": [{
+    "src": "icon.svg",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any maskable"
+  }]
+}
