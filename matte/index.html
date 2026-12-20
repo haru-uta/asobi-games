@@ -86,8 +86,8 @@
     @media (max-width:600px){.top-action{min-height:64px}}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
   </style>
-<style id="kit" data-kit-version="2.1.0">
-/* kit 2.1.0 */
+<style id="kit" data-kit-version="2.2.0">
+/* kit 2.2.0 */
 #kit-root {
   --kit-ground: #f6f1e7;
   --kit-paper: #fffdf8;
@@ -469,7 +469,7 @@
   --kit-paper: #fffcf6;
   --kit-paper-2: #f7f1e6;
   --kit-ink: #26231f;
-  --kit-muted: #5c554b;
+  --kit-muted: #4a443c;
   --kit-green: #2b684c;
   --kit-green-hi: #3a7d5e;
   --kit-green-lo: #1f513a;
@@ -693,13 +693,142 @@
   #kit-root .kit-settings-modal .kit-modal-body { max-height: calc(var(--kit-viewport-height) - 20px - 150px); padding-bottom: 28px; }
 }
 
+/* ---- 2.2 の顔「はこっこ」：あそび箱の案内役（木の箱に緑の布の結び目）。全ゲーム共通の印 ---- */
+#kit-root { --kit-face-calm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 5 54 57'%3E%3Cellipse cx='32' cy='59' rx='22' ry='3' fill='%235a3d22' opacity='.18'/%3E%3Crect x='9' y='26' width='46' height='31' rx='7' fill='%23e3b578' stroke='%2393622f' stroke-width='2.2'/%3E%3Cpath d='M14 52h36' stroke='%23c99456' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14.5 33v12' stroke='%23f3d3a2' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='7' y='17' width='50' height='12' rx='5' fill='%233d7a5c' stroke='%2324543d' stroke-width='2'/%3E%3Cpath d='M11 21h30' stroke='%237fb595' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M32 15c-6-9-17-8-15-1 2 6 10 5 15 1z' fill='%233d7a5c'/%3E%3Cpath d='M32 15c6-9 17-8 15-1-2 6-10 5-15 1z' fill='%233d7a5c'/%3E%3Cpath d='M22 11c3-2 6-1 8 2' stroke='%237fb595' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%2324543d'/%3E%3Cellipse cx='19.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Cellipse cx='44.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Ccircle cx='25' cy='39' r='3.2' fill='%2333251a'/%3E%3Ccircle cx='39' cy='39' r='3.2' fill='%2333251a'/%3E%3Ccircle cx='26' cy='38' r='1' fill='%23fff'/%3E%3Ccircle cx='40' cy='38' r='1' fill='%23fff'/%3E%3Cpath d='M28.5 45q3.5 3.4 7 0' stroke='%2333251a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); --kit-face-happy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 5 54 57'%3E%3Cellipse cx='32' cy='59' rx='22' ry='3' fill='%235a3d22' opacity='.18'/%3E%3Crect x='9' y='26' width='46' height='31' rx='7' fill='%23e3b578' stroke='%2393622f' stroke-width='2.2'/%3E%3Cpath d='M14 52h36' stroke='%23c99456' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14.5 33v12' stroke='%23f3d3a2' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='7' y='17' width='50' height='12' rx='5' fill='%233d7a5c' stroke='%2324543d' stroke-width='2'/%3E%3Cpath d='M11 21h30' stroke='%237fb595' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M32 15c-6-9-17-8-15-1 2 6 10 5 15 1z' fill='%233d7a5c'/%3E%3Cpath d='M32 15c6-9 17-8 15-1-2 6-10 5-15 1z' fill='%233d7a5c'/%3E%3Cpath d='M22 11c3-2 6-1 8 2' stroke='%237fb595' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%2324543d'/%3E%3Cellipse cx='19.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Cellipse cx='44.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Cpath d='M21.5 40q3.5-4.6 7 0M35.5 40q3.5-4.6 7 0' stroke='%2333251a' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27 44.5h10q-1 6.5-5 6.5t-5-6.5z' fill='%239c3b33' stroke='%2333251a' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+#kit-root .kit-hint { display: flex; align-items: center; gap: 12px; }
+#kit-root .kit-hint::before { content: ""; display: block; flex: 0 0 40px; width: 40px; height: 40px; margin: 0; border: 0; border-radius: 0; background: var(--kit-face-calm) center / contain no-repeat; }
+#kit-root .kit-hint:empty::before { opacity: .55; }
+#kit-root .kit-result h2 { display: flex; align-items: center; justify-content: center; gap: 14px; }
+#kit-root .kit-result h2::before { content: ""; display: block; flex: 0 0 auto; width: 1.45em; height: 1.45em; background: var(--kit-face-happy) center / contain no-repeat; }
+@media (min-width: 600px) {
+  #kit-root .kit-title::before { content: ""; display: inline-block; width: 1.25em; height: 1.25em; margin: 0 .35em 0 0; vertical-align: -.28em; background: var(--kit-face-calm) center / contain no-repeat; }
+}
+@media (max-width: 599px) {
+  #kit-root .kit-hint { gap: 8px; }
+  #kit-root .kit-hint::before { flex-basis: 30px; width: 30px; height: 30px; }
+  #kit-root .kit-result h2 { gap: 10px; }
+}
+
+/* ---- 2.2 の iPad 横：右の列を盤の上端と下端にそろえる（上は手番・ヒント・得点、操作は下） ---- */
+@media (min-width: 900px) and (orientation: landscape) {
+  #kit-root .kit-side { justify-content: flex-start; }
+  #kit-root .kit-side > :last-child:not(:first-child) { margin-top: auto; }
+}
+
+/* ---- 2.2 のスマホのおわり：3人以上は札を低くして、全員と2つのボタンが1画面に入るように ---- */
+@media (max-width: 599px) {
+  #kit-root .kit-result h2 { flex-direction: column; gap: 4px; }
+  #kit-root .kit-result h2::before { width: 44px; height: 44px; }
+  #kit-root .kit-result { padding-left: 16px; padding-right: 16px; }
+  #kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-card { min-height: 0; padding: 6px 14px; }
+  #kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-value { font-size: 32px; }
+  #kit-root .kit-result:has(.kit-result-scores > :nth-child(3)) { gap: 14px; padding-top: 16px; padding-bottom: 16px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-figure { height: clamp(96px, calc(100dvh - 720px), 128px); min-height: 96px; }
+  #kit-root .kit-result-modal .kit-result-scores:has(> :nth-child(3)) .kit-score-value { font-size: 34px; }
+}
+
+/* 2.2 の iPad横のおわり：絵があるときは、絵を左・札を右に並べて、スクロールなしで1画面に収める */
+@media (min-width: 900px) and (orientation: landscape) and (max-height: 900px) {
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: 24px; row-gap: 14px; padding-top: 18px; padding-bottom: 18px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) > :not(.kit-result-figure):not(.kit-result-scores) { grid-column: 1 / -1; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-figure { height: 100%; min-height: 220px; max-height: 340px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-scores { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-scores .kit-score-card { min-height: 0; padding: 8px 16px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-scores .kit-score-value { font-size: 40px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) h2 { font-size: 40px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-lines:has(> :nth-child(3)) { grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: center; column-gap: 40px; }
+}
+
+/* 2.2 のスマホの設定：「あり／なし」の切り替えは名前の右に置き、設定の小窓を短くする */
+@media (max-width: 599px) {
+  #kit-root .kit-setting-row:has(> .kit-switch) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; }
+  #kit-root .kit-setting-row > .kit-switch { width: 136px; min-width: 136px; }
+  #kit-root .kit-setting-group { margin-bottom: 18px; }
+  #kit-root .kit-setting-group h3 { margin-bottom: 2px; }
+}
+
+/* 2.2 の手番の丸：黒でなく、その人の色でぬる */
+#kit-root .kit-turn::before { background: var(--kit-turn-color, currentColor); }
+
+/* 2.2 のスマホのおわり（札が3枚以上）：小さな盤の絵は外し、札とひとことを全部1画面に入れる */
+@media (max-width: 599px) {
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-figure { display: none; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-lines { font-size: 16px; line-height: 1.5; }
+}
+
+/* 2.2 の形：ほし（star）も札と手番に出す。席と盤の駒の形とそろえる */
+#kit-root .kit-score-marker[data-shape="star"] { border: 0; border-radius: 0; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+#kit-root .kit-turn[data-shape="star"]::before { border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+/* 2.2 のスマホのヒント：1行に詰めず、2行まで折り返して最後まで読めるようにする */
+@media (max-width: 599px) {
+  #kit-root .kit-hint { white-space: normal; line-height: 1.35; overflow-wrap: anywhere; }
+}
+
+/* 2.2 のあそびかたの印：見本の絵の上に「ここ」を示す金の矢印と輪（動かさない）。
+   使い方：figure の中の盤に position:relative を付け、<span class="kit-mark-arrow"> や <span class="kit-mark-ring"> を
+   style="left:…;top:…" で置く。色は置ける所の印と同じ金（#ffd45c）に、濃い茶のふちを付けて、緑の盤でも紙の地でも見える */
+#kit-root .kit-mark-arrow, #kit-root .kit-mark-ring { position: absolute; z-index: 3; pointer-events: none; }
+#kit-root .kit-mark-arrow { width: 26px; height: 30px; transform: translate(-50%, -100%); background: #ffd45c; clip-path: polygon(30% 0, 70% 0, 70% 50%, 100% 50%, 50% 100%, 0 50%, 30% 50%); filter: drop-shadow(0 0 0 #6b4a16) drop-shadow(0 1px 0 #6b4a16) drop-shadow(0 -1px 0 #6b4a16) drop-shadow(1px 0 0 #6b4a16) drop-shadow(-1px 0 0 #6b4a16); }
+#kit-root .kit-mark-ring { width: 34px; height: 34px; transform: translate(-50%, -50%); border: 3px dashed #ffd45c; border-radius: 50%; box-shadow: 0 0 0 2px rgba(107, 74, 22, .55), inset 0 0 0 2px rgba(107, 74, 22, .35); }
+#kit-root .kit-mark-label { position: absolute; z-index: 3; transform: translate(-50%, 0); padding: 2px 8px; border-radius: 999px; background: #ffd45c; color: #3b2a0c; font-size: 14px; font-weight: 700; line-height: 1.4; white-space: nowrap; box-shadow: 0 1px 0 #6b4a16; pointer-events: none; }
+
+/* 2.2 のスマホのあそびかた：見本の絵を大きくして、下の空きを減らす */
+@media (max-width: 599px) {
+  #kit-root .kit-howto-figure { min-height: 220px; }
+  #kit-root .kit-howto-figure > .kit-demo-board { height: 200px; width: min(100%, 340px); }
+}
+
+/* 2.2 の「あり／なし」：つまみが左右に動く切りかえにする（12/20 採点「おとをならす：なし が分かりにくい」）。
+   なし＝うすい灰色の溝でつまみが左、あり＝緑の溝でつまみが右。字は つまみと反対がわに出す。動きは 120ms だけ */
+#kit-root .kit-setting-row > .kit-switch,
+#kit-root .kit-setting-row > .kit-switch:hover,
+#kit-root .kit-setting-row > .kit-switch:active {
+  width: 144px; min-width: 144px; flex: 0 0 auto; min-height: 64px; height: 64px;
+  padding: 0 20px 0 60px; border: 2px solid #cfc3ad; border-radius: 999px;
+  background: linear-gradient(180deg, #ddd3c1 0%, #ebe3d4 30%, #efe8db 100%); color: #4d463d; font-weight: 800; text-align: center;
+  box-shadow: none; transform: none;
+}
+#kit-root .kit-setting-row > .kit-switch::before {
+  left: 7px; width: 46px; height: 46px; border: 0; border-radius: 50%;
+  background: #fffdf8; box-shadow: 0 2px 0 #c9bba2, 0 3px 6px rgba(60, 40, 20, .18);
+  transition: left 120ms var(--kit-ease);
+}
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"],
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"]:hover,
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"]:active {
+  padding: 0 60px 0 20px; border-color: var(--kit-green-deep); background: var(--kit-green); color: var(--kit-paper);
+  box-shadow: none;
+}
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"]::before { left: calc(100% - 53px); background: #fffdf8; }
+@media (prefers-reduced-motion: reduce) { #kit-root .kit-setting-row > .kit-switch::before { transition: none; } }
+
+/* 2.2 の iPad 横の字：広い画面で字が小さく見える（12/20 採点4本とも）。右の欄・設定・あそびかた・おわりの字を一段上げる */
+@media (min-width: 1000px) and (orientation: landscape) {
+  #kit-root { --kit-side-font-size: 22px; }
+  #kit-root .kit-header .kit-back-label, #kit-root .kit-header .kit-settings-label, #kit-root .kit-header .kit-sound-label { font-size: 20px; }
+  #kit-root .kit-panel-label { font-size: 18px; }
+  #kit-root .kit-setting-group h3 { font-size: 20px; font-weight: 800; color: #4d463d; }
+  #kit-root .kit-setting-label { font-size: 22px; }
+  #kit-root .kit-setting-options button { font-size: 21px; }
+  #kit-root .kit-setting-row > .kit-switch { font-size: 20px; }
+  #kit-root .kit-adult-details summary { font-size: 22px; }
+  #kit-root .kit-adult-details p { font-size: 20px; }
+  #kit-root .kit-howto h3 { font-size: 30px; }
+  #kit-root .kit-howto p { font-size: 23px; line-height: 1.55; }
+  #kit-root .kit-title-copy p { font-size: 22px; }
+  #kit-root .kit-result-lines { font-size: 20px; }
+  #kit-root .kit-score-label { font-size: 20px; }
+  #kit-root .kit-title-copy button { font-size: 22px; }
+}
+
 </style>
-<script id="kit" data-kit-version="2.1.0">
-/* kit 2.1.0 */
+<script id="kit" data-kit-version="2.2.0">
+/* kit 2.2.0 */
 (function () {
   'use strict';
 
-  const VERSION = '2.1.0';
+  const VERSION = '2.2.0';
   let current = null;
   let lastInput = 'programmatic';
 
@@ -866,7 +995,8 @@
     const row = el('div', 'kit-setting-row');
     const label = el('span', 'kit-setting-label', settingName(setting));
     row.append(label);
-    const isChoice = setting.type === 'choice' && Array.isArray(setting.options) && setting.options.length > 2;
+    // 2.2：選ぶ物が2つでも、名前の付いた選択肢（9×9／13×13 など）はボタンを並べる。あり／なしの切りかえは type が choice でない物だけ
+    const isChoice = setting.type === 'choice' && Array.isArray(setting.options) && setting.options.length >= 2;
     if (isChoice) {
       const choices = el('div', 'kit-setting-options');
       choices.style.setProperty('--kit-option-count', String(setting.options.length));
@@ -1224,6 +1354,25 @@
   #kit-root .matte-plan-card { border: 1px solid var(--kit-line-soft); background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper) 100%); box-shadow: var(--kit-shadow-card); }
   #kit-root .matte-progress-dot { border-color: #b9cdbf; }
   #kit-root .kit-title-art svg { filter: drop-shadow(0 8px 10px rgba(60,40,20,.16)); }
+
+  /* 2.2 の iPad 横：遊ぶ板を画面の高さに合わせて大きくし、上下の空きを減らす */
+  @media (min-width: 900px) and (orientation: landscape) {
+    #kit-root .kit-game-main .matte-round-panel { width: min(100%, 900px); min-height: min(600px, calc(100dvh - 210px)); grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 28px; padding: 28px; }
+    #kit-root .kit-game-main .matte-animal-card { align-self: stretch; min-height: 0; }
+    #kit-root .kit-game-main .matte-action { min-height: 160px; font-size: 32px; }
+    #kit-root .kit-game-main .matte-animal-figure { width: min(96%, 440px); }
+  }
+
+  /* 12/20 あそびの ながれ：①②③の順番を丸の数字で示し、下の説明は 16px 以上にする（採点「役わりがあいまい・字が小さい」） */
+  #kit-root .matte-plan { counter-reset: matte-step; }
+  #kit-root .matte-plan-card strong { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; }
+  #kit-root .matte-plan-card strong::before { counter-increment: matte-step; content: counter(matte-step); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--kit-green); color: #fffdf8; font-size: 15px; font-weight: 800; line-height: 1; }
+  #kit-root .matte-plan-card span { color: #4d463d; font-size: 16px; font-weight: 600; }
+  @media (max-width: 599px) {
+    #kit-root .matte-plan-card strong { font-size: 17px; gap: 4px; }
+    #kit-root .matte-plan-card strong::before { width: 20px; height: 20px; font-size: 13px; }
+    #kit-root .matte-plan-card span { font-size: 16px; line-height: 1.25; }
+  }
 </style>
 </head>
 <body>
@@ -1251,6 +1400,7 @@
         </div>
       </section>
       <aside class="kit-side">
+        <div class="kit-turn" role="status" aria-live="polite"></div><div class="kit-hint" role="status" aria-live="polite"></div>
         <div id="progress" class="matte-progress" aria-label="のこり"></div>
         <div id="ruleStrip" class="matte-rule" aria-live="polite"></div>
         <div class="matte-game-actions"><button id="pauseButton" class="kit-btn-secondary" type="button">やすむ</button><button id="endButton" class="kit-btn-secondary" type="button">おわる</button></div>
@@ -1372,7 +1522,7 @@
     function resolveRound(action, automatic) { if (!active) return; clearTimeout(roundTimer); const item = currentItem(); if (!item) return; const result = G.judgeAction(item, action); history.push(result.correct); if (result.correct && item.canGo) { goCount++; tone('go'); $('feedback').textContent = 'すすめたね。みどりを みつけたね。'; } else if (!item.canGo && !automatic) $('feedback').textContent = 'おやすみの ひとは じぶんで とおるよ。みてみよう。'; else if (!item.canGo) { waitCount++; tone('wait'); $('feedback').textContent = 'おやすみを まてたね。'; } else $('feedback').textContent = 'もういちど みてみよう。ゲートの まえで まっているよ。'; const delay = reduced() ? 0 : result.correct ? 420 : 520; active = false; renderWaiting(); roundTimer = setTimeout(() => { current++; active = true; if (current >= sequence.length) finish(); else { if (sequence[current].cue === 'red' && !ruleAnnounced) { $('ruleStrip').textContent = 'こんどから あかい ぼうしが とおるよ。'; ruleAnnounced = true; } renderRound(); } }, delay); }
     function startGame() { const seed = new URLSearchParams(location.search).get('seed') || 1; const level = settings.difficulty === 'easy' ? 0 : settings.difficulty === 'steady' ? 2 : Number(settings.autoLevel) || 1; sequence = G.createSequence(seed, level, settings.count, false); current = 0; goCount = 0; waitCount = 0; history = []; ruleAnnounced = false; paused = false; active = true; $('pauseButton').textContent = 'やすむ'; $('ruleStrip').textContent = 'どうぶつを よくみてね。'; setScreen('game'); renderRound(); }
     function resultFigure() { return svgElement(animalSvg('くま', false, false, false), 'できた どうぶつ'); }
-    function finish() { active = false; clearTimeout(roundTimer); roundTimer = null; const records = load(RECORDS, []); records.push({date:new Date().toLocaleDateString('ja-JP'), count:sequence.length, go:goCount, wait:waitCount, play:'まって・すすめ'}); save(RECORDS, records.slice(-30)); if (settings.difficulty === 'auto') { settings.autoLevel = G.difficultyForHistory(settings.autoLevel, history, false); save(STORE, settings); } Kit.showResult({headline:'さいごまで できたね', lines:['すすめたことと まてたことを みてみよう。'], figure:resultFigure, scores:[{label:'すすめた', value:goCount, color:'#2f6b4f', shape:'triangle'},{label:'まてた', value:waitCount, color:'#2f5d8a', shape:'circle'}], primary:{label:'もういちど あそぶ', onClick:startGame}, secondary:{label:'さいしょの がめんへ', onClick:() => setScreen('home')}}); }
+    function finish() { active = false; clearTimeout(roundTimer); roundTimer = null; const records = load(RECORDS, []); records.push({date:new Date().toLocaleDateString('ja-JP'), count:sequence.length, go:goCount, wait:waitCount, play:'まって・すすめ'}); save(RECORDS, records.slice(-30)); if (settings.difficulty === 'auto') { settings.autoLevel = G.difficultyForHistory(settings.autoLevel, history, false); save(STORE, settings); } const doneLines = []; if (goCount > 0) doneLines.push('みどりの ときに、ボタンを おせたね。'); if (waitCount > 0) doneLines.push('ねている どうぶつを、まって みおくれたね。'); if (!doneLines.length) doneLines.push('さいごまで いっしょに みられたね。'); Kit.showResult({headline:'さいごまで できたね', lines:doneLines, figure:resultFigure, scores:[{label:'おせた', value:goCount + 'かい', color:'#2f6b4f', shape:'triangle'},{label:'まてた', value:waitCount + 'かい', color:'#2f5d8a', shape:'circle'}], primary:{label:'もういちど あそぶ', onClick:startGame}, secondary:{label:'さいしょの がめんへ', onClick:() => setScreen('home')}}); }
     function figureFor(kind) { if (kind === 'see') return svgElement(gateSvg(), 'ゲートと どうぶつ'); if (kind === 'press') return svgElement(simpleSvg('press'), 'みどりの 合図'); return svgElement(animalSvg('くま', true, false, true), 'ねている どうぶつ'); }
     const howto = [
       {title:'① みる', text:'どうぶつと ゲートの 合図を よくみよう。', figure:() => figureFor('see')},
@@ -1382,7 +1532,7 @@
     const adultText = ['このアプリは、診断・評価・治療・効果をはかる ためのものでは ありません。子どもが あそび方を えらび、おとなが その日の ようすを 見る ための 手助けです。正しいか どうかや 力の 段階は、子どもには 見せません。いつでも 休んだり 終わったり できます。','止まる・待つ・合図で切りかえることを、遊びの中で体験します。子どものようすを見る手がかりにしてください。医療の判断や診断には使わないでください。','声かけは「さいごまで まてたね」「みどりで すすめたね」「ねている どうぶつは みおくろう」など、できた行動を具体的に伝えます。速さを競わせず、いつでも休めるようにします。'];
     function decorateSettings() { const details = document.querySelector('.kit-settings-modal .kit-adult-details'); if (!details || details.dataset.matteReady) return; details.dataset.matteReady = 'true'; const content = details.querySelector('div'); content.replaceChildren(...adultText.map((text) => { const p = document.createElement('p'); p.textContent = text; return p; })); const heading = document.createElement('h3'); heading.textContent = '記録'; content.append(heading); const records = document.createElement('div'); records.className = 'matte-records'; content.append(records); const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'kit-btn-secondary'; clear.textContent = '記録を けす'; clear.addEventListener('click', () => { if (window.confirm('記録を けしますか？')) { try { localStorage.removeItem(RECORDS); } catch (_) {} renderRecords(records); } }); content.append(clear); renderRecords(records); details.querySelector('.kit-setting-row')?.remove(); }
     function renderRecords(node) { const records = load(RECORDS, []); node.textContent = records.length ? records.slice(-5).reverse().map((r) => `${r.date}　${r.count}ひき　すすめ ${r.go}・まてた ${r.wait}　${r.play}`).join('\n') : 'まだ 記録は ありません。'; }
-    const kitOptions = {title:'まって・すすめ', onBack:() => { if (screen === 'game') setScreen('home'); }, sound:{initial:false, onChange:setSound}, settings:[{group:'おと', key:'sound', label:'おと', type:'switch', value:false, onChange:null},{group:'あそびかた', key:'count', label:'回数', type:'choice', options:[{value:5,label:'5ひき'},{value:10,label:'10ぴき'},{value:15,label:'15ひき'}], value:settings.count, onChange:(value) => { settings.count = Number(value); save(STORE, settings); }},{group:'あそびかた', key:'difficulty', label:'むずかしさ', type:'choice', options:[{value:'auto',label:'あわせる'},{value:'easy',label:'ゆっくり'},{value:'steady',label:'しっかり'}], value:settings.difficulty, onChange:(value) => { settings.difficulty = value; save(STORE, settings); }},{group:'あそびかた', key:'speech', label:'読み上げ', type:'switch', value:Boolean(settings.speech), onChange:(value) => { settings.speech = Boolean(value); save(STORE, settings); }},{group:'あそびかた', key:'reduceMotion', label:'うごきを へらす', type:'switch', value:Boolean(settings.reduce), onChange:(value) => { settings.reduce = Boolean(value); save(STORE, settings); }},{group:'おとなの方へ', key:'adultInfo', label:'おとなの方へ', type:'switch', value:false, onChange:null}], howto};
+    const kitOptions = {title:'まって・すすめ', onBack:() => { if (screen === 'game') setScreen('home'); }, sound:{initial:false, onChange:setSound}, settings:[{group:'おと', key:'sound', label:'おと', type:'switch', value:false, onChange:null},{group:'あそびかた', key:'count', label:'かいすう', type:'choice', options:[{value:5,label:'5ひき'},{value:10,label:'10ぴき'},{value:15,label:'15ひき'}], value:settings.count, onChange:(value) => { settings.count = Number(value); save(STORE, settings); }},{group:'あそびかた', key:'difficulty', label:'むずかしさ', type:'choice', options:[{value:'auto',label:'あわせる'},{value:'easy',label:'ゆっくり'},{value:'steady',label:'しっかり'}], value:settings.difficulty, onChange:(value) => { settings.difficulty = value; save(STORE, settings); }},{group:'あそびかた', key:'speech', label:'よみあげ', type:'switch', value:Boolean(settings.speech), onChange:(value) => { settings.speech = Boolean(value); save(STORE, settings); }},{group:'あそびかた', key:'reduceMotion', label:'うごきを へらす', type:'switch', value:Boolean(settings.reduce), onChange:(value) => { settings.reduce = Boolean(value); save(STORE, settings); }},{group:'おとなの方へ', key:'adultInfo', label:'おとなの方へ', type:'switch', value:false, onChange:null}], howto};
     Kit.mount('#kit-root', kitOptions);
     $('instruction')?.remove();
     document.addEventListener('click', (event) => { if (event.target.closest?.('.kit-settings-btn')) window.setTimeout(decorateSettings, 0); });

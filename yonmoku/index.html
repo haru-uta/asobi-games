@@ -1,0 +1,1325 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script src="../kpsave.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; font-src 'self'">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>よんもくならべ</title>
+<style id="kit" data-kit-version="2.2.0">
+/* kit 2.2.0 */
+#kit-root {
+  --kit-ground: #f6f1e7;
+  --kit-paper: #fffdf8;
+  --kit-ink: #2b2a28;
+  --kit-muted: #625d55;
+  --kit-green: #2f6b4f;
+  --kit-green-soft: #dceadf;
+  --kit-line: #e4dccb;
+  --kit-orange: #d9773b;
+  --kit-blue: #2f5d8a;
+  --kit-yellow: #e3b23c;
+  --kit-red: #c2463f;
+  --kit-focus-ring: #2f6b4f;
+  --kit-focus-width: 3px;
+  --kit-border-width: 2px;
+  --kit-selected-border-width: 3px;
+  --kit-radius-button: 14px;
+  --kit-radius-card: 20px;
+  --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
+  --kit-header-height: 72px;
+  --kit-side-width: 320px;
+  --kit-side-font-size: 20px;
+  --kit-score-number-size: 40px;
+  --kit-viewport-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--kit-viewport-height);
+  min-height: 0;
+  max-height: 100dvh;
+  overflow: hidden;
+  color: var(--kit-ink);
+  background: var(--kit-ground);
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: .02em;
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+#kit-root *, #kit-root *::before, #kit-root *::after { box-sizing: border-box; }
+#kit-root button, #kit-root input, #kit-root select { font: inherit; }
+#kit-root button {
+  min-height: 64px;
+  border: var(--kit-border-width) solid var(--kit-line);
+  border-radius: var(--kit-radius-button);
+  color: var(--kit-ink);
+  background: var(--kit-paper);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: var(--kit-shadow-raised);
+  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+#kit-root button:hover { border-color: var(--kit-green); }
+#kit-root button:focus,
+#kit-root summary:focus,
+#kit-root [tabindex]:focus { outline: none; }
+#kit-root button:focus-visible,
+#kit-root summary:focus-visible,
+#kit-root [tabindex]:focus-visible { outline: var(--kit-focus-width) solid var(--kit-focus-ring); outline-offset: 2px; }
+#kit-root .kit-pointer-open :focus-visible { outline: none !important; box-shadow: none !important; }
+#kit-root button:active { transform: translateY(2px); filter: brightness(.94); }
+#kit-root button:disabled { color: #968f84; background: #eee9df; cursor: not-allowed; box-shadow: none; }
+#kit-root [hidden] { display: none !important; }
+#kit-root .kit-visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+#kit-root .kit-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto minmax(220px, 1fr);
+  align-items: center;
+  gap: 16px;
+  height: var(--kit-header-height);
+  min-height: 0;
+  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  border-bottom: var(--kit-border-width) solid var(--kit-line);
+  background: var(--kit-paper);
+}
+#kit-root .kit-back { justify-self: start; min-width: 128px; padding: 0 20px; }
+#kit-root .kit-back-icon, #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-icon, #kit-root .kit-settings-label { display: inline-block; }
+#kit-root .kit-back-icon { font-size: 28px; line-height: 1; }
+#kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { line-height: 1.2; }
+#kit-root .kit-sound-label { display: none; }
+#kit-root .kit-settings-icon { display: inline-block; margin-right: 6px; font-size: 26px; line-height: 1; }
+#kit-root .kit-settings-btn { display: inline-flex; align-items: center; justify-content: center; }
+#kit-root .kit-settings-label { display: inline-block; }
+#kit-root .kit-title { min-width: 0; margin: 0; overflow: hidden; color: var(--kit-ink); font-size: clamp(18px, 5vw, 28px); font-weight: 700; line-height: 1.3; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+#kit-root .kit-header-actions { display: flex; justify-content: end; gap: 12px; }
+#kit-root .kit-sound, #kit-root .kit-settings-btn { min-width: 104px; padding: 0 14px; }
+#kit-root .kit-sound { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+#kit-root .kit-speaker { position: relative; display: inline-block; width: 32px; height: 24px; flex: 0 0 32px; }
+#kit-root .kit-speaker::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 9px; background: currentColor; }
+#kit-root .kit-speaker::after { content: ""; position: absolute; left: 7px; top: 4px; width: 13px; height: 17px; background: currentColor; clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%); }
+#kit-root .kit-speaker-waves { position: absolute; left: 21px; top: 3px; width: 11px; height: 19px; }
+#kit-root .kit-speaker-waves::before, #kit-root .kit-speaker-waves::after { content: ""; position: absolute; border-right: 2px solid currentColor; border-radius: 50%; }
+#kit-root .kit-speaker-waves::before { inset: 3px 4px 3px 0; }
+#kit-root .kit-speaker-waves::after { inset: 0 0 0 -3px; }
+#kit-root .kit-sound[data-sound="false"] .kit-speaker-waves { background: linear-gradient(135deg, transparent 43%, currentColor 44%, currentColor 56%, transparent 57%); }
+#kit-root .kit-sound[data-sound="false"] .kit-speaker-waves::before, #kit-root .kit-sound[data-sound="false"] .kit-speaker-waves::after { display: none; }
+#kit-root .kit-sound[data-sound="true"] { color: var(--kit-paper); border: var(--kit-selected-border-width) solid var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-sound[data-sound="false"] { color: var(--kit-muted); }
+#kit-root .kit-sound-text { display: inline-block; }
+
+#kit-root .kit-game-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, var(--kit-side-width));
+  gap: 24px;
+  width: 100%;
+  height: calc(100% - var(--kit-header-height));
+  min-height: 0;
+  padding: 24px 32px max(24px, env(safe-area-inset-bottom));
+}
+#kit-root .kit-game-main {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+}
+#kit-root .kit-side {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+#kit-root .kit-status { display: grid; gap: 12px; }
+#kit-root .kit-turn, #kit-root .kit-hint { border-left: 6px solid var(--kit-green); border-radius: var(--kit-radius-card); background: var(--kit-paper); }
+#kit-root .kit-turn { display: flex; align-items: center; gap: 12px; min-height: 82px; padding: 16px 18px; border-left-color: var(--kit-turn-color, var(--kit-green)); font-size: var(--kit-side-font-size); font-weight: 700; }
+#kit-root .kit-turn::before { content: ""; display: block; width: 22px; height: 22px; flex: 0 0 22px; border: 3px solid var(--kit-turn-color, var(--kit-green)); border-radius: 50%; background: currentColor; }
+#kit-root .kit-turn[data-shape="square"]::before { border-radius: 4px; }
+#kit-root .kit-turn[data-shape="triangle"]::before { border: 0; border-radius: 0; background: var(--kit-turn-color, var(--kit-green)); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+#kit-root .kit-hint { min-height: 72px; padding: 16px 18px; color: var(--kit-muted); font-size: var(--kit-side-font-size); }
+#kit-root .kit-hint::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 10px 1px 0; border: 2px solid var(--kit-blue); border-radius: 50%; }
+#kit-root .kit-btn-primary, #kit-root .kit-btn-secondary { min-width: 180px; padding: 0 24px; }
+#kit-root .kit-btn-primary { color: var(--kit-paper); border-color: var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-btn-secondary { border-color: var(--kit-blue); background: var(--kit-paper); }
+
+#kit-root .kit-target { position: relative; min-width: 60px; min-height: 60px; }
+#kit-root .kit-target::before { content: ""; position: absolute; inset: 12px; border: 3px solid currentColor; border-radius: 50%; opacity: .72; pointer-events: none; }
+#kit-root .kit-target::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: currentColor; transform: translate(-50%, -50%); pointer-events: none; }
+#kit-root .kit-target.kit-target-selected { color: var(--kit-paper); border: var(--kit-selected-border-width) solid var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-target.kit-target-selected::before { inset: 8px; border-width: var(--kit-selected-border-width); opacity: 1; }
+#kit-root .kit-target.kit-target-disabled { opacity: .42; box-shadow: none; cursor: default; }
+
+#kit-root .kit-modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(43, 42, 40, .58);
+}
+#kit-root .kit-modal {
+  display: flex;
+  width: min(680px, 100%);
+  height: fit-content;
+  max-height: min(88dvh, calc(var(--kit-viewport-height) - 32px));
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--kit-border-width) solid var(--kit-line);
+  border-radius: var(--kit-radius-card);
+  background: var(--kit-paper);
+}
+#kit-root .kit-settings-modal { width: min(760px, 100%); }
+#kit-root .kit-modal-head { display: flex; align-items: center; gap: 16px; flex: 0 0 auto; padding: 20px 24px 16px; border-bottom: var(--kit-border-width) solid var(--kit-line); }
+#kit-root .kit-modal-head h2 { margin: 0; font-size: 28px; line-height: 1.3; }
+#kit-root .kit-modal-head button { min-width: 64px; padding: 0 16px; }
+#kit-root .kit-modal-body { position: relative; min-width: 0; min-height: 0; max-width: 100%; max-height: calc(min(88dvh, calc(var(--kit-viewport-height) - 32px)) - 138px); flex: 1 1 auto; overflow: auto; padding: 20px 24px; padding-bottom: max(20px, env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+#kit-root .kit-modal-body.is-scrollable { box-shadow: var(--kit-shadow-raised); }
+#kit-root .kit-settings-modal .kit-modal-body.is-scrollable:not(.is-at-bottom)::after { content: ""; position: sticky; z-index: 1; display: block; width: 100%; height: 26px; margin-top: -26px; background: linear-gradient(to bottom, rgba(255,253,248,0), var(--kit-paper)); pointer-events: none; }
+#kit-root .kit-scroll-cue { position: absolute; z-index: 2; right: 16px; bottom: 12px; display: none; min-width: 0; min-height: 64px; padding: 8px 16px; border-color: var(--kit-green); border-radius: 12px; color: var(--kit-paper); background: var(--kit-green); box-shadow: var(--kit-shadow-raised); font-size: 16px; line-height: 1.2; }
+#kit-root .kit-settings-modal.kit-has-more .kit-scroll-cue { display: inline-flex; align-items: center; justify-content: center; }
+#kit-root .kit-modal-foot { display: flex; justify-content: flex-end; flex: 0 0 auto; padding: 16px 24px max(16px, env(safe-area-inset-bottom)); border-top: var(--kit-border-width) solid var(--kit-line); background: var(--kit-paper); }
+#kit-root .kit-modal-foot button { min-width: 140px; }
+#kit-root .kit-setting-group { margin: 0 0 24px; }
+#kit-root .kit-setting-group:last-child { margin-bottom: 0; }
+#kit-root .kit-setting-group h3 { margin: 0 0 8px; color: var(--kit-muted); font-size: 18px; }
+#kit-root .kit-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; padding: 8px 0; border-bottom: var(--kit-border-width) solid var(--kit-line); }
+#kit-root .kit-setting-label { min-width: 0; flex: 1 1 auto; overflow-wrap: break-word; font-size: 20px; }
+#kit-root .kit-setting-options { display: flex; min-width: 0; max-width: 58%; flex: 0 1 58%; flex-wrap: nowrap; justify-content: end; gap: 6px; }
+#kit-root .kit-setting-options button { position: relative; min-width: 0; min-height: 64px; flex: 1 1 0; padding: 0 8px; box-shadow: none; font-size: clamp(16px, 2vw, 20px); }
+#kit-root .kit-setting-options button[aria-pressed="true"] { color: var(--kit-paper); border: var(--kit-selected-border-width) solid var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-setting-options button[aria-pressed="true"] { padding-left: 28px; }
+#kit-root .kit-setting-options button[aria-pressed="true"]::before { content: ""; position: absolute; left: 9px; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: currentColor; transform: translateY(-50%); }
+#kit-root .kit-switch { position: relative; width: 104px; min-width: 104px; padding: 0 12px 0 42px; text-align: left; box-shadow: none; }
+#kit-root .kit-switch::before { content: ""; position: absolute; left: 12px; top: 50%; width: 22px; height: 22px; border: 2px solid currentColor; border-radius: 50%; transform: translateY(-50%); }
+#kit-root .kit-switch[aria-checked="true"] { color: var(--kit-paper); border: var(--kit-selected-border-width) solid var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-switch[aria-checked="true"]::before { background: var(--kit-paper); }
+#kit-root .kit-setting-options button[aria-pressed="true"],
+#kit-root .kit-setting-options button[aria-pressed="true"]:hover,
+#kit-root .kit-setting-options button[aria-pressed="true"]:active,
+#kit-root .kit-switch[aria-checked="true"],
+#kit-root .kit-switch[aria-checked="true"]:hover,
+#kit-root .kit-switch[aria-checked="true"]:active {
+  color: var(--kit-paper);
+  border-color: var(--kit-green);
+  background-color: var(--kit-green);
+  filter: none;
+  transition: none;
+}
+#kit-root .kit-adult-details { border-top: var(--kit-border-width) solid var(--kit-line); }
+#kit-root .kit-adult-details summary { min-height: 64px; padding: 18px 0; color: var(--kit-ink); cursor: pointer; font-size: 20px; font-weight: 700; }
+#kit-root .kit-adult-details p { margin: 0 0 16px; color: var(--kit-muted); font-size: 18px; }
+
+#kit-root .kit-howto { display: grid; gap: 16px; }
+#kit-root .kit-howto h3 { margin: 0; font-size: 28px; line-height: 1.3; }
+#kit-root .kit-howto p { margin: 0; font-size: 20px; line-height: 1.6; }
+#kit-root .kit-howto-figure { display: grid; width: 100%; max-width: 100%; min-width: 0; min-height: 160px; margin: 0; place-items: center; padding: 16px; border: var(--kit-border-width) solid var(--kit-line); border-radius: var(--kit-radius-card); background: #f1eadc; }
+#kit-root .kit-howto-figure > .kit-demo-board,
+#kit-root .kit-result-figure > .kit-demo-board { position: relative; inset: auto; width: min(100%, 320px); height: 160px; aspect-ratio: auto; }
+#kit-root .kit-howto-nav { display: grid; grid-template-columns: minmax(120px, 1fr) auto minmax(120px, 1fr); align-items: center; width: 100%; gap: 12px; }
+#kit-root .kit-howto-nav button { min-width: 120px; }
+#kit-root .kit-howto-nav button:last-child { justify-self: end; }
+#kit-root .kit-howto-page { min-width: 64px; color: var(--kit-muted); font-size: 18px; font-weight: 700; text-align: center; white-space: nowrap; }
+
+#kit-root .kit-result { display: grid; min-width: 0; max-width: 100%; gap: 20px; padding: 28px; text-align: center; }
+#kit-root .kit-result-modal { height: fit-content; }
+#kit-root .kit-result-modal .kit-modal-body { flex: 0 1 auto; max-height: calc(min(88dvh, calc(var(--kit-viewport-height) - 32px)) - 138px); }
+#kit-root .kit-result-modal .kit-modal-foot { justify-content: stretch; }
+#kit-root .kit-result h2 { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.3; }
+#kit-root .kit-result-figure { display: grid; width: 100%; max-width: 100%; min-width: 0; height: clamp(112px, calc(100dvh - 600px), 300px); position: relative; min-height: 112px; margin: 0; place-items: center; overflow: hidden; padding: 12px; border: var(--kit-border-width) solid var(--kit-line); border-radius: var(--kit-radius-card); background: #f1eadc; }
+#kit-root .kit-result-figure > .kit-demo-board { position: relative; inset: auto; justify-self: center; align-self: center; width: auto; height: min(100%, 320px); max-width: 100%; max-height: 100%; aspect-ratio: 1; }
+#kit-root .kit-result-scores { display: grid; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 12px; }
+#kit-root .kit-score-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-items: center; gap: 4px 8px; min-width: 0; min-height: 132px; padding: 10px; border: var(--kit-border-width) solid var(--kit-line); border-radius: var(--kit-radius-card); background: var(--kit-paper); text-align: left; }
+#kit-root .kit-score-card[data-winner="true"] { color: var(--kit-paper); border: var(--kit-selected-border-width) solid var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-score-card[data-winner="true"] .kit-score-value { color: var(--kit-paper); }
+#kit-root .kit-score-card[data-winner="true"] .kit-score-marker { border-color: var(--kit-paper); }
+#kit-root .kit-score-marker { grid-column: 1; grid-row: 1; align-self: center; width: 24px; height: 24px; border: 3px solid var(--kit-score-color, var(--kit-blue)); border-radius: 50%; background: var(--kit-score-color, var(--kit-blue)); }
+#kit-root .kit-score-marker[data-shape="square"] { border-radius: 5px; }
+#kit-root .kit-score-marker[data-shape="triangle"] { border: 0; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+#kit-root .kit-score-label { grid-column: 2; grid-row: 1; min-width: 0; overflow: hidden; font-size: 18px; font-weight: 700; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+#kit-root .kit-score-value { grid-column: 1 / -1; grid-row: 2; align-self: end; justify-self: center; color: var(--kit-ink); font-size: var(--kit-score-number-size); line-height: 1; }
+#kit-root .kit-score-winner { position: absolute; top: 8px; right: 10px; color: currentColor; font-size: 14px; font-weight: 700; }
+#kit-root .kit-result-lines { display: grid; gap: 2px; margin: 0; color: var(--kit-muted); font-size: 17px; }
+#kit-root .kit-result-lines p { margin: 0; }
+#kit-root .kit-result-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 12px; }
+#kit-root .kit-result-actions button { width: 100%; }
+
+#kit-root .kit-title-screen { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); gap: 32px; align-items: center; height: calc(100% - var(--kit-header-height)); min-height: 0; padding: 32px; overflow: hidden; }
+#kit-root .kit-title-art { display: grid; min-height: 360px; place-items: center; border: var(--kit-border-width) solid var(--kit-line); border-radius: var(--kit-radius-card); background: #dfd0b5; }
+#kit-root .kit-title-copy { display: grid; gap: 20px; align-content: center; }
+#kit-root .kit-title-copy h2 { margin: 0; font-size: 44px; line-height: 1.3; }
+#kit-root .kit-title-copy p { margin: 0; color: var(--kit-muted); font-size: 20px; }
+#kit-root .kit-title-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+#kit-root .kit-seat { position: absolute; z-index: 1; display: grid; min-width: 144px; min-height: 64px; place-items: center; padding: 0 12px; transform: rotate(var(--kit-seat-rotation, 0deg)); }
+#kit-root .kit-seat[data-seat="0"] { left: 50%; bottom: 8px; transform: translateX(-50%) rotate(var(--kit-seat-rotation, 0deg)); --kit-seat-rotation: 0deg; }
+#kit-root .kit-seat[data-seat="1"] { left: 50%; top: 8px; transform: translateX(-50%) rotate(var(--kit-seat-rotation, 0deg)); --kit-seat-rotation: 180deg; }
+#kit-root .kit-seat[data-seat="2"] { left: 8px; top: 50%; transform: translateY(-50%) rotate(var(--kit-seat-rotation, 0deg)); --kit-seat-rotation: 90deg; }
+#kit-root .kit-seat[data-seat="3"] { right: 8px; top: 50%; transform: translateY(-50%) rotate(var(--kit-seat-rotation, 0deg)); --kit-seat-rotation: 270deg; }
+#kit-root .kit-demo-seat-stage { position: relative; width: min(100%, 520px); aspect-ratio: 1; place-self: center; }
+#kit-root .kit-demo-board { position: absolute; inset: 0; width: 100%; height: 100%; border: var(--kit-border-width) solid #c6b69a; border-radius: var(--kit-radius-card); background: #d7d0c3; }
+#kit-root .kit-demo-board-label { color: var(--kit-muted); font-size: 20px; }
+#kit-root .kit-demo-targets { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+#kit-root .kit-demo-targets button { position: relative; width: 72px; min-width: 72px; min-height: 72px; }
+#kit-root .kit-demo-seat-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#kit-root .kit-demo-seat-samples button { min-width: 0; padding: 0 8px; font-size: 16px; }
+#kit-root .kit-demo-controls { display: grid; gap: 8px; min-width: 0; }
+#kit-root .kit-demo-controls summary { min-height: 64px; padding: 18px 12px; border: var(--kit-border-width) solid var(--kit-line); border-radius: var(--kit-radius-button); background: var(--kit-paper); cursor: pointer; font-weight: 700; list-style-position: inside; }
+#kit-root .kit-demo-controls[open] summary { border-color: var(--kit-green); }
+#kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
+
+@media (max-width: 900px) {
+  #kit-root { --kit-header-height: 64px; }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
+  #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
+  #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
+  #kit-root .kit-sound { min-width: 104px; gap: 4px; }
+  #kit-root .kit-speaker { transform: scale(.78); transform-origin: left center; margin-right: -7px; }
+  #kit-root .kit-header-actions { gap: 6px; }
+  #kit-root .kit-game-shell { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+  #kit-root .kit-side { gap: 8px; justify-content: end; }
+  #kit-root .kit-status { grid-template-columns: 1fr 1fr; gap: 8px; }
+  #kit-root .kit-turn, #kit-root .kit-hint { min-height: 64px; padding: 10px 12px; font-size: var(--kit-side-font-size); }
+  #kit-root .kit-side > .kit-btn-primary, #kit-root .kit-side > .kit-btn-secondary { min-width: 0; }
+  #kit-root .kit-title-screen { grid-template-columns: 1fr; grid-template-rows: minmax(150px, 32%) minmax(0, 1fr); gap: 12px; padding: 12px 16px; }
+  #kit-root .kit-title-art { min-height: 0; }
+  #kit-root .kit-title-copy { gap: 12px; }
+  #kit-root .kit-title-copy h2 { font-size: 32px; }
+  #kit-root .kit-title-copy p { font-size: 18px; }
+  #kit-root .kit-title-actions { grid-template-columns: 1fr 1fr; }
+  #kit-root .kit-seat { min-width: 144px; }
+}
+
+@media (max-width: 599px) {
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
+  #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
+  #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
+  #kit-root .kit-back-icon { font-size: 28px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-header-actions { gap: 4px; }
+  #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
+  #kit-root .kit-sound-label { display: none; }
+  #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
+  #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
+  #kit-root .kit-side { gap: 6px; }
+  #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
+  #kit-root .kit-turn, #kit-root .kit-hint { min-height: 64px; padding: 8px 10px; font-size: var(--kit-side-font-size); white-space: nowrap; }
+  #kit-root .kit-turn { gap: 7px; }
+  #kit-root .kit-turn::before { width: 18px; height: 18px; flex-basis: 18px; }
+  #kit-root .kit-modal { border-radius: var(--kit-radius-card); }
+  #kit-root .kit-modal-head { padding: 16px; }
+  #kit-root .kit-modal-head h2 { font-size: 24px; }
+  #kit-root .kit-modal-body { padding: 16px; }
+  #kit-root .kit-modal-foot { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+  #kit-root .kit-setting-row { align-items: center; min-height: 88px; padding: 12px 0; }
+  #kit-root .kit-setting-label { font-size: 20px; }
+  #kit-root .kit-setting-options { max-width: 58%; flex-basis: 58%; }
+  #kit-root .kit-setting-options button { width: auto; min-width: 0; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-howto h3 { font-size: 24px; }
+  #kit-root .kit-howto p { font-size: 18px; }
+  #kit-root .kit-howto-nav { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+  #kit-root .kit-howto-nav button { min-width: 0; padding-right: 8px; padding-left: 8px; }
+  #kit-root .kit-result { gap: 12px; padding: 16px; }
+  #kit-root .kit-result h2 { font-size: 28px; }
+  #kit-root .kit-result-figure { height: clamp(112px, calc(100dvh - 600px), 260px); min-height: 112px; }
+  #kit-root .kit-seat { min-width: 128px; min-height: 64px; padding: 0 8px; font-size: 16px; }
+}
+
+@media (max-width: 560px) {
+  #kit-root .kit-setting-row { display: grid; grid-template-columns: 1fr; align-items: stretch; gap: 8px; min-height: 0; padding: 12px 0 14px; }
+  #kit-root .kit-setting-label { font-size: 20px; }
+  #kit-root .kit-setting-row > .kit-switch { width: 100%; min-width: 0; }
+  #kit-root .kit-setting-options { display: grid; grid-template-columns: repeat(var(--kit-option-count, 3), minmax(0, 1fr)); width: 100%; max-width: none; flex: none; gap: 6px; }
+  #kit-root .kit-setting-options button { width: 100%; padding: 0 3px; font-size: clamp(15px, 4vw, 18px); }
+  #kit-root .kit-setting-options button[aria-pressed="true"] { padding-left: 24px; }
+  #kit-root .kit-setting-options button[aria-pressed="true"]::before { left: 7px; width: 14px; height: 14px; }
+  #kit-root .kit-result-modal .kit-modal-foot { padding-right: 16px; padding-left: 16px; }
+  #kit-root .kit-result-actions { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #kit-root *, #kit-root *::before, #kit-root *::after { scroll-behavior: auto !important; transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+/* 1.3.3 ゲームが渡した図は、図の枠に合わせて縦横比を保ったまま縮める（kit.js の fitFigure） */
+#kit-root .kit-result-figure > .kit-fit { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transform-origin: center center; flex: none; max-width: none; max-height: none; }
+
+/* 1.3.4 『したにも あるよ』は本文に重ねず、足の左の空きに置く */
+#kit-root .kit-modal-foot .kit-scroll-cue { position: static; order: -1; margin-right: auto; min-width: 0; font-size: 18px; color: var(--kit-green); background: transparent; border: 0; box-shadow: none; font-weight: 700; }
+#kit-root .kit-settings-modal .kit-modal-foot { gap: 12px; align-items: center; }
+
+/* 1.3.7 3〜4人の点数の札は、札を低くして2行2列に収め、ボタンの帯に隠れないようにする */
+#kit-root .kit-result-scores:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-label { grid-column: 2; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-card { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-winner { display: none; }
+#kit-root .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 220px); min-height: 96px; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-card { padding-top: 4px; padding-bottom: 4px; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-value { grid-column: 4; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-card { min-height: 0; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; padding: 8px 12px; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-value { grid-column: 3; grid-row: 1; align-self: center; font-size: 40px; }
+
+/* ================================================================
+   美術の層 2.0「木と布のあそび箱」
+   配置（大きさ・位置・並び）は上の層のまま。ここでは色・素材・奥行き・動きだけを決める。
+   新しいゲームは、この層の部品（kit-panel / kit-board-frame / kit-felt / kit-chip）を使う。
+   ================================================================ */
+#kit-root {
+  --kit-ground: #efe6d6;
+  --kit-ground-hi: #faf5ec;
+  --kit-ground-lo: #e4d8c3;
+  --kit-paper: #fffcf6;
+  --kit-paper-2: #f7f1e6;
+  --kit-ink: #26231f;
+  --kit-muted: #4a443c;
+  --kit-green: #2b684c;
+  --kit-green-hi: #3a7d5e;
+  --kit-green-lo: #1f513a;
+  --kit-green-deep: #173f2d;
+  --kit-green-soft: #e3eee6;
+  --kit-green-tint: #eef4ef;
+  --kit-line: #e2d6c2;
+  --kit-line-soft: rgba(80, 60, 30, .12);
+  --kit-wood-hi: #d9b07a;
+  --kit-wood: #b9844b;
+  --kit-wood-lo: #8f5f2f;
+  --kit-gold: #d6a43a;
+  --kit-focus-ring: #b07a1c;
+  --kit-radius-button: 16px;
+  --kit-radius-card: 22px;
+  --kit-shadow-raised: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 1px 2px rgba(60, 40, 20, .10), 0 4px 12px rgba(60, 40, 20, .08);
+  --kit-shadow-card: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 2px 4px rgba(60, 40, 20, .06), 0 12px 28px rgba(60, 40, 20, .10);
+  --kit-shadow-float: 0 24px 64px rgba(30, 20, 10, .28), 0 4px 12px rgba(30, 20, 10, .12);
+  --kit-ease: cubic-bezier(.2, .8, .2, 1);
+  background:
+    radial-gradient(120% 80% at 50% -10%, var(--kit-ground-hi) 0%, rgba(250, 245, 236, 0) 60%),
+    radial-gradient(90% 70% at 50% 120%, var(--kit-ground-lo) 0%, rgba(228, 216, 195, 0) 70%),
+    repeating-linear-gradient(45deg, rgba(120, 90, 50, .025) 0 2px, rgba(0, 0, 0, 0) 2px 6px),
+    var(--kit-ground);
+  font-feature-settings: "palt" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- ボタンの約束：主＝深い緑の立体、副＝うすい緑の面、どちらも押すと沈む ---- */
+#kit-root button {
+  border: 1px solid var(--kit-line);
+  background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper-2) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 3px 0 #ddcfb8, 0 6px 14px rgba(60, 40, 20, .10);
+  transition: transform 140ms var(--kit-ease), box-shadow 140ms var(--kit-ease), background-color 140ms ease, border-color 140ms ease, filter 140ms ease;
+}
+#kit-root button:hover { border-color: #cdbda3; filter: brightness(1.02); }
+#kit-root button:active { transform: translateY(3px); filter: none; box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 0 0 #ddcfb8, 0 2px 4px rgba(60, 40, 20, .10); }
+#kit-root button:disabled { background: #ece5d8; box-shadow: none; border-color: #e0d7c6; }
+
+#kit-root .kit-btn-primary {
+  color: #fffdf8;
+  border: 1px solid var(--kit-green-lo);
+  background: linear-gradient(180deg, var(--kit-green-hi) 0%, var(--kit-green) 55%, var(--kit-green-lo) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .28) inset, 0 4px 0 var(--kit-green-deep), 0 10px 20px rgba(23, 63, 45, .28);
+  letter-spacing: .04em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .18);
+}
+#kit-root .kit-btn-primary:hover { border-color: var(--kit-green-lo); filter: brightness(1.05); }
+#kit-root .kit-btn-primary:active { box-shadow: 0 1px 0 rgba(255, 255, 255, .2) inset, 0 1px 0 var(--kit-green-deep), 0 3px 6px rgba(23, 63, 45, .25); }
+#kit-root .kit-btn-secondary {
+  color: var(--kit-green-lo);
+  border: 1px solid rgba(43, 104, 76, .30);
+  background: linear-gradient(180deg, #f6faf6 0%, var(--kit-green-soft) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 3px 0 #c3d6c8, 0 6px 14px rgba(23, 63, 45, .10);
+  letter-spacing: .04em;
+}
+#kit-root .kit-btn-secondary:hover { border-color: rgba(43, 104, 76, .5); }
+
+/* ---- 上の帯：紙の帯に、軽い道具の札 ---- */
+#kit-root .kit-header {
+  border-bottom: 1px solid var(--kit-line-soft);
+  background: linear-gradient(180deg, rgba(255, 253, 249, .96) 0%, rgba(250, 245, 236, .92) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 6px 20px rgba(60, 40, 20, .07);
+}
+#kit-root .kit-title { font-weight: 800; letter-spacing: .08em; color: var(--kit-ink); }
+#kit-root .kit-header button {
+  border-color: transparent;
+  background: rgba(120, 90, 50, .07);
+  box-shadow: none;
+  color: var(--kit-ink);
+}
+#kit-root .kit-header button:hover { background: rgba(120, 90, 50, .12); border-color: transparent; }
+#kit-root .kit-header button:active { transform: translateY(1px); box-shadow: none; }
+#kit-root .kit-header .kit-sound[data-sound="true"] { color: #fffdf8; background: var(--kit-green); border-color: var(--kit-green-lo); }
+#kit-root .kit-header .kit-sound[data-sound="false"] { color: var(--kit-muted); }
+
+/* ---- 横の欄：手番は主役の札、ヒントは静かな添え書き ---- */
+#kit-root .kit-turn {
+  position: relative;
+  border: 1px solid var(--kit-line-soft);
+  border-left: 0;
+  background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper) 100%);
+  border-left: 1px solid var(--kit-line-soft);
+  box-shadow: var(--kit-shadow-card);
+  padding-left: 20px;
+  letter-spacing: .04em;
+}
+#kit-root .kit-turn::before { width: 30px; height: 30px; flex-basis: 30px; box-shadow: 0 0 0 4px rgba(255, 255, 255, .9), 0 2px 6px rgba(0, 0, 0, .25); }
+#kit-root .kit-turn.kit-turn-changed { animation: kit-turn-in 420ms var(--kit-ease); }
+#kit-root .kit-hint {
+  border: 0;
+  border-radius: 16px;
+  color: var(--kit-muted);
+  background: rgba(120, 90, 50, .07);
+  box-shadow: none;
+}
+#kit-root .kit-hint::before { border-color: var(--kit-green); background: var(--kit-green); width: 8px; height: 8px; }
+
+/* ---- 共通の札（得点・操作など） ---- */
+#kit-root .kit-panel {
+  border: 1px solid var(--kit-line-soft);
+  border-radius: var(--kit-radius-card);
+  background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper) 100%);
+  box-shadow: var(--kit-shadow-card);
+}
+#kit-root .kit-panel-label { margin: 0 0 4px; color: var(--kit-muted); font-size: 15px; font-weight: 700; letter-spacing: .12em; }
+#kit-root .kit-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-weight: 800; letter-spacing: 0; }
+#kit-root .kit-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--kit-green-tint); color: var(--kit-green-lo); font-size: 15px; font-weight: 700; letter-spacing: .1em; }
+
+/* ---- 盤の器：木の盆＋布の面。ゲームは盤の外側に kit-board-frame、面に kit-felt を付ける ---- */
+#kit-root .kit-board-frame {
+  position: relative;
+  padding: clamp(10px, 1.6vmin, 18px);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 40%),
+    repeating-linear-gradient(92deg, rgba(90, 55, 20, .10) 0 3px, rgba(0, 0, 0, 0) 3px 11px),
+    linear-gradient(135deg, var(--kit-wood-hi) 0%, var(--kit-wood) 55%, var(--kit-wood-lo) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .45) inset, 0 -2px 0 rgba(0, 0, 0, .18) inset, 0 6px 0 #6f4823, 0 18px 40px rgba(60, 35, 10, .30);
+}
+#kit-root .kit-felt {
+  background:
+    radial-gradient(120% 120% at 50% 35%, rgba(255, 255, 255, .10) 0%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .16) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    #2a6249;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35) inset;
+}
+
+/* ---- 小窓：ぼかした背景に浮かぶ紙 ---- */
+#kit-root .kit-modal-backdrop {
+  background: rgba(34, 26, 18, .46);
+  -webkit-backdrop-filter: blur(6px) saturate(.9);
+  backdrop-filter: blur(6px) saturate(.9);
+}
+#kit-root .kit-modal {
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 28px;
+  background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper) 60%, var(--kit-paper-2) 100%);
+  box-shadow: var(--kit-shadow-float);
+  animation: kit-modal-in 160ms var(--kit-ease);
+}
+#kit-root .kit-modal-head { border-bottom: 1px solid var(--kit-line-soft); }
+#kit-root .kit-modal-head h2 { font-weight: 800; letter-spacing: .06em; }
+#kit-root .kit-modal-foot { border-top: 1px solid var(--kit-line-soft); background: rgba(247, 241, 230, .7); }
+#kit-root .kit-setting-row { border-bottom-color: var(--kit-line-soft); }
+#kit-root .kit-setting-options button[aria-pressed="true"],
+#kit-root .kit-switch[aria-checked="true"] {
+  background: linear-gradient(180deg, var(--kit-green-hi) 0%, var(--kit-green-lo) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 2px 0 var(--kit-green-deep);
+}
+#kit-root .kit-howto-figure { border: 1px solid var(--kit-line-soft); border-radius: 20px; background: linear-gradient(180deg, #f7f0e3 0%, #efe5d3 100%); box-shadow: 0 2px 8px rgba(60, 40, 20, .10) inset; }
+
+/* ---- おわり：勝った札に金の縁、数字はそろえた字 ---- */
+#kit-root .kit-result h2 { font-weight: 800; letter-spacing: .06em; color: var(--kit-green-lo); }
+#kit-root .kit-result-figure { border: 1px solid var(--kit-line-soft); background: linear-gradient(180deg, #f5eddf 0%, #ebdfca 100%); box-shadow: 0 2px 10px rgba(60, 40, 20, .12) inset; }
+#kit-root .kit-score-card { border: 1px solid var(--kit-line-soft); box-shadow: var(--kit-shadow-card); }
+#kit-root .kit-score-value { font-variant-numeric: tabular-nums; font-weight: 800; }
+#kit-root .kit-score-card[data-winner="true"] {
+  border: 2px solid var(--kit-gold);
+  background: linear-gradient(180deg, var(--kit-green-hi) 0%, var(--kit-green-lo) 100%);
+  box-shadow: 0 0 0 4px rgba(214, 164, 58, .25), var(--kit-shadow-card);
+}
+
+/* ---- はじめの画面：絵の台を木の盆に ---- */
+#kit-root .kit-title-art {
+  border: 0;
+  border-radius: 28px;
+  background:
+    radial-gradient(80% 70% at 50% 40%, rgba(255, 255, 255, .35) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(160deg, #ecdcc0 0%, #dcc6a1 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 14px 36px rgba(60, 40, 20, .16);
+}
+#kit-root .kit-title-copy h2 { font-weight: 800; letter-spacing: .06em; }
+
+/* ---- 4人の席の札 ---- */
+#kit-root .kit-seat { border-radius: 16px; box-shadow: var(--kit-shadow-card); }
+
+@keyframes kit-modal-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kit-turn-in { 0% { transform: scale(.97); } 60% { transform: scale(1.02); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #kit-root .kit-modal, #kit-root .kit-turn.kit-turn-changed { animation: none; }
+  #kit-root button { transition: none; }
+}
+
+/* ================================================================
+   2.1 の整理（12/20 伏せた採点の指摘より）
+   ・青い枠をやめ、全体の色（金茶）に合わせる
+   ・光沢と内側の光を消し、ボタンは「平らな面＋下の厚み」だけにする
+   ・角の丸みは 3種（ボタン 14・札 20・小窓 24）
+   ・添え書きの字を濃く、太く
+   ================================================================ */
+#kit-root { --kit-radius-button: 14px; --kit-radius-card: 20px; --kit-focus-width: 3px; }
+#kit-root button:focus-visible, #kit-root summary:focus-visible, #kit-root [tabindex]:focus-visible { outline-offset: 3px; }
+#kit-root button { border-radius: var(--kit-radius-button); background: #fffdf8; box-shadow: 0 2px 0 #ddcfb8, 0 4px 10px rgba(60, 40, 20, .08); }
+#kit-root button:active { box-shadow: 0 0 0 #ddcfb8, 0 1px 3px rgba(60, 40, 20, .10); transform: translateY(2px); }
+#kit-root .kit-btn-primary { background: var(--kit-green); text-shadow: none; box-shadow: 0 3px 0 var(--kit-green-deep), 0 8px 16px rgba(23, 63, 45, .20); }
+#kit-root .kit-btn-primary:active { box-shadow: 0 0 0 var(--kit-green-deep), 0 2px 4px rgba(23, 63, 45, .20); }
+#kit-root .kit-btn-secondary { background: var(--kit-green-soft); box-shadow: 0 2px 0 #c3d6c8; }
+#kit-root .kit-header button, #kit-root .kit-header button:active { box-shadow: none; }
+#kit-root .kit-setting-options button[aria-pressed="true"],
+#kit-root .kit-switch[aria-checked="true"] { background: var(--kit-green); box-shadow: 0 2px 0 var(--kit-green-deep); }
+#kit-root .kit-turn, #kit-root .kit-panel, #kit-root .kit-score-card, #kit-root .kit-seat { background: var(--kit-paper); box-shadow: 0 2px 4px rgba(60, 40, 20, .06), 0 10px 24px rgba(60, 40, 20, .08); }
+#kit-root .kit-panel, #kit-root .kit-turn, #kit-root .kit-score-card, #kit-root .kit-seat, #kit-root .kit-howto-figure, #kit-root .kit-result-figure { border-radius: var(--kit-radius-card); }
+#kit-root .kit-modal { border-radius: 24px; background: var(--kit-paper); }
+#kit-root .kit-hint { color: #3f3a33; font-weight: 600; background: #ece3d3; }
+#kit-root .kit-panel-label { color: #4d463d; font-size: 16px; }
+#kit-root .kit-result-lines { color: #4d463d; font-size: 18px; }
+#kit-root .kit-howto-page { color: #4d463d; }
+#kit-root .kit-header .kit-sound[data-sound="false"] { color: #4d463d; }
+#kit-root .kit-title-art { background: linear-gradient(160deg, #ecdcc0 0%, #dcc6a1 100%); box-shadow: 0 12px 30px rgba(60, 40, 20, .14); }
+
+@media (max-width: 599px) {
+  #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
+  #kit-root .kit-score-card { min-height: 104px; }
+  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
+}
+/* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
+@media (max-width: 560px) {
+  #kit-root .kit-settings-modal { max-height: calc(var(--kit-viewport-height) - 20px); }
+  #kit-root .kit-settings-modal .kit-modal-body { max-height: calc(var(--kit-viewport-height) - 20px - 150px); padding-bottom: 28px; }
+}
+
+/* ---- 2.2 の顔「はこっこ」：あそび箱の案内役（木の箱に緑の布の結び目）。全ゲーム共通の印 ---- */
+#kit-root { --kit-face-calm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 5 54 57'%3E%3Cellipse cx='32' cy='59' rx='22' ry='3' fill='%235a3d22' opacity='.18'/%3E%3Crect x='9' y='26' width='46' height='31' rx='7' fill='%23e3b578' stroke='%2393622f' stroke-width='2.2'/%3E%3Cpath d='M14 52h36' stroke='%23c99456' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14.5 33v12' stroke='%23f3d3a2' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='7' y='17' width='50' height='12' rx='5' fill='%233d7a5c' stroke='%2324543d' stroke-width='2'/%3E%3Cpath d='M11 21h30' stroke='%237fb595' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M32 15c-6-9-17-8-15-1 2 6 10 5 15 1z' fill='%233d7a5c'/%3E%3Cpath d='M32 15c6-9 17-8 15-1-2 6-10 5-15 1z' fill='%233d7a5c'/%3E%3Cpath d='M22 11c3-2 6-1 8 2' stroke='%237fb595' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%2324543d'/%3E%3Cellipse cx='19.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Cellipse cx='44.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Ccircle cx='25' cy='39' r='3.2' fill='%2333251a'/%3E%3Ccircle cx='39' cy='39' r='3.2' fill='%2333251a'/%3E%3Ccircle cx='26' cy='38' r='1' fill='%23fff'/%3E%3Ccircle cx='40' cy='38' r='1' fill='%23fff'/%3E%3Cpath d='M28.5 45q3.5 3.4 7 0' stroke='%2333251a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); --kit-face-happy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 5 54 57'%3E%3Cellipse cx='32' cy='59' rx='22' ry='3' fill='%235a3d22' opacity='.18'/%3E%3Crect x='9' y='26' width='46' height='31' rx='7' fill='%23e3b578' stroke='%2393622f' stroke-width='2.2'/%3E%3Cpath d='M14 52h36' stroke='%23c99456' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14.5 33v12' stroke='%23f3d3a2' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='7' y='17' width='50' height='12' rx='5' fill='%233d7a5c' stroke='%2324543d' stroke-width='2'/%3E%3Cpath d='M11 21h30' stroke='%237fb595' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M32 15c-6-9-17-8-15-1 2 6 10 5 15 1z' fill='%233d7a5c'/%3E%3Cpath d='M32 15c6-9 17-8 15-1-2 6-10 5-15 1z' fill='%233d7a5c'/%3E%3Cpath d='M22 11c3-2 6-1 8 2' stroke='%237fb595' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%2324543d'/%3E%3Cellipse cx='19.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Cellipse cx='44.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Cpath d='M21.5 40q3.5-4.6 7 0M35.5 40q3.5-4.6 7 0' stroke='%2333251a' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27 44.5h10q-1 6.5-5 6.5t-5-6.5z' fill='%239c3b33' stroke='%2333251a' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+#kit-root .kit-hint { display: flex; align-items: center; gap: 12px; }
+#kit-root .kit-hint::before { content: ""; display: block; flex: 0 0 40px; width: 40px; height: 40px; margin: 0; border: 0; border-radius: 0; background: var(--kit-face-calm) center / contain no-repeat; }
+#kit-root .kit-hint:empty::before { opacity: .55; }
+#kit-root .kit-result h2 { display: flex; align-items: center; justify-content: center; gap: 14px; }
+#kit-root .kit-result h2::before { content: ""; display: block; flex: 0 0 auto; width: 1.45em; height: 1.45em; background: var(--kit-face-happy) center / contain no-repeat; }
+@media (min-width: 600px) {
+  #kit-root .kit-title::before { content: ""; display: inline-block; width: 1.25em; height: 1.25em; margin: 0 .35em 0 0; vertical-align: -.28em; background: var(--kit-face-calm) center / contain no-repeat; }
+}
+@media (max-width: 599px) {
+  #kit-root .kit-hint { gap: 8px; }
+  #kit-root .kit-hint::before { flex-basis: 30px; width: 30px; height: 30px; }
+  #kit-root .kit-result h2 { gap: 10px; }
+}
+
+/* ---- 2.2 の iPad 横：右の列を盤の上端と下端にそろえる（上は手番・ヒント・得点、操作は下） ---- */
+@media (min-width: 900px) and (orientation: landscape) {
+  #kit-root .kit-side { justify-content: flex-start; }
+  #kit-root .kit-side > :last-child:not(:first-child) { margin-top: auto; }
+}
+
+/* ---- 2.2 のスマホのおわり：3人以上は札を低くして、全員と2つのボタンが1画面に入るように ---- */
+@media (max-width: 599px) {
+  #kit-root .kit-result h2 { flex-direction: column; gap: 4px; }
+  #kit-root .kit-result h2::before { width: 44px; height: 44px; }
+  #kit-root .kit-result { padding-left: 16px; padding-right: 16px; }
+  #kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-card { min-height: 0; padding: 6px 14px; }
+  #kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-value { font-size: 32px; }
+  #kit-root .kit-result:has(.kit-result-scores > :nth-child(3)) { gap: 14px; padding-top: 16px; padding-bottom: 16px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-figure { height: clamp(96px, calc(100dvh - 720px), 128px); min-height: 96px; }
+  #kit-root .kit-result-modal .kit-result-scores:has(> :nth-child(3)) .kit-score-value { font-size: 34px; }
+}
+
+/* 2.2 の iPad横のおわり：絵があるときは、絵を左・札を右に並べて、スクロールなしで1画面に収める */
+@media (min-width: 900px) and (orientation: landscape) and (max-height: 900px) {
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: 24px; row-gap: 14px; padding-top: 18px; padding-bottom: 18px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) > :not(.kit-result-figure):not(.kit-result-scores) { grid-column: 1 / -1; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-figure { height: 100%; min-height: 220px; max-height: 340px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-scores { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-scores .kit-score-card { min-height: 0; padding: 8px 16px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-scores .kit-score-value { font-size: 40px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) h2 { font-size: 40px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-lines:has(> :nth-child(3)) { grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: center; column-gap: 40px; }
+}
+
+/* 2.2 のスマホの設定：「あり／なし」の切り替えは名前の右に置き、設定の小窓を短くする */
+@media (max-width: 599px) {
+  #kit-root .kit-setting-row:has(> .kit-switch) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; }
+  #kit-root .kit-setting-row > .kit-switch { width: 136px; min-width: 136px; }
+  #kit-root .kit-setting-group { margin-bottom: 18px; }
+  #kit-root .kit-setting-group h3 { margin-bottom: 2px; }
+}
+
+/* 2.2 の手番の丸：黒でなく、その人の色でぬる */
+#kit-root .kit-turn::before { background: var(--kit-turn-color, currentColor); }
+
+/* 2.2 のスマホのおわり（札が3枚以上）：小さな盤の絵は外し、札とひとことを全部1画面に入れる */
+@media (max-width: 599px) {
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-figure { display: none; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-lines { font-size: 16px; line-height: 1.5; }
+}
+
+/* 2.2 の形：ほし（star）も札と手番に出す。席と盤の駒の形とそろえる */
+#kit-root .kit-score-marker[data-shape="star"] { border: 0; border-radius: 0; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+#kit-root .kit-turn[data-shape="star"]::before { border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+/* 2.2 のスマホのヒント：1行に詰めず、2行まで折り返して最後まで読めるようにする */
+@media (max-width: 599px) {
+  #kit-root .kit-hint { white-space: normal; line-height: 1.35; overflow-wrap: anywhere; }
+}
+
+/* 2.2 のあそびかたの印：見本の絵の上に「ここ」を示す金の矢印と輪（動かさない）。
+   使い方：figure の中の盤に position:relative を付け、<span class="kit-mark-arrow"> や <span class="kit-mark-ring"> を
+   style="left:…;top:…" で置く。色は置ける所の印と同じ金（#ffd45c）に、濃い茶のふちを付けて、緑の盤でも紙の地でも見える */
+#kit-root .kit-mark-arrow, #kit-root .kit-mark-ring { position: absolute; z-index: 3; pointer-events: none; }
+#kit-root .kit-mark-arrow { width: 26px; height: 30px; transform: translate(-50%, -100%); background: #ffd45c; clip-path: polygon(30% 0, 70% 0, 70% 50%, 100% 50%, 50% 100%, 0 50%, 30% 50%); filter: drop-shadow(0 0 0 #6b4a16) drop-shadow(0 1px 0 #6b4a16) drop-shadow(0 -1px 0 #6b4a16) drop-shadow(1px 0 0 #6b4a16) drop-shadow(-1px 0 0 #6b4a16); }
+#kit-root .kit-mark-ring { width: 34px; height: 34px; transform: translate(-50%, -50%); border: 3px dashed #ffd45c; border-radius: 50%; box-shadow: 0 0 0 2px rgba(107, 74, 22, .55), inset 0 0 0 2px rgba(107, 74, 22, .35); }
+#kit-root .kit-mark-label { position: absolute; z-index: 3; transform: translate(-50%, 0); padding: 2px 8px; border-radius: 999px; background: #ffd45c; color: #3b2a0c; font-size: 14px; font-weight: 700; line-height: 1.4; white-space: nowrap; box-shadow: 0 1px 0 #6b4a16; pointer-events: none; }
+
+/* 2.2 のスマホのあそびかた：見本の絵を大きくして、下の空きを減らす */
+@media (max-width: 599px) {
+  #kit-root .kit-howto-figure { min-height: 220px; }
+  #kit-root .kit-howto-figure > .kit-demo-board { height: 200px; width: min(100%, 340px); }
+}
+
+/* 2.2 の「あり／なし」：つまみが左右に動く切りかえにする（12/20 採点「おとをならす：なし が分かりにくい」）。
+   なし＝うすい灰色の溝でつまみが左、あり＝緑の溝でつまみが右。字は つまみと反対がわに出す。動きは 120ms だけ */
+#kit-root .kit-setting-row > .kit-switch,
+#kit-root .kit-setting-row > .kit-switch:hover,
+#kit-root .kit-setting-row > .kit-switch:active {
+  width: 144px; min-width: 144px; flex: 0 0 auto; min-height: 64px; height: 64px;
+  padding: 0 20px 0 60px; border: 2px solid #cfc3ad; border-radius: 999px;
+  background: linear-gradient(180deg, #ddd3c1 0%, #ebe3d4 30%, #efe8db 100%); color: #4d463d; font-weight: 800; text-align: center;
+  box-shadow: none; transform: none;
+}
+#kit-root .kit-setting-row > .kit-switch::before {
+  left: 7px; width: 46px; height: 46px; border: 0; border-radius: 50%;
+  background: #fffdf8; box-shadow: 0 2px 0 #c9bba2, 0 3px 6px rgba(60, 40, 20, .18);
+  transition: left 120ms var(--kit-ease);
+}
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"],
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"]:hover,
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"]:active {
+  padding: 0 60px 0 20px; border-color: var(--kit-green-deep); background: var(--kit-green); color: var(--kit-paper);
+  box-shadow: none;
+}
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"]::before { left: calc(100% - 53px); background: #fffdf8; }
+@media (prefers-reduced-motion: reduce) { #kit-root .kit-setting-row > .kit-switch::before { transition: none; } }
+
+/* 2.2 の iPad 横の字：広い画面で字が小さく見える（12/20 採点4本とも）。右の欄・設定・あそびかた・おわりの字を一段上げる */
+@media (min-width: 1000px) and (orientation: landscape) {
+  #kit-root { --kit-side-font-size: 22px; }
+  #kit-root .kit-header .kit-back-label, #kit-root .kit-header .kit-settings-label, #kit-root .kit-header .kit-sound-label { font-size: 20px; }
+  #kit-root .kit-panel-label { font-size: 18px; }
+  #kit-root .kit-setting-group h3 { font-size: 20px; font-weight: 800; color: #4d463d; }
+  #kit-root .kit-setting-label { font-size: 22px; }
+  #kit-root .kit-setting-options button { font-size: 21px; }
+  #kit-root .kit-setting-row > .kit-switch { font-size: 20px; }
+  #kit-root .kit-adult-details summary { font-size: 22px; }
+  #kit-root .kit-adult-details p { font-size: 20px; }
+  #kit-root .kit-howto h3 { font-size: 30px; }
+  #kit-root .kit-howto p { font-size: 23px; line-height: 1.55; }
+  #kit-root .kit-title-copy p { font-size: 22px; }
+  #kit-root .kit-result-lines { font-size: 20px; }
+  #kit-root .kit-score-label { font-size: 20px; }
+  #kit-root .kit-title-copy button { font-size: 22px; }
+}
+
+</style>
+<script id="kit" data-kit-version="2.2.0">
+/* kit 2.2.0 */
+(function () {
+  'use strict';
+
+  const VERSION = '2.2.0';
+  let current = null;
+  let lastInput = 'programmatic';
+
+  document.addEventListener('pointerdown', () => { lastInput = 'pointer'; }, true);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab' || event.key.startsWith('Arrow') || event.key === 'Enter' || event.key === ' ') lastInput = 'keyboard';
+  }, true);
+
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  const asElement = (root) => typeof root === 'string' ? document.querySelector(root) : root;
+  const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const normaliseSettings = (items) => {
+    const list = Array.isArray(items) ? items.map((item) => ({...item})) : [];
+    const has = (key) => list.some((item) => item.key === key);
+    if (!has('reduceMotion')) list.push({group: 'あそびかた', key: 'reduceMotion', label: 'うごきを へらす', type: 'switch', value: reducedMotion(), onChange: null});
+    if (!has('adultInfo')) list.push({group: 'おとなの方へ', key: 'adultInfo', label: 'おとなの方へ', type: 'switch', value: false, onChange: null});
+    return list;
+  };
+  const optionValue = (option) => typeof option === 'object' ? option.value : option;
+  const optionLabel = (option) => typeof option === 'object' ? option.label : option;
+  const isSoundSetting = (setting) => setting && setting.group === 'おと' && setting.type === 'switch';
+  const settingName = (setting) => isSoundSetting(setting) ? 'おとを ならす' : (setting?.label || '');
+
+  function updateScrollCue(body) {
+    const hasMore = body.scrollHeight > body.clientHeight + 1;
+    body.classList.toggle('is-scrollable', hasMore);
+    body.classList.toggle('is-at-bottom', !hasMore || body.scrollTop + body.clientHeight >= body.scrollHeight - 1);
+    const panel = body.closest('.kit-modal');
+    if (panel) panel.classList.toggle('kit-has-more', body.classList.contains('is-scrollable') && !body.classList.contains('is-at-bottom'));
+  }
+
+  function makeHeader(state) {
+    const header = el('header', 'kit-header');
+    const back = el('button', 'kit-back');
+    back.type = 'button';
+    back.setAttribute('aria-label', 'さいしょの がめんへ もどる');
+    back.append(el('span', 'kit-back-icon', '←'), el('span', 'kit-back-label', 'もどる'));
+    back.addEventListener('click', () => { if (typeof state.options.onBack === 'function') state.options.onBack(); });
+
+    const title = el('h1', 'kit-title', state.options.title || 'あそび');
+    const actions = el('div', 'kit-header-actions');
+    const sound = el('button', 'kit-sound');
+    sound.type = 'button';
+    sound.replaceChildren();
+    const speaker = el('span', 'kit-speaker');
+    speaker.append(el('span', 'kit-speaker-waves'));
+    sound.append(speaker);
+    sound.append(el('span', 'kit-sound-label', 'おと'));
+    sound.append(el('span', 'kit-sound-text'));
+    sound.addEventListener('click', () => setSound(!state.sound));
+    const settings = el('button', 'kit-settings-btn');
+    settings.type = 'button';
+    settings.setAttribute('aria-label', 'せっていを ひらく');
+    settings.append(el('span', 'kit-settings-icon', '⚙'), el('span', 'kit-settings-label', 'せってい'));
+    settings.addEventListener('click', () => openSettings(state, settings));
+    actions.append(sound, settings);
+    header.append(back, title, actions);
+    state.header = header;
+    state.soundButton = sound;
+    state.settingsButton = settings;
+    state.root.prepend(header);
+    updateSound(state);
+  }
+
+  function updateSound(state) {
+    if (!state.soundButton) return;
+    state.soundButton.dataset.sound = String(state.sound);
+    state.soundButton.setAttribute('aria-pressed', String(state.sound));
+    state.soundButton.setAttribute('aria-label', state.sound ? 'おと あり。おとを けす' : 'おと なし。おとを つける');
+    state.soundButton.querySelector('.kit-sound-text').textContent = state.sound ? 'おと：あり' : 'おと：なし';
+    if (state.soundSetting) {
+      state.soundSetting.value = state.sound;
+      if (state.soundSettingButton && state.soundSettingButton.isConnected) {
+        state.soundSettingButton.textContent = state.sound ? 'あり' : 'なし';
+        state.soundSettingButton.setAttribute('aria-checked', String(state.sound));
+        state.soundSettingButton.setAttribute('aria-label', `${settingName(state.soundSetting)} ${state.sound ? 'あり' : 'なし'}`);
+      }
+    }
+  }
+
+  function setInert(state, active) {
+    [...state.root.children].forEach((child) => {
+      if (child === active) return;
+      if ('inert' in child) child.inert = true;
+      else if (active) child.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  function restoreInert(state) {
+    [...state.root.children].forEach((child) => {
+      if ('inert' in child) child.inert = false;
+      else child.removeAttribute('aria-hidden');
+    });
+  }
+
+  function closeModal(state) {
+    if (!state.modal) return;
+    const opener = state.modalOpener;
+    const modal = state.modal;
+    state.modal = null;
+    state.modalOpener = null;
+    restoreInert(state);
+    modal.remove();
+    if (opener && opener.isConnected && typeof opener.focus === 'function') opener.focus();
+  }
+
+  function makeModal(state, title, opener, allowBackdropClose, withClose = true) {
+    closeModal(state);
+    const backdrop = el('div', 'kit-modal-backdrop');
+    const panel = el('section', 'kit-modal');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', title);
+    const head = el('div', 'kit-modal-head');
+    const heading = el('h2', null, title);
+    head.append(heading);
+    const body = el('div', 'kit-modal-body');
+    const foot = el('div', 'kit-modal-foot');
+    let footClose = null;
+    if (withClose) {
+      footClose = el('button', 'kit-btn-secondary', 'とじる');
+      footClose.type = 'button';
+      footClose.addEventListener('click', () => closeModal(state));
+      foot.append(footClose);
+    }
+    panel.append(head, body, foot);
+    backdrop.append(panel);
+    if (allowBackdropClose) backdrop.addEventListener('click', (event) => { if (event.target === backdrop) closeModal(state); });
+    state.root.append(backdrop);
+    state.modal = backdrop;
+    state.modalOpener = opener || document.activeElement;
+    if (lastInput === 'pointer') backdrop.classList.add('kit-pointer-open');
+    setInert(state, backdrop);
+    body.addEventListener('scroll', () => updateScrollCue(body), {passive: true});
+    queueMicrotask(() => updateScrollCue(body));
+
+    const trap = (event) => {
+      if (event.key === 'Escape') { event.preventDefault(); closeModal(state); return; }
+      if (event.key !== 'Tab') backdrop.classList.remove('kit-pointer-open');
+      if (event.key !== 'Tab') return;
+      backdrop.classList.remove('kit-pointer-open');
+      const focusables = [...panel.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    panel.addEventListener('keydown', trap);
+    queueMicrotask(() => {
+      const first = panel.querySelector('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (first) first.focus({preventScroll: true});
+    });
+    return {backdrop, panel, body, foot, footClose};
+  }
+
+  function settingButton(state, setting) {
+    const row = el('div', 'kit-setting-row');
+    const label = el('span', 'kit-setting-label', settingName(setting));
+    row.append(label);
+    // 2.2：選ぶ物が2つでも、名前の付いた選択肢（9×9／13×13 など）はボタンを並べる。あり／なしの切りかえは type が choice でない物だけ
+    const isChoice = setting.type === 'choice' && Array.isArray(setting.options) && setting.options.length >= 2;
+    if (isChoice) {
+      const choices = el('div', 'kit-setting-options');
+      choices.style.setProperty('--kit-option-count', String(setting.options.length));
+      (setting.options || []).forEach((option) => {
+        const value = optionValue(option);
+        const button = el('button', null, optionLabel(option));
+        button.type = 'button';
+        button.dataset.value = String(value);
+        button.setAttribute('aria-pressed', String(setting.value === value));
+        button.addEventListener('click', () => {
+          setting.value = value;
+          [...choices.children].forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          if (typeof setting.onChange === 'function') setting.onChange(value);
+        });
+        choices.append(button);
+      });
+      row.append(choices);
+    } else {
+      const button = el('button', 'kit-switch', setting.value ? 'あり' : 'なし');
+      button.type = 'button';
+      button.setAttribute('role', 'switch');
+      button.setAttribute('aria-checked', String(Boolean(setting.value)));
+      button.setAttribute('aria-label', `${settingName(setting)} ${setting.value ? 'あり' : 'なし'}`);
+      if (isSoundSetting(setting)) {
+        state.soundSettingButton = button;
+        updateSound(state);
+      }
+      button.addEventListener('click', () => {
+        if (isSoundSetting(setting)) {
+          setSound(!state.sound);
+          return;
+        }
+        setting.value = !Boolean(setting.value);
+        button.textContent = setting.value ? 'あり' : 'なし';
+        button.setAttribute('aria-checked', String(setting.value));
+        button.setAttribute('aria-label', `${settingName(setting)} ${setting.value ? 'あり' : 'なし'}`);
+        if (typeof setting.onChange === 'function') setting.onChange(setting.value);
+      });
+      row.append(button);
+    }
+    return row;
+  }
+
+  function openSettings(state, opener) {
+    const modal = makeModal(state, 'せってい', opener, true);
+    modal.panel.classList.add('kit-settings-modal');
+    const scrollCue = el('button', 'kit-scroll-cue', '↓ したにも あるよ');
+    scrollCue.type = 'button';
+    scrollCue.setAttribute('aria-label', 'したにも あるよ。おすと 下へ すすむ');
+    scrollCue.addEventListener('click', () => {
+      modal.body.scrollTop = modal.body.scrollHeight;
+      updateScrollCue(modal.body);
+    });
+    const groups = new Map();
+    state.settings.forEach((setting) => {
+      if (!groups.has(setting.group)) groups.set(setting.group, []);
+      groups.get(setting.group).push(setting);
+    });
+    groups.forEach((items, groupName) => {
+      if (groupName === 'おとなの方へ') {
+        const details = el('details', 'kit-adult-details');
+        const summary = el('summary', null, 'おとなの方へ');
+        const content = el('div');
+        content.append(el('p', null, 'こどもと いっしょに、むりなく あそんでください。'));
+        items.forEach((setting) => content.append(settingButton(state, setting)));
+        details.append(summary, content);
+        modal.body.append(details);
+        return;
+      }
+      const group = el('section', 'kit-setting-group');
+      group.append(el('h3', null, groupName));
+      items.forEach((setting) => group.append(settingButton(state, setting)));
+      modal.body.append(group);
+    });
+    modal.foot.append(scrollCue);
+    updateScrollCue(modal.body);
+    return modal;
+  }
+
+  function renderHowto(state, modal, index) {
+    const pages = state.options.howto || [];
+    const page = pages[index];
+    modal.body.replaceChildren();
+    const article = el('article', 'kit-howto');
+    article.append(el('h3', null, page ? page.title : 'あそびかた'));
+    article.append(el('p', null, page ? page.text : 'あそびかたは ありません。'));
+    if (page && typeof page.figure === 'function') {
+      const figure = el('div', 'kit-howto-figure');
+      try {
+        const picture = page.figure();
+        if (picture instanceof Element) figure.append(picture);
+      } catch (_) { /* 見本の絵がなくても本文は表示する */ }
+      article.append(figure);
+    }
+    modal.body.append(article);
+    const nav = el('div', 'kit-howto-nav');
+    const previous = el('button', 'kit-btn-secondary', 'もどる');
+    const next = el('button', 'kit-btn-primary', index >= pages.length - 1 ? 'はじめる' : 'つぎ');
+    const pageMark = el('span', 'kit-howto-page', `${Math.min(index + 1, Math.max(pages.length, 1))} / ${Math.max(pages.length, 1)}`);
+    previous.type = next.type = 'button';
+    previous.disabled = index <= 0;
+    previous.addEventListener('click', () => renderHowto(state, modal, Math.max(0, index - 1)));
+    next.addEventListener('click', () => index >= pages.length - 1 ? closeModal(state) : renderHowto(state, modal, index + 1));
+    nav.append(previous, pageMark, next);
+    modal.foot.replaceChildren(nav);
+    next.focus();
+  }
+
+  function openHowto(state, index, opener) {
+    const pages = state.options.howto || [];
+    const modal = makeModal(state, 'あそびかた', opener || state.settingsButton, true, false);
+    renderHowto(state, modal, Math.max(0, Math.min(Number(index) || 0, Math.max(0, pages.length - 1))));
+    return modal;
+  }
+
+  // ゲームが渡した図（盤など）を、図の枠の中に縦横比を保って収める。はみ出して切れるのを防ぐ。
+  function fitFigure(figure, picture) {
+    picture.classList.add('kit-fit');
+    const fit = () => {
+      if (!figure.isConnected) return;
+      picture.style.transform = 'translate(-50%, -50%)';
+      const box = figure.getBoundingClientRect();
+      const cs = getComputedStyle(figure);
+      const availW = box.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2 * (parseFloat(cs.borderLeftWidth) || 0);
+      const availH = box.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2 * (parseFloat(cs.borderTopWidth) || 0);
+      // 絵（svg）は offsetWidth を持たないので、見た目の大きさで測る（このとき回転・縮小はかけていない）
+      const size = picture.getBoundingClientRect();
+      const w = picture.offsetWidth || size.width;
+      const h = picture.offsetHeight || size.height;
+      if (!w || !h || availW <= 0 || availH <= 0) return;
+      const scale = Math.min(1, availW / w, availH / h);
+      picture.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      picture.dataset.kitScale = String(Math.round(scale * 1000) / 1000);
+    };
+    Promise.resolve().then(fit);
+    requestAnimationFrame(fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(figure);
+    else window.addEventListener('resize', fit);
+  }
+
+  function showResult(state, data) {
+    const modal = makeModal(state, 'おわり', document.activeElement, false, false);
+    modal.panel.classList.add('kit-result-modal');
+    const result = el('article', 'kit-result');
+    result.append(el('h2', null, data && data.headline ? data.headline : 'おわり'));
+    if (data && typeof data.figure === 'function') {
+      const figure = el('figure', 'kit-result-figure');
+      try {
+        const picture = data.figure();
+        if (picture instanceof Element) {
+          figure.append(picture);
+          result.append(figure);
+          if (!picture.classList.contains('kit-demo-board')) fitFigure(figure, picture);
+        }
+      } catch (_) { /* 結果の絵がなくても点数と本文は表示する */ }
+    }
+    if (data && Array.isArray(data.scores) && data.scores.length) {
+      const scores = el('div', 'kit-result-scores');
+      data.scores.forEach((score) => {
+        const item = score || {};
+        const card = el('section', 'kit-score-card');
+        card.dataset.winner = String(Boolean(item.winner));
+        const marker = el('span', 'kit-score-marker');
+        marker.dataset.shape = item.shape || 'circle';
+        if (item.color) marker.style.setProperty('--kit-score-color', item.color);
+        marker.setAttribute('aria-hidden', 'true');
+        const label = el('span', 'kit-score-label', item.label || '');
+        const value = el('strong', 'kit-score-value', item.value ?? '');
+        card.append(marker, label, value);
+        if (item.winner) card.append(el('span', 'kit-score-winner', 'かち'));
+        scores.append(card);
+      });
+      result.append(scores);
+    }
+    const lines = el('div', 'kit-result-lines');
+    (data && Array.isArray(data.lines) ? data.lines : []).forEach((line) => lines.append(el('p', null, line)));
+    result.append(lines);
+    const actions = el('div', 'kit-result-actions');
+    const primary = data && data.primary ? data.primary : {label: 'もういちど あそぶ'};
+    const secondary = data && data.secondary ? data.secondary : {label: 'さいしょの がめんへ'};
+    const addAction = (action, className) => {
+      const button = el('button', className, action.label);
+      button.type = 'button';
+      button.addEventListener('click', () => { closeModal(state); if (typeof action.onClick === 'function') action.onClick(); });
+      return button;
+    };
+    actions.append(addAction(primary, 'kit-btn-primary'), addAction(secondary, 'kit-btn-secondary'));
+    modal.body.append(result);
+    modal.foot.append(actions);
+    modal.panel = modal.panel || modal.backdrop.querySelector('.kit-modal');
+    return modal;
+  }
+
+  function ensureInfo(state, className) {
+    let node = state.root.querySelector(`.${className}`);
+    if (node) return node;
+    const side = state.root.querySelector('.kit-side') || state.root;
+    node = el('div', className);
+    if (className === 'kit-turn' || className === 'kit-hint') {
+      node.setAttribute('role', 'status');
+      node.setAttribute('aria-live', 'polite');
+    }
+    side.prepend(node);
+    state.generatedInfo.push(node);
+    return node;
+  }
+
+  function setSound(value) {
+    if (!current) return;
+    const state = current;
+    const next = Boolean(value);
+    if (next === state.sound) { updateSound(state); return; }
+    state.sound = next;
+    updateSound(state);
+    if (typeof state.options.sound?.onChange === 'function') state.options.sound.onChange(next);
+    if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
+  }
+
+  function mount(root, options) {
+    if (current) current.destroy();
+    const node = asElement(root);
+    if (!node) throw new Error('Kit.mount の root が見つかりません');
+    if (node.id !== 'kit-root') node.id = 'kit-root';
+    const opts = options || {};
+    const settings = normaliseSettings(opts.settings);
+    const state = {
+      root: node,
+      options: opts,
+      sound: Boolean(opts.sound && opts.sound.initial),
+      settings,
+      soundSetting: settings.find(isSoundSetting) || null,
+      soundSettingButton: null,
+      modal: null,
+      modalOpener: null,
+      generatedInfo: [],
+      header: null,
+      soundButton: null,
+      settingsButton: null,
+      destroy() {
+        closeModal(state);
+        state.generatedInfo.forEach((item) => item.remove());
+        if (state.header) state.header.remove();
+        restoreInert(state);
+        if (current === state) current = null;
+      }
+    };
+    current = state;
+    makeHeader(state);
+    return window.Kit;
+  }
+
+  window.Kit = {
+    version: VERSION,
+    mount,
+    openSettings() { if (current) return openSettings(current, current.settingsButton); return null; },
+    openHowto(index = 0) { if (current) return openHowto(current, index, current.settingsButton); return null; },
+    showResult(data) { if (current) return showResult(current, data || {}); return null; },
+    setTurn(data) {
+      if (!current) return;
+      const node = ensureInfo(current, 'kit-turn');
+      const value = data || {};
+      const changed = node.textContent !== (value.label || '');
+      node.textContent = value.label || '';
+      if (changed) { node.classList.remove('kit-turn-changed'); void node.offsetWidth; node.classList.add('kit-turn-changed'); }
+      node.dataset.shape = value.shape || 'circle';
+      if (value.color) node.style.setProperty('--kit-turn-color', value.color);
+    },
+    setHint(text) { if (current) ensureInfo(current, 'kit-hint').textContent = text || ''; },
+    setSound,
+    destroy() { if (current) current.destroy(); }
+  };
+}());
+
+</script>
+<style id="art-v2">
+html, body { margin: 0; padding: 0; }
+#kit-root .hidden { display: none !important; }
+/* 置ける列の印：列全体の輪はやめ、上に金の三角を出す（盤の穴と重ねない） */
+#kit-root .yonmoku-column.kit-target { position: relative; }
+#kit-root .yonmoku-column.kit-target::before { display: none; }
+#kit-root .yonmoku-column.kit-target::after { content: ""; position: absolute; left: 50%; top: -2px; width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 13px solid #ffd45c; border-radius: 0; background: none; transform: translateX(-50%); filter: drop-shadow(0 1px 1px rgba(0,0,0,.45)); }
+#kit-root .yonmoku-column.kit-target:disabled::after { display: none; }
+#kit-root .yonmoku-title-board{width:min(78%,420px);aspect-ratio:7/6;padding:10px;border:18px solid #eadcc5;border-radius:14px;background:#2a6249;box-shadow:inset 0 0 0 4px rgba(43,42,40,.24),0 14px 0 rgba(60,40,20,.18);transform:rotate(-3deg)}
+#kit-root .art-dots{display:grid;width:100%;height:100%;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);place-items:center} #kit-root .art-dot{width:64%;aspect-ratio:1;border-radius:50%;background:#d9773b;border:4px solid #9e4a20;box-shadow:inset 6px 6px 0 rgba(255,255,255,.18),2px 4px 0 rgba(43,42,40,.25)} #kit-root .art-dot::after{content:"";width:22%;height:22%;border-radius:50%;background:#f8d3ad}
+#kit-root .art-dot.indigo{background:#2f5d8a;border-color:#1d3f63} #kit-root .art-dot.indigo::after{width:34%;height:34%;border:3px solid #b8d2ea;border-radius:0;background:transparent;transform:rotate(45deg)}
+#kit-root .art-dot:nth-child(1){grid-column:2;grid-row:3} #kit-root .art-dot:nth-child(2){grid-column:3;grid-row:3} #kit-root .art-dot:nth-child(3){grid-column:2;grid-row:2} #kit-root .art-dot:nth-child(4){grid-column:3;grid-row:2} #kit-root .art-dot:nth-child(5){grid-column:1;grid-row:3} #kit-root .art-dot:nth-child(6){grid-column:4;grid-row:3}
+#kit-root .mode-heading{margin:0;color:var(--kit-ink);font-size:22px} #kit-root .yonmoku-game-main{min-width:0;min-height:0;display:grid;place-items:center;overflow:visible} #kit-root .yonmoku-board-frame{width:min(100%,760px);aspect-ratio:7/6;padding:clamp(10px,1.6vmin,18px)}
+#kit-root .yonmoku-board{display:grid;width:100%;height:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,1vmin,8px);padding:clamp(8px,1.2vmin,14px);border-radius:14px} #kit-root .yonmoku-column{display:grid;min-width:0;min-height:0;grid-template-rows:repeat(6,minmax(0,1fr));place-items:center;padding:4px;border:0;border-radius:10px;background:transparent} #kit-root .yonmoku-column:not(:disabled){cursor:pointer}
+#kit-root .yonmoku-slot{display:flex;width:min(100%,calc(100% - 4px));height:auto;aspect-ratio:1;align-items:center;justify-content:center;border:3px solid rgba(255,253,248,.72);border-radius:50%;background:rgba(18,70,49,.68);box-shadow:inset 0 0 0 2px rgba(0,0,0,.13),0 1px 2px rgba(0,0,0,.18)} #kit-root .yonmoku-disc{display:flex;width:76%;height:auto;aspect-ratio:1;align-items:center;justify-content:center;border:3px solid rgba(43,42,40,.34);border-radius:50%;box-shadow:inset 6px 6px 0 rgba(255,255,255,.18),2px 4px 0 rgba(43,42,40,.22)} #kit-root .yonmoku-disc.orange{background:#d9773b} #kit-root .yonmoku-disc.indigo{background:#2f5d8a}
+#kit-root .yonmoku-disc.orange::after{content:"";width:22%;height:22%;border-radius:50%;background:#f8d3ad} #kit-root .yonmoku-disc.indigo::after{content:"";width:34%;height:34%;border:3px solid #b8d2ea;transform:rotate(45deg)} #kit-root .yonmoku-disc.winning{outline:5px solid #f0c65e;outline-offset:2px}
+#kit-root .yonmoku-score{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;min-height:86px;padding:12px} #kit-root .yonmoku-score-name{font-size:18px;font-weight:700} #kit-root .yonmoku-score-value{grid-column:2;grid-row:1/span 2;font-size:40px;line-height:1} #kit-root .yonmoku-score-note{font-size:14px;color:var(--kit-muted)} #kit-root .yonmoku-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px} #kit-root .yonmoku-actions button{min-width:0}
+#kit-root .yonmoku-demo-frame{width:min(100%,320px);aspect-ratio:7/6;padding:8px} #kit-root .yonmoku-demo-board{gap:3px;padding:6px} #kit-root .yonmoku-demo-column{padding:2px} #kit-root .yonmoku-demo-slot{border-width:2px} #kit-root .yonmoku-demo-disc{border-width:2px}
+@media (min-width:600px) and (max-width:900px) and (orientation:portrait){#kit-root .kit-game-shell{grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:16px 20px max(16px,env(safe-area-inset-bottom))}#kit-root .yonmoku-board-frame{width:min(100%,calc(100dvh - 430px),780px)}#kit-root .kit-side{gap:10px}}
+@media (max-width:599px){#kit-root .yonmoku-board-frame{width:100%;max-width:620px}#kit-root .yonmoku-board{gap:2px;padding:6px}#kit-root .yonmoku-column{padding:2px}#kit-root .yonmoku-slot{border-width:2px}#kit-root .yonmoku-disc{border-width:2px;box-shadow:inset 4px 4px 0 rgba(255,255,255,.18),1px 2px 0 rgba(43,42,40,.22)}#kit-root .yonmoku-disc.indigo::after{border-width:2px}#kit-root .yonmoku-score{min-height:72px;padding:8px}#kit-root .yonmoku-score-name{font-size:16px}#kit-root .yonmoku-score-value{font-size:32px}}
+#kit-root .yonmoku-demo-column, #kit-root .yonmoku-demo-slot { position: relative; }
+#kit-root .yonmoku-demo-slot .kit-mark-ring { width: 130%; height: 130%; aspect-ratio: 1; }
+
+/* 12/20 あいての選び：選んでいる物は「うすい緑の面＋濃い緑の枠＋●」、選んでいない物は白。始める「あそぶ」（ぬりの緑）と見分ける */
+#kit-root #twoPlayerChoice, #kit-root #computerChoice { background: #fffdf8; color: #4d463d; border: 2px solid #ddcfb8; }
+#kit-root #twoPlayerChoice[aria-pressed="true"], #kit-root #computerChoice[aria-pressed="true"] { position: relative; padding-left: 34px; color: var(--kit-green-deep); border: 3px solid var(--kit-green); background: #e3efe6; box-shadow: none; font-weight: 800; }
+#kit-root #twoPlayerChoice[aria-pressed="true"]::before, #kit-root #computerChoice[aria-pressed="true"]::before { content: ""; position: absolute; left: 12px; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--kit-green); transform: translateY(-50%); }
+#kit-root .kit-result-modal .kit-result .kit-result-scores .kit-score-card .kit-score-value { font-size: 28px; letter-spacing: .02em; white-space: nowrap; }
+#kit-root .kit-result-modal .kit-result .kit-result-scores .kit-score-card[data-winner="true"] .kit-score-label { padding-right: 40px; }
+@media (max-width: 599px) {
+  #kit-root .kit-result-modal .kit-result .kit-result-scores .kit-score-card .kit-score-value { font-size: 19px; }
+  #kit-root .kit-result-modal .kit-result .kit-result-scores .kit-score-card .kit-score-label { font-size: 16px; }
+  #kit-root .kit-result-modal .kit-result .kit-result-scores .kit-score-card[data-winner="true"] .kit-score-label { padding-right: 0; }
+  #kit-root .kit-result-modal .kit-result .kit-result-scores .kit-score-card .kit-score-winner { display: none; }
+}
+</style>
+</head>
+<body>
+  <div id="kit-root">
+  <main id="titleScreen" class="kit-title-screen">
+    <div class="kit-title-art" aria-label="柿色と藍色の駒が4つ並ぶ盤の絵"><div class="yonmoku-title-board"><div class="art-dots" aria-hidden="true"><span class="art-dot"></span><span class="art-dot indigo"></span><span class="art-dot"></span><span class="art-dot indigo"></span><span class="art-dot"></span><span class="art-dot indigo"></span></div></div></div>
+    <div class="kit-title-copy"><p>ならべて 4つ</p><h2>よんもくならべ</h2><p>れつを えらんで、こまを おとします。たて・よこ・ななめに 4つ そろえよう。</p><h3 class="mode-heading">あいて えらび</h3>
+      <div class="kit-title-actions" role="group" aria-label="あいてをえらぶ"><button id="twoPlayerChoice" class="kit-btn-secondary" type="button">ふたりで</button><button id="computerChoice" class="kit-btn-secondary" type="button">コンピューター</button></div>
+      <button id="startButton" class="kit-btn-primary" type="button">あそぶ</button>
+      <div class="kit-title-actions"><button id="howtoButton" class="kit-btn-secondary" type="button">あそびかた</button><button id="continueButton" class="kit-btn-secondary hidden" type="button">つづきから</button></div><p id="continueNote" class="hidden">つづきが あります。</p>
+    </div>
+  </main>
+
+  <main id="gameScreen" class="kit-game-shell hidden" aria-label="よんもくならべの遊び画面">
+    <div class="kit-game-main yonmoku-game-main"><div class="kit-board-frame yonmoku-board-frame"><div id="board" class="kit-felt yonmoku-board" role="group" aria-label="7れつ6だんの ばん"></div></div></div>
+    <aside class="kit-side"><div class="kit-turn" role="status" aria-live="polite"></div><div class="kit-hint" role="status" aria-live="polite"></div><div class="kit-status">
+      <div id="selfScore" class="kit-panel yonmoku-score"><span class="yonmoku-score-name">あなた</span><strong class="kit-num yonmoku-score-value">0</strong><span class="yonmoku-score-note">オレンジの こま</span></div>
+      <div id="opponentScore" class="kit-panel yonmoku-score"><span id="opponentName" class="yonmoku-score-name">コンピューター</span><strong id="opponentCount" class="kit-num yonmoku-score-value">0</strong><span id="opponentSub" class="yonmoku-score-note">あおの こま</span></div>
+    </div><div class="yonmoku-actions"><button id="undoButton" class="kit-btn-primary" type="button">ひとつ もどす</button><button id="quitButton" class="kit-btn-secondary" type="button">やめる</button></div></aside>
+  </main>
+
+
+  </div>
+  <script id="logic">
+  (()=>{
+    const EMPTY=0, ORANGE=1, INDIGO=2, ROWS=6, COLS=7;
+    const dirs=[[0,1],[1,0],[1,1],[1,-1]];
+    const idx=(row,col,cols=COLS)=>row*cols+col;
+    const initialBoard=(rows=ROWS,cols=COLS)=>Array(rows*cols).fill(EMPTY);
+    const legalColumns=(board,rows=ROWS,cols=COLS)=>{const out=[];for(let c=0;c<cols;c++)if(board[idx(0,c,cols)]===EMPTY)out.push(c);return out};
+    const dropPiece=(board,column,player,rows=ROWS,cols=COLS)=>{if(!Number.isInteger(column)||column<0||column>=cols||player===EMPTY||board[idx(0,column,cols)]!==EMPTY)return{valid:false,board:board.slice(),row:-1,index:-1,flips:[]};let row=rows-1;while(row>=0&&board[idx(row,column,cols)]!==EMPTY)row--;const next=board.slice();const index=idx(row,column,cols);next[index]=player;return{valid:true,board:next,row,index,flips:[]}};
+    const lineFrom=(board,row,col,dr,dc,player,rows,cols)=>{const line=[];let r=row,c=col;while(r>=0&&r<rows&&c>=0&&c<cols&&board[idx(r,c,cols)]===player){line.push(idx(r,c,cols));r+=dr;c+=dc}return line};
+    const findWinningLine=(board,rows=ROWS,cols=COLS,player=undefined)=>{for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const p=board[idx(r,c,cols)];if(p===EMPTY||(player!==undefined&&p!==player))continue;for(const [dr,dc] of dirs){const beforeR=r-dr,beforeC=c-dc;if(beforeR>=0&&beforeR<rows&&beforeC>=0&&beforeC<cols&&board[idx(beforeR,beforeC,cols)]===p)continue;const line=lineFrom(board,r,c,dr,dc,p,rows,cols);if(line.length>=4)return line.slice(0,4)}}return[]};
+    const getWinner=(board,rows=ROWS,cols=COLS)=>{const line=findWinningLine(board,rows,cols);return line.length?board[line[0]]:EMPTY};
+    const winningResult=(board,rows=ROWS,cols=COLS)=>{const line=findWinningLine(board,rows,cols);return{winner:line.length?board[line[0]]:EMPTY,line}};
+    const isFull=(board,rows=ROWS,cols=COLS)=>legalColumns(board,rows,cols).length===0;
+    const isGameOver=(board,rows=ROWS,cols=COLS)=>getWinner(board,rows,cols)!==EMPTY||isFull(board,rows,cols);
+    const wouldWin=(board,column,player,rows=ROWS,cols=COLS)=>{const move=dropPiece(board,column,player,rows,cols);return move.valid&&getWinner(move.board,rows,cols)===player};
+    const seededRng=(seed=1)=>{let value=(Number(seed)>>>0)||1;return()=>{value=(value*1664525+1013904223)>>>0;return value/4294967296}};
+    const randomIndex=(length,rng)=>Math.min(length-1,Math.max(0,Math.floor((typeof rng==='function'?rng():Math.random())*length)));
+    const scoreWindow=(values,player,opponent)=>{let mine=0,theirs=0,empty=0;for(const value of values){if(value===player)mine++;else if(value===opponent)theirs++;else empty++}if(mine&&theirs)return 0;if(mine===4)return 100000;if(theirs===4)return-100000;if(mine===3&&empty===1)return 1600;if(mine===2&&empty===2)return 80;if(theirs===3&&empty===1)return-1900;if(theirs===2&&empty===2)return-100;return 0};
+    const evaluate=(board,player,rows,cols)=>{const opponent=player===ORANGE?INDIGO:ORANGE;const winner=getWinner(board,rows,cols);if(winner===player)return 1000000;if(winner===opponent)return-1000000;let score=0;const center=Math.floor(cols/2);for(let r=0;r<rows;r++){if(board[idx(r,center,cols)]===player)score+=12;if(board[idx(r,center,cols)]===opponent)score-=12}for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){for(const[dr,dc]of dirs){const er=r+dr*3,ec=c+dc*3;if(er<0||er>=rows||ec<0||ec>=cols)continue;score+=scoreWindow([board[idx(r,c,cols)],board[idx(r+dr,c+dc,cols)],board[idx(r+dr*2,c+dc*2,cols)],board[idx(er,ec,cols)]],player,opponent)}}return score};
+    const minimax=(board,depth,alpha,beta,player,root,rows,cols,limit)=>{limit.count++;const winner=getWinner(board,rows,cols);const moves=legalColumns(board,rows,cols);if(depth<=0||winner||!moves.length||limit.count>limit.max)return evaluate(board,root,rows,cols);const maximizing=player===root;let best=maximizing?-Infinity:Infinity;const ordered=moves.slice().sort((a,b)=>Math.abs(a-Math.floor(cols/2))-Math.abs(b-Math.floor(cols/2)));for(const col of ordered){const next=dropPiece(board,col,player,rows,cols).board;const value=minimax(next,depth-1,alpha,beta,player===ORANGE?INDIGO:ORANGE,root,rows,cols,limit);if(maximizing){best=Math.max(best,value);alpha=Math.max(alpha,best)}else{best=Math.min(best,value);beta=Math.min(beta,best)}if(beta<=alpha)break}return best};
+    const chooseComputerMove=(board,player=INDIGO,difficulty='normal',rng=Math.random,rows=ROWS,cols=COLS)=>{const moves=legalColumns(board,rows,cols);if(!moves.length)return-1;for(const col of moves)if(wouldWin(board,col,player,rows,cols))return col;const other=player===ORANGE?INDIGO:ORANGE;for(const col of moves)if(wouldWin(board,col,other,rows,cols))return col;if(difficulty==='weak')return moves[randomIndex(moves.length,rng)];const depth=difficulty==='strong'?6:4;const limit={count:0,max:difficulty==='strong'?22000:9000};let best=moves[Math.floor(cols/2)];let bestValue=-Infinity;for(const col of moves){const next=dropPiece(board,col,player,rows,cols).board;const value=minimax(next,depth-1,-Infinity,Infinity,other,player,rows,cols,limit)+(cols-Math.abs(Math.floor(cols/2)-col));if(value>bestValue){bestValue=value;best=col}}return best};
+    const chooseComputerMoveAsync=async(board,player,difficulty,rng,rows=ROWS,cols=COLS)=>{await new Promise(resolve=>setTimeout(resolve,0));return chooseComputerMove(board,player,difficulty,rng,rows,cols)};
+    window.GameLogic={EMPTY,ORANGE,INDIGO,ROWS,COLS,initialBoard,legalColumns,dropPiece,findWinningLine,getWinner,winningResult,isFull,isGameOver,wouldWin,seededRng,chooseComputerMove,chooseComputerMoveAsync};
+  })();
+  </script>
+  <script>
+  (() => {
+    const G=window.GameLogic,$=id=>document.getElementById(id);
+    const STORAGE='yonmoku-settings-v3',SAVE='yonmoku-save-v3',SEEN='yonmoku-howto-seen-v3';
+    const defaults={mode:'computer',difficulty:'normal',hints:true,reduceMotion:false,facing:false,sound:false};
+    let settings=load(STORAGE,defaults),state=null,computerTimer=null,thinking=false,audio=null,selectedColumn=-1;
+    function load(key,fallback){try{const value=localStorage.getItem(key);return value?Object.assign({},fallback,JSON.parse(value)):Object.assign({},fallback)}catch(_){return Object.assign({},fallback)}}
+    function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(_){}}
+    function remove(key){try{localStorage.removeItem(key)}catch(_){}}
+    function reduced(){return settings.reduceMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+    function show(id){$(id).classList.remove('hidden')} function hide(id){$(id).classList.add('hidden')}
+    function beep(kind='place'){if(!settings.sound)return;try{if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();const oscillator=audio.createOscillator(),gain=audio.createGain();oscillator.type='sine';oscillator.frequency.value=kind==='win'?660:kind==='click'?440:520;gain.gain.setValueAtTime(.0001,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.07,audio.currentTime+.01);gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.16);oscillator.connect(gain);gain.connect(audio.destination);oscillator.start();oscillator.stop(audio.currentTime+.18)}catch(_){}}
+    function setSetting(key,value){settings[key]=value;save(STORAGE,settings);if(state)render()}
+    function makeDemoBoard(pattern=0,values=null,marks=null){const frame=document.createElement('div');frame.className='kit-demo-board yonmoku-demo-frame kit-board-frame';const board=document.createElement('div');board.className='kit-felt yonmoku-board yonmoku-demo-board';frame.append(board);for(let c=0;c<G.COLS;c++){const column=document.createElement('div');column.className='yonmoku-column yonmoku-demo-column';for(let r=0;r<G.ROWS;r++){const slot=document.createElement('span');slot.className='yonmoku-slot yonmoku-demo-slot';const index=r*G.COLS+c;let value=values?values[index]:G.EMPTY;if(!values&&pattern===0&&r===5&&(c===2||c===3))value=c===2?G.ORANGE:G.INDIGO;if(!values&&pattern===1&&((c===3&&r>=3)||(c===2&&r===5)))value=(r+c)%2?G.INDIGO:G.ORANGE;if(!values&&pattern===2&&r===5&&c>=1&&c<=4)value=G.ORANGE;if(value){const disc=document.createElement('span');disc.className='yonmoku-disc yonmoku-demo-disc '+(value===G.ORANGE?'orange':'indigo');slot.append(disc)}if(marks&&(marks.ring||[]).some(([mr,mc])=>mr===r&&mc===c)){const ring=document.createElement('span');ring.className='kit-mark-ring';ring.style.left='50%';ring.style.top='50%';slot.append(ring)}column.append(slot)}if(marks&&(marks.arrow||[]).includes(c)){const arrow=document.createElement('span');arrow.className='kit-mark-arrow';arrow.style.left='50%';arrow.style.top='2px';column.append(arrow)}board.append(column)}return frame}
+    function howtoPages(){return[
+      {title:'① れつを えらんで おとす',text:'おきたい れつを おします。',figure:()=>makeDemoBoard(0,null,{arrow:[4]})},
+      {title:'② こまは したに たまる',text:'えらんだ れつの したに おちます。',figure:()=>makeDemoBoard(1,null,{arrow:[3],ring:[[2,3]]})},
+      {title:'③ 4つ ならべたら かち',text:'たて・よこ・ななめに 4つで かち。',figure:()=>makeDemoBoard(2,null,{ring:[[5,1],[5,2],[5,3],[5,4]]})}
+    ]}
+    function settingsList(){return[
+      {group:'おと',key:'sound',label:'おとを ならす',type:'switch',value:settings.sound,onChange:value=>{settings.sound=Boolean(value);save(STORAGE,settings)}},
+      {group:'みため',key:'difficulty',label:'コンピューターの つよさ',type:'choice',options:[{value:'weak',label:'よわい'},{value:'normal',label:'ふつう'},{value:'strong',label:'つよい'}],value:settings.difficulty,onChange:value=>setSetting('difficulty',value)},
+      {group:'みため',key:'hints',label:'おける れつを しめす',type:'switch',value:settings.hints,onChange:value=>setSetting('hints',Boolean(value))},
+      {group:'あそびかた',key:'reduceMotion',label:'うごきを へらす',type:'switch',value:settings.reduceMotion,onChange:value=>setSetting('reduceMotion',Boolean(value))},
+      {group:'おとなの方へ',key:'adultInfo',label:'勝ち負けよりも、順番にえらぶ楽しさを大切にしてください。途中でやめても大丈夫です。',type:'switch',value:false,onChange:null}
+    ]}
+    function mountKit(){Kit.mount('#kit-root',{title:'よんもくならべ',onBack:goHome,sound:{initial:Boolean(settings.sound),onChange:value=>{settings.sound=Boolean(value);save(STORAGE,settings)}},settings:settingsList(),howto:howtoPages()});Kit.setSound(Boolean(settings.sound));$('twoPlayerChoice').addEventListener('click',()=>chooseMode('two'));$('computerChoice').addEventListener('click',()=>chooseMode('computer'));$('startButton').addEventListener('click',()=>openGame());$('continueButton').addEventListener('click',()=>openGame(readSaved()));$('howtoButton').addEventListener('click',()=>{Kit.openHowto(0);save(SEEN,true)});$('undoButton').addEventListener('click',undo);$('quitButton').addEventListener('click',goHome);applyTitle();updateContinue();if(!readSeen())setTimeout(()=>{Kit.openHowto(0);save(SEEN,true)},0)}
+    function applyTitle(){$('twoPlayerChoice').setAttribute('aria-pressed',String(settings.mode==='two'));$('computerChoice').setAttribute('aria-pressed',String(settings.mode==='computer'))}
+    function chooseMode(mode){settings.mode=mode;save(STORAGE,settings);applyTitle()} function readSeen(){try{return localStorage.getItem(SEEN)==='true'}catch(_){return false}}
+    function updateContinue(){$('continueButton').classList.toggle('hidden',!readSaved())}
+    function newState(){return{board:G.initialBoard(),turn:G.ORANGE,lastIndex:-1,line:[],winner:G.EMPTY,draw:false,history:[],message:'きいろい さんかくの れつを おしてね。',mode:settings.mode,difficulty:settings.difficulty}}
+    function saveGame(){if(state&&!state.winner&&!state.draw)save(SAVE,{board:state.board,turn:state.turn,lastIndex:state.lastIndex,line:state.line,history:state.history,mode:state.mode,difficulty:state.difficulty})}
+    function readSaved(){try{const raw=localStorage.getItem(SAVE);if(!raw)return null;const parsed=JSON.parse(raw);if(!Array.isArray(parsed.board)||parsed.board.length!==42)return null;return Object.assign(newState(),parsed)}catch(_){return null}}
+    function openGame(saved=null){clearTimeout(computerTimer);thinking=false;selectedColumn=-1;state=saved||newState();settings.mode=state.mode||settings.mode;settings.difficulty=state.difficulty||settings.difficulty;save(STORAGE,settings);hide('titleScreen');show('gameScreen');render();if(state.turn===G.INDIGO&&state.mode==='computer')computerTurn()}
+    function goHome(){clearTimeout(computerTimer);thinking=false;state=null;hide('gameScreen');show('titleScreen');updateContinue();applyTitle()}
+    function snapshot(){state.history.push({board:state.board.slice(),turn:state.turn,lastIndex:state.lastIndex,line:state.line.slice()})}
+    function finishIfNeeded(){const result=G.winningResult(state.board);state.winner=result.winner;state.line=result.line;state.draw=!state.winner&&G.isFull(state.board);if(state.winner||state.draw){remove(SAVE);setTimeout(showResult,reduced()?0:220);return true}return false}
+    function place(column,player){const move=G.dropPiece(state.board,column,player);if(!move.valid)return false;snapshot();state.board=move.board;state.lastIndex=move.index;state.line=[];beep('place');if(finishIfNeeded())return true;state.turn=player===G.ORANGE?G.INDIGO:G.ORANGE;state.message=(state.mode!=='computer'||state.turn===G.ORANGE)?'きいろい さんかくの れつを おしてね。':'かんがえちゅう…';saveGame();render();return true}
+    function playerPlace(column){if(!state||thinking||state.winner||state.draw)return;const player=state.mode==='computer'?G.ORANGE:state.turn;if(state.mode==='computer'&&state.turn!==G.ORANGE)return;if(!G.legalColumns(state.board).includes(column)){Kit.setHint('その れつは いっぱいです。ほかを えらんでね。');return}const cellSize=$('board').getBoundingClientRect().width/7;if(cellSize<44&&selectedColumn!==column){selectedColumn=column;Kit.setHint('もういちど おすと おきます。');render();return}selectedColumn=-1;if(place(column,player)&&state.mode==='computer'&&!state.winner&&!state.draw)computerTurn()}
+    async function computerTurn(){if(!state||state.mode!=='computer'||state.turn!==G.INDIGO||state.winner||state.draw)return;thinking=true;state.message='かんがえちゅう…';render();const delay=reduced()?0:220;computerTimer=setTimeout(async()=>{if(!state||state.turn!==G.INDIGO){thinking=false;return}const board=state.board.slice();const move=await G.chooseComputerMoveAsync(board,G.INDIGO,state.difficulty,G.seededRng(new URLSearchParams(location.search).get('seed')||Date.now()));if(!state||state.board!==board&&state.turn!==G.INDIGO){thinking=false;return}thinking=false;if(move>=0)place(move,G.INDIGO)},delay)}
+    function undo(){if(!state||thinking||!state.history.length)return;const steps=state.mode==='computer'?2:1;if(state.history.length<steps){Kit.setHint('まだ もどせません。');return}const target=state.history[state.history.length-steps];state.board=target.board.slice();state.turn=target.turn;state.lastIndex=target.lastIndex;state.line=target.line.slice();state.winner=G.EMPTY;state.draw=false;state.history=state.history.slice(0,-steps);selectedColumn=-1;state.message='ひとつ もどしました。';saveGame();render()}
+    function renderBoard(){const board=$('board');board.replaceChildren();for(let c=0;c<G.COLS;c++){const button=document.createElement('button');button.type='button';button.className='yonmoku-column kit-target';button.dataset.column=String(c);button.setAttribute('aria-label',(c+1)+'れつめに おく');const legal=G.legalColumns(state.board).includes(c);const disabled=thinking||Boolean(state.winner)||state.draw||(state.mode==='computer'&&state.turn!==G.ORANGE)||!legal;button.disabled=disabled;button.classList.toggle('kit-target-selected',selectedColumn===c);button.classList.toggle('kit-target-disabled',disabled);button.addEventListener('click',()=>playerPlace(c));for(let r=0;r<G.ROWS;r++){const slot=document.createElement('span');slot.className='yonmoku-slot';const value=state.board[r*G.COLS+c];if(value){const disc=document.createElement('span');disc.className='yonmoku-disc '+(value===G.ORANGE?'orange':'indigo');if(state.line.includes(r*G.COLS+c))disc.classList.add('winning');slot.append(disc)}button.append(slot)}board.append(button)}}
+    function render(){if(!state)return;renderBoard();const own=state.board.filter(value=>value===G.ORANGE).length,opponent=state.board.filter(value=>value===G.INDIGO).length;$('selfScore').querySelector('.yonmoku-score-value').textContent=own;$('opponentCount').textContent=opponent;$('opponentName').textContent=state.mode==='computer'?'コンピューター':'あいて';$('opponentSub').textContent='あおの こま';const label=state.winner||state.draw?'おわり':thinking?'コンピューターが かんがえちゅう…':state.mode==='two'?(state.turn===G.ORANGE?'オレンジの ばん':'あおの ばん'):(state.turn===G.ORANGE?'あなたの ばん':'あいての ばん');Kit.setTurn({label,color:state.turn===G.ORANGE?'#d9773b':'#2f5d8a',shape:state.turn===G.ORANGE?'circle':'square'});let hint=state.message;if(settings.hints&&!state.winner&&!state.draw){const other=state.turn===G.ORANGE?G.INDIGO:G.ORANGE;if(G.legalColumns(state.board).some(column=>G.wouldWin(state.board,column,other)))hint=state.turn===G.ORANGE?'あいてが 4つ そろえそう。':'4つ そろえられそう。'}Kit.setHint(hint||'れつを えらんでね。');saveGame()}
+    function showResult(){if(!state)return;const winner=state.winner;/* よんもくは こまの数でなく 4つ そろえた方が かち。札には数を出さず、勝ち方に合った ことばを出す */const cardText=(color)=>state.draw?'ひきわけ':winner===color?'4つ そろった':'よく がんばった';beep(state.draw?'click':'win');Kit.showResult({headline:state.draw?'ひきわけ':'いい しょうぶ だったね',lines:[state.draw?'ばんが いっぱいに なりました。':winner===G.ORANGE?'あなたの かちです。':'あいての かちです。'],figure:()=>makeDemoBoard(0,state.board),scores:[{label:'あなた',value:cardText(G.ORANGE),color:'#d9773b',shape:'circle',winner:winner===G.ORANGE},{label:'あいて',value:cardText(G.INDIGO),color:'#2f5d8a',shape:'square',winner:winner===G.INDIGO}],primary:{label:'もういちど あそぶ',onClick:()=>openGame()},secondary:{label:'さいしょの がめんへ',onClick:goHome}})}
+    mountKit();window.addEventListener('beforeunload',saveGame);
+  })();
+  </script>
+</body>
+</html>

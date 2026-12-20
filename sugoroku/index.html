@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script src="../kpsave.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; manifest-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <title>わいわい すごろく</title>
-<style id="kit" data-kit-version="2.1.0">
-/* kit 2.1.0 */
+<style id="kit" data-kit-version="2.2.0">
+/* kit 2.2.0 */
 #kit-root {
   --kit-ground: #f6f1e7;
   --kit-paper: #fffdf8;
@@ -389,7 +389,7 @@
   --kit-paper: #fffcf6;
   --kit-paper-2: #f7f1e6;
   --kit-ink: #26231f;
-  --kit-muted: #5c554b;
+  --kit-muted: #4a443c;
   --kit-green: #2b684c;
   --kit-green-hi: #3a7d5e;
   --kit-green-lo: #1f513a;
@@ -613,13 +613,142 @@
   #kit-root .kit-settings-modal .kit-modal-body { max-height: calc(var(--kit-viewport-height) - 20px - 150px); padding-bottom: 28px; }
 }
 
+/* ---- 2.2 の顔「はこっこ」：あそび箱の案内役（木の箱に緑の布の結び目）。全ゲーム共通の印 ---- */
+#kit-root { --kit-face-calm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 5 54 57'%3E%3Cellipse cx='32' cy='59' rx='22' ry='3' fill='%235a3d22' opacity='.18'/%3E%3Crect x='9' y='26' width='46' height='31' rx='7' fill='%23e3b578' stroke='%2393622f' stroke-width='2.2'/%3E%3Cpath d='M14 52h36' stroke='%23c99456' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14.5 33v12' stroke='%23f3d3a2' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='7' y='17' width='50' height='12' rx='5' fill='%233d7a5c' stroke='%2324543d' stroke-width='2'/%3E%3Cpath d='M11 21h30' stroke='%237fb595' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M32 15c-6-9-17-8-15-1 2 6 10 5 15 1z' fill='%233d7a5c'/%3E%3Cpath d='M32 15c6-9 17-8 15-1-2 6-10 5-15 1z' fill='%233d7a5c'/%3E%3Cpath d='M22 11c3-2 6-1 8 2' stroke='%237fb595' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%2324543d'/%3E%3Cellipse cx='19.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Cellipse cx='44.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Ccircle cx='25' cy='39' r='3.2' fill='%2333251a'/%3E%3Ccircle cx='39' cy='39' r='3.2' fill='%2333251a'/%3E%3Ccircle cx='26' cy='38' r='1' fill='%23fff'/%3E%3Ccircle cx='40' cy='38' r='1' fill='%23fff'/%3E%3Cpath d='M28.5 45q3.5 3.4 7 0' stroke='%2333251a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); --kit-face-happy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 5 54 57'%3E%3Cellipse cx='32' cy='59' rx='22' ry='3' fill='%235a3d22' opacity='.18'/%3E%3Crect x='9' y='26' width='46' height='31' rx='7' fill='%23e3b578' stroke='%2393622f' stroke-width='2.2'/%3E%3Cpath d='M14 52h36' stroke='%23c99456' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14.5 33v12' stroke='%23f3d3a2' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='7' y='17' width='50' height='12' rx='5' fill='%233d7a5c' stroke='%2324543d' stroke-width='2'/%3E%3Cpath d='M11 21h30' stroke='%237fb595' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M32 15c-6-9-17-8-15-1 2 6 10 5 15 1z' fill='%233d7a5c'/%3E%3Cpath d='M32 15c6-9 17-8 15-1-2 6-10 5-15 1z' fill='%233d7a5c'/%3E%3Cpath d='M22 11c3-2 6-1 8 2' stroke='%237fb595' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%2324543d'/%3E%3Cellipse cx='19.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Cellipse cx='44.5' cy='45' rx='3.6' ry='2.2' fill='%23ee8f72' opacity='.75'/%3E%3Cpath d='M21.5 40q3.5-4.6 7 0M35.5 40q3.5-4.6 7 0' stroke='%2333251a' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27 44.5h10q-1 6.5-5 6.5t-5-6.5z' fill='%239c3b33' stroke='%2333251a' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+#kit-root .kit-hint { display: flex; align-items: center; gap: 12px; }
+#kit-root .kit-hint::before { content: ""; display: block; flex: 0 0 40px; width: 40px; height: 40px; margin: 0; border: 0; border-radius: 0; background: var(--kit-face-calm) center / contain no-repeat; }
+#kit-root .kit-hint:empty::before { opacity: .55; }
+#kit-root .kit-result h2 { display: flex; align-items: center; justify-content: center; gap: 14px; }
+#kit-root .kit-result h2::before { content: ""; display: block; flex: 0 0 auto; width: 1.45em; height: 1.45em; background: var(--kit-face-happy) center / contain no-repeat; }
+@media (min-width: 600px) {
+  #kit-root .kit-title::before { content: ""; display: inline-block; width: 1.25em; height: 1.25em; margin: 0 .35em 0 0; vertical-align: -.28em; background: var(--kit-face-calm) center / contain no-repeat; }
+}
+@media (max-width: 599px) {
+  #kit-root .kit-hint { gap: 8px; }
+  #kit-root .kit-hint::before { flex-basis: 30px; width: 30px; height: 30px; }
+  #kit-root .kit-result h2 { gap: 10px; }
+}
+
+/* ---- 2.2 の iPad 横：右の列を盤の上端と下端にそろえる（上は手番・ヒント・得点、操作は下） ---- */
+@media (min-width: 900px) and (orientation: landscape) {
+  #kit-root .kit-side { justify-content: flex-start; }
+  #kit-root .kit-side > :last-child:not(:first-child) { margin-top: auto; }
+}
+
+/* ---- 2.2 のスマホのおわり：3人以上は札を低くして、全員と2つのボタンが1画面に入るように ---- */
+@media (max-width: 599px) {
+  #kit-root .kit-result h2 { flex-direction: column; gap: 4px; }
+  #kit-root .kit-result h2::before { width: 44px; height: 44px; }
+  #kit-root .kit-result { padding-left: 16px; padding-right: 16px; }
+  #kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-card { min-height: 0; padding: 6px 14px; }
+  #kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-value { font-size: 32px; }
+  #kit-root .kit-result:has(.kit-result-scores > :nth-child(3)) { gap: 14px; padding-top: 16px; padding-bottom: 16px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-figure { height: clamp(96px, calc(100dvh - 720px), 128px); min-height: 96px; }
+  #kit-root .kit-result-modal .kit-result-scores:has(> :nth-child(3)) .kit-score-value { font-size: 34px; }
+}
+
+/* 2.2 の iPad横のおわり：絵があるときは、絵を左・札を右に並べて、スクロールなしで1画面に収める */
+@media (min-width: 900px) and (orientation: landscape) and (max-height: 900px) {
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: 24px; row-gap: 14px; padding-top: 18px; padding-bottom: 18px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) > :not(.kit-result-figure):not(.kit-result-scores) { grid-column: 1 / -1; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-figure { height: 100%; min-height: 220px; max-height: 340px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-scores { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-scores .kit-score-card { min-height: 0; padding: 8px 16px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-scores .kit-score-value { font-size: 40px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) h2 { font-size: 40px; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-lines:has(> :nth-child(3)) { grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: center; column-gap: 40px; }
+}
+
+/* 2.2 のスマホの設定：「あり／なし」の切り替えは名前の右に置き、設定の小窓を短くする */
+@media (max-width: 599px) {
+  #kit-root .kit-setting-row:has(> .kit-switch) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; }
+  #kit-root .kit-setting-row > .kit-switch { width: 136px; min-width: 136px; }
+  #kit-root .kit-setting-group { margin-bottom: 18px; }
+  #kit-root .kit-setting-group h3 { margin-bottom: 2px; }
+}
+
+/* 2.2 の手番の丸：黒でなく、その人の色でぬる */
+#kit-root .kit-turn::before { background: var(--kit-turn-color, currentColor); }
+
+/* 2.2 のスマホのおわり（札が3枚以上）：小さな盤の絵は外し、札とひとことを全部1画面に入れる */
+@media (max-width: 599px) {
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-figure { display: none; }
+  #kit-root .kit-result-modal .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-lines { font-size: 16px; line-height: 1.5; }
+}
+
+/* 2.2 の形：ほし（star）も札と手番に出す。席と盤の駒の形とそろえる */
+#kit-root .kit-score-marker[data-shape="star"] { border: 0; border-radius: 0; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+#kit-root .kit-turn[data-shape="star"]::before { border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+/* 2.2 のスマホのヒント：1行に詰めず、2行まで折り返して最後まで読めるようにする */
+@media (max-width: 599px) {
+  #kit-root .kit-hint { white-space: normal; line-height: 1.35; overflow-wrap: anywhere; }
+}
+
+/* 2.2 のあそびかたの印：見本の絵の上に「ここ」を示す金の矢印と輪（動かさない）。
+   使い方：figure の中の盤に position:relative を付け、<span class="kit-mark-arrow"> や <span class="kit-mark-ring"> を
+   style="left:…;top:…" で置く。色は置ける所の印と同じ金（#ffd45c）に、濃い茶のふちを付けて、緑の盤でも紙の地でも見える */
+#kit-root .kit-mark-arrow, #kit-root .kit-mark-ring { position: absolute; z-index: 3; pointer-events: none; }
+#kit-root .kit-mark-arrow { width: 26px; height: 30px; transform: translate(-50%, -100%); background: #ffd45c; clip-path: polygon(30% 0, 70% 0, 70% 50%, 100% 50%, 50% 100%, 0 50%, 30% 50%); filter: drop-shadow(0 0 0 #6b4a16) drop-shadow(0 1px 0 #6b4a16) drop-shadow(0 -1px 0 #6b4a16) drop-shadow(1px 0 0 #6b4a16) drop-shadow(-1px 0 0 #6b4a16); }
+#kit-root .kit-mark-ring { width: 34px; height: 34px; transform: translate(-50%, -50%); border: 3px dashed #ffd45c; border-radius: 50%; box-shadow: 0 0 0 2px rgba(107, 74, 22, .55), inset 0 0 0 2px rgba(107, 74, 22, .35); }
+#kit-root .kit-mark-label { position: absolute; z-index: 3; transform: translate(-50%, 0); padding: 2px 8px; border-radius: 999px; background: #ffd45c; color: #3b2a0c; font-size: 14px; font-weight: 700; line-height: 1.4; white-space: nowrap; box-shadow: 0 1px 0 #6b4a16; pointer-events: none; }
+
+/* 2.2 のスマホのあそびかた：見本の絵を大きくして、下の空きを減らす */
+@media (max-width: 599px) {
+  #kit-root .kit-howto-figure { min-height: 220px; }
+  #kit-root .kit-howto-figure > .kit-demo-board { height: 200px; width: min(100%, 340px); }
+}
+
+/* 2.2 の「あり／なし」：つまみが左右に動く切りかえにする（12/20 採点「おとをならす：なし が分かりにくい」）。
+   なし＝うすい灰色の溝でつまみが左、あり＝緑の溝でつまみが右。字は つまみと反対がわに出す。動きは 120ms だけ */
+#kit-root .kit-setting-row > .kit-switch,
+#kit-root .kit-setting-row > .kit-switch:hover,
+#kit-root .kit-setting-row > .kit-switch:active {
+  width: 144px; min-width: 144px; flex: 0 0 auto; min-height: 64px; height: 64px;
+  padding: 0 20px 0 60px; border: 2px solid #cfc3ad; border-radius: 999px;
+  background: linear-gradient(180deg, #ddd3c1 0%, #ebe3d4 30%, #efe8db 100%); color: #4d463d; font-weight: 800; text-align: center;
+  box-shadow: none; transform: none;
+}
+#kit-root .kit-setting-row > .kit-switch::before {
+  left: 7px; width: 46px; height: 46px; border: 0; border-radius: 50%;
+  background: #fffdf8; box-shadow: 0 2px 0 #c9bba2, 0 3px 6px rgba(60, 40, 20, .18);
+  transition: left 120ms var(--kit-ease);
+}
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"],
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"]:hover,
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"]:active {
+  padding: 0 60px 0 20px; border-color: var(--kit-green-deep); background: var(--kit-green); color: var(--kit-paper);
+  box-shadow: none;
+}
+#kit-root .kit-setting-row > .kit-switch[aria-checked="true"]::before { left: calc(100% - 53px); background: #fffdf8; }
+@media (prefers-reduced-motion: reduce) { #kit-root .kit-setting-row > .kit-switch::before { transition: none; } }
+
+/* 2.2 の iPad 横の字：広い画面で字が小さく見える（12/20 採点4本とも）。右の欄・設定・あそびかた・おわりの字を一段上げる */
+@media (min-width: 1000px) and (orientation: landscape) {
+  #kit-root { --kit-side-font-size: 22px; }
+  #kit-root .kit-header .kit-back-label, #kit-root .kit-header .kit-settings-label, #kit-root .kit-header .kit-sound-label { font-size: 20px; }
+  #kit-root .kit-panel-label { font-size: 18px; }
+  #kit-root .kit-setting-group h3 { font-size: 20px; font-weight: 800; color: #4d463d; }
+  #kit-root .kit-setting-label { font-size: 22px; }
+  #kit-root .kit-setting-options button { font-size: 21px; }
+  #kit-root .kit-setting-row > .kit-switch { font-size: 20px; }
+  #kit-root .kit-adult-details summary { font-size: 22px; }
+  #kit-root .kit-adult-details p { font-size: 20px; }
+  #kit-root .kit-howto h3 { font-size: 30px; }
+  #kit-root .kit-howto p { font-size: 23px; line-height: 1.55; }
+  #kit-root .kit-title-copy p { font-size: 22px; }
+  #kit-root .kit-result-lines { font-size: 20px; }
+  #kit-root .kit-score-label { font-size: 20px; }
+  #kit-root .kit-title-copy button { font-size: 22px; }
+}
+
 </style>
-<script id="kit" data-kit-version="2.1.0">
-/* kit 2.1.0 */
+<script id="kit" data-kit-version="2.2.0">
+/* kit 2.2.0 */
 (function () {
   'use strict';
 
-  const VERSION = '2.1.0';
+  const VERSION = '2.2.0';
   let current = null;
   let lastInput = 'programmatic';
 
@@ -786,7 +915,8 @@
     const row = el('div', 'kit-setting-row');
     const label = el('span', 'kit-setting-label', settingName(setting));
     row.append(label);
-    const isChoice = setting.type === 'choice' && Array.isArray(setting.options) && setting.options.length > 2;
+    // 2.2：選ぶ物が2つでも、名前の付いた選択肢（9×9／13×13 など）はボタンを並べる。あり／なしの切りかえは type が choice でない物だけ
+    const isChoice = setting.type === 'choice' && Array.isArray(setting.options) && setting.options.length >= 2;
     if (isChoice) {
       const choices = el('div', 'kit-setting-options');
       choices.style.setProperty('--kit-option-count', String(setting.options.length));
@@ -1120,6 +1250,7 @@ html, body { margin: 0; min-width: 0; min-height: 100%; background: #E0533D; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .howto-board { display: grid; width: min(100%, 430px); aspect-ratio: 4 / 3; place-items: center; }
 .howto-board svg { width: 100%; height: 100%; }
+.howto-board-wide { aspect-ratio: 20 / 9; width: min(100%, 520px); }
 
 /* The game board owns a frame around the SVG. Seats live in that frame, never on the road. */
 .board-wrap { --board-seat-gap: 78px; width: min(100%, 760px); aspect-ratio: 4 / 3; }
@@ -1293,6 +1424,14 @@ html, body { margin: 0; min-width: 0; min-height: 100%; background: #E0533D; }
   #kit-root .side-buttons .pass { color: var(--kit-green-lo); border: 1px solid rgba(43,104,76,.30); background: linear-gradient(180deg, #f6faf6 0%, var(--kit-green-soft) 100%); }
   #kit-root .count-choices button[aria-pressed="true"], #kit-root .title-actions .start { border-color: var(--kit-green-lo); background: linear-gradient(180deg, var(--kit-green-hi) 0%, var(--kit-green-lo) 100%); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 4px 0 var(--kit-green-deep); }
   #kit-root .event-note { background: #fff3d6; box-shadow: inset 0 0 0 1px rgba(200, 150, 40, .25); }
+  /* 2.2：iPad縦でも4人の記録を2列にして、パスのボタンまで1画面に収める */
+  @media (min-width: 600px) and (orientation: portrait) {
+    #kit-root .player-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    #kit-root .player-row { min-height: 52px; padding: 6px 12px; }
+    #kit-root .dice-dock { min-height: 100px; margin: -6px 0; }
+    #kit-root .dice-button { width: 104px; min-width: 104px; height: 104px; min-height: 104px; padding: 6px; border-radius: 18px; }
+    #kit-root .dice-button svg { width: 58px; height: 58px; }
+  }
   /* 2.1：スマホでは4人の記録を2列の小さな札にして、4人目まで1画面に収める */
   @media (max-width: 599px) {
     #kit-root .player-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -1302,6 +1441,12 @@ html, body { margin: 0; min-width: 0; min-height: 100%; background: #E0533D; }
     #kit-root .kit-hint { min-height: 52px; font-size: 18px; }
     #kit-root .side-buttons button { min-height: 56px; }
   }
+
+/* 12/20 にんずう：題名用の大きな字が当たっていたのを見出しの大きさに戻す。選んでいる物は「うすい緑の面＋濃い緑の枠＋●」 */
+#kit-root .kit-title-copy .title-field h2 { font-size: 22px; letter-spacing: .04em; color: #4d463d; }
+#kit-root .count-choices button { font-size: 22px; color: #4d463d; }
+#kit-root .count-choices button[aria-pressed="true"] { position: relative; padding-left: 34px; color: var(--kit-green-deep); border: 3px solid var(--kit-green); background: #e3efe6; box-shadow: none; font-weight: 800; }
+#kit-root .count-choices button[aria-pressed="true"]::before { content: ""; position: absolute; left: 12px; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--kit-green); transform: translateY(-50%); }
 </style>
 </head>
 <body>
@@ -1394,11 +1539,20 @@ html, body { margin: 0; min-width: 0; min-height: 100%; background: #E0533D; }
   const boardSvg = (players=[], small=false) => { const svg=svgEl('svg',{viewBox:'0 0 800 600',class:'board-svg',role:'img','aria-label':'町と公園と海の30マスの道'}); const bg=svgEl('g'); bg.append(svgEl('rect',{x:0,y:0,width:800,height:600,fill:'#d6f0e4'}),svgEl('rect',{x:0,y:0,width:260,height:160,fill:'#f4c2a8',class:'landmark'}),svgEl('circle',{cx:690,cy:105,r:125,fill:'#8bc7e3',class:'landmark'}),svgEl('circle',{cx:370,cy:300,r:112,fill:'#8fcf92',class:'landmark'}),svgEl('rect',{x:82,y:36,width:52,height:36,rx:7,fill:'#fffdf8',class:'landmark'}),svgEl('rect',{x:604,y:80,width:62,height:35,rx:7,fill:'#fffdf8',class:'landmark'})); svg.append(bg); const p=positions(); const d=p.map((v,i)=>`${i?'L':'M'} ${v.x} ${v.y}`).join(' '); svg.append(svgEl('path',{d,class:'road-edge'}),svgEl('path',{d,class:'road-center'})); p.forEach((v,i)=>{ const c=svgEl('circle',{cx:v.x,cy:v.y,r:32,class:`tile${i===29?' goal':''}`}); c.setAttribute('aria-label',`${i+1}マス`); svg.append(c); const t=svgEl('text',{x:v.x,y:v.y+1,class:'tile-number'}); t.textContent=String(i+1); svg.append(t); }); players.forEach((player)=>{ const at=p[Math.min(29,player.position||0)], same=players.filter((other)=>other.position===player.position).findIndex((other)=>other.index===player.index); svg.append(tokenSvg(player,at.x+(same%2)*22-11,at.y+Math.floor(same/2)*22-11,small?.72:1)); }); return svg; };
   const miniBoard = () => { const wrap=document.createElement('div'); wrap.className='howto-board'; wrap.append(boardSvg([{index:0,color:'#d34b3d',shape:'circle',position:2}],true)); return wrap; };
   const dieSvg = (value=1) => { const svg=svgEl('svg',{viewBox:'0 0 100 100','aria-hidden':'true'}); svg.append(svgEl('rect',{x:8,y:8,width:84,height:84,rx:14,fill:'#fffdf8',stroke:'#2b2a28','stroke-width':6})); const spots=[[50,50],[28,28],[72,28],[28,72],[72,72],[28,50],[72,50]]; const map={1:[0],2:[1,4],3:[1,0,4],4:[1,2,3,4],5:[1,2,0,3,4],6:[1,2,5,6,3,4]}; (map[value]||map[1]).forEach((index)=>svg.append(svgEl('circle',{cx:spots[index][0],cy:spots[index][1],r:7,fill:'#2b2a28'}))); return svg; };
+  const GOLD='#ffd45c', GOLD_EDGE='#6b4a16';
+  const goldArrow = (x, y, size=1) => svgEl('polygon',{points:[[-9,-34],[9,-34],[9,-14],[20,-14],[0,6],[-20,-14],[-9,-14]].map(([a,c])=>`${x+a*size},${y+c*size}`).join(' '),fill:GOLD,stroke:GOLD_EDGE,'stroke-width':3,'stroke-linejoin':'round'});
+  const goldRing = (x, y, r) => svgEl('circle',{cx:x,cy:y,r,fill:'none',stroke:GOLD,'stroke-width':7,'stroke-dasharray':'14 9',class:'howto-ring'});
+  const goldLabel = (x, y, text) => { const g=svgEl('g'); const w=text.length*30+36; g.append(svgEl('rect',{x:x-w/2,y:y-24,width:w,height:48,rx:24,fill:GOLD,stroke:GOLD_EDGE,'stroke-width':3})); const t=svgEl('text',{x,y:y+10,'text-anchor':'middle','font-size':28,'font-weight':700,fill:'#3b2a0c'}); t.textContent=text; g.append(t); return g; };
+  const howtoWrap = (svg) => { const wrap=document.createElement('div'); wrap.className='howto-board howto-board-wide'; wrap.append(svg); return wrap; };
+  const howtoPlayers = () => L.createPlayers(4);
+  const howtoCount = () => { const svg=svgEl('svg',{viewBox:'0 0 800 360',role:'img','aria-label':'2人・3人・4人から にんずうを えらぶ'}); const ps=howtoPlayers(); [2,3,4].forEach((n,k)=>{ const x=40+k*250, on=n===3; svg.append(svgEl('rect',{x,y:70,width:220,height:250,rx:28,fill:on?'#fffaf0':'#f6f0e4',stroke:on?'#2e7d5b':'#cfc4b2','stroke-width':on?8:4})); const t=svgEl('text',{x:x+110,y:150,'text-anchor':'middle','font-size':54,'font-weight':800,fill:'#2b2a28'}); t.textContent=`${n}人`; svg.append(t); ps.slice(0,n).forEach((pl,m)=>svg.append(tokenSvg(pl,x+110+(m-(n-1)/2)*48,240,1.05))); if(on){ svg.append(goldArrow(x+110,62,1.25)); } }); return howtoWrap(svg); };
+  const howtoRoll = () => { const svg=svgEl('svg',{viewBox:'0 0 800 360',role:'img','aria-label':'さいころを おして 3つ すすむ'}); const die=dieSvg(3); die.setAttribute('x',40); die.setAttribute('y',110); die.setAttribute('width',170); die.setAttribute('height',170); svg.append(die); svg.append(goldArrow(125,100,1.25)); const xs=[310,430,550,670], y=250; svg.append(svgEl('path',{d:`M ${xs[0]} ${y} L ${xs[3]+80} ${y}`,class:'road-edge'}),svgEl('path',{d:`M ${xs[0]} ${y} L ${xs[3]+80} ${y}`,class:'road-center'})); xs.forEach((x,k)=>{ svg.append(svgEl('circle',{cx:x,cy:y,r:38,class:'tile'})); const t=svgEl('text',{x,y:y+1,class:'tile-number'}); t.textContent=String(k+1); svg.append(t); }); svg.append(svgEl('path',{d:`M ${xs[0]} ${y-52} Q ${(xs[0]+xs[3])/2} ${y-190} ${xs[3]-6} ${y-60}`,fill:'none',stroke:GOLD_EDGE,'stroke-width':13,'stroke-linecap':'round'}),svgEl('path',{d:`M ${xs[0]} ${y-52} Q ${(xs[0]+xs[3])/2} ${y-190} ${xs[3]-6} ${y-60}`,fill:'none',stroke:GOLD,'stroke-width':7,'stroke-linecap':'round'})); svg.append(svgEl('polygon',{points:`${xs[3]-30},${y-82} ${xs[3]+8},${y-52} ${xs[3]-34},${y-44}`,fill:GOLD,stroke:GOLD_EDGE,'stroke-width':3,'stroke-linejoin':'round'})); svg.append(goldRing(xs[3],y,50)); svg.append(tokenSvg(howtoPlayers()[0],xs[3],y,1.1)); return howtoWrap(svg); };
+  const howtoGoal = () => { const ps=howtoPlayers().slice(0,3).map((pl,k)=>({...pl,position:[29,27,25][k]})); const svg=boardSvg(ps,true); const g=positions()[29]; svg.append(goldRing(g.x,g.y,48)); svg.append(goldLabel(g.x-6,g.y+70,'ゴール')); const wrap=document.createElement('div'); wrap.className='howto-board'; wrap.append(svg); return wrap; };
   const setScreen = (screen) => { state.screen=screen; $('titleScreen').hidden=screen!=='title'; $('gameScreen').hidden=screen!=='game'; if(screen==='game') renderGame(); };
   const currentPlayer = () => state.players[state.turn];
   const activeNext = () => { if (!state.players.length) return; let n=state.turn; for(let i=0;i<state.players.length;i++){ n=(n+1)%state.players.length; if(!state.players[n].finished){state.turn=n; return;} } };
   const finishIfNeeded = () => { const all=state.players.every((player)=>player.finished); if((state.finishMode==='first' && state.players.some((player)=>player.finished)) || all) { state.busy=false; showResult(); return true; } return false; };
-  const showResult = () => { const ranking=L.rankPlayers(state.players); const lines=state.players.map((player)=>`${player.index+1}人目は ${player.shape==='circle'?'まる':player.shape==='triangle'?'さんかく':player.shape==='star'?'ほし':'しかく'}で できたね`); Kit.showResult({headline:'みんなで できたね',lines,figure:()=>{const svg=boardSvg(state.players,true); svg.setAttribute('class','result-board-svg'); svg.setAttribute('width','480'); svg.setAttribute('height','360'); svg.style.cssText='display:block;width:480px;height:360px;border:4px solid #2b2a28;border-radius:20px;background:#d6f0e4'; return svg;},scores:ranking.map((player,index)=>({label:`${player.index+1}人目`,value:`${index+1}ばん`,color:player.color,shape:player.shape==='star'?'square':player.shape,winner:index===0})),primary:{label:'もういちど あそぶ',onClick:()=>startGame()},secondary:{label:'さいしょの がめんへ',onClick:()=>setScreen('title')}}); };
+  const showResult = () => { const ranking=L.rankPlayers(state.players); const lines=state.players.map((player)=>`${player.index+1}人目は ${player.shape==='circle'?'まる':player.shape==='triangle'?'さんかく':player.shape==='star'?'ほし':'しかく'}で できたね`); Kit.showResult({headline:'みんなで できたね',lines,figure:()=>{const svg=boardSvg(state.players,true); svg.setAttribute('class','result-board-svg'); svg.setAttribute('width','480'); svg.setAttribute('height','360'); svg.style.cssText='display:block;width:480px;height:360px;border:4px solid #2b2a28;border-radius:20px;background:#d6f0e4'; return svg;},scores:ranking.map((player,index)=>({label:`${player.index+1}人目`,value:`${index+1}ばん`,color:player.color,shape:player.shape,winner:index===0})),primary:{label:'もういちど あそぶ',onClick:()=>startGame()},secondary:{label:'さいしょの がめんへ',onClick:()=>setScreen('title')}}); };
   const renderSeats = (wrap) => { [0,1,2,3].forEach((seat)=>{ if(seat>=state.playerCount) return; const player=state.players[seat]; const node=document.createElement('div'); node.className='kit-seat'; node.dataset.seat=String(seat); node.setAttribute('role','img'); node.setAttribute('aria-label',`${seat+1}人目の席 ${player.shape==='circle'?'まる':player.shape==='triangle'?'さんかく':player.shape==='star'?'ほし':'しかく'}`); node.style.setProperty('--kit-seat-color',player.color); node.innerHTML=`<span class="player-mark ${player.shape}" style="background:${player.color}" aria-hidden="true"></span><span>${seat+1}人目</span>`; wrap.append(node); }); };
   // 横の席の札は中心で回すので、回したあとの見た目の外側の端が盤の外枠から 8px 内に来るよう、幅と高さから位置を決める
   const placeSideSeats = (wrap) => { const box=wrap.getBoundingClientRect(); if(!box.width) return; wrap.querySelectorAll('.kit-seat[data-seat="2"], .kit-seat[data-seat="3"]').forEach((node)=>{ const left=node.dataset.seat==='2'; const side=left?'left':'right'; const current=parseFloat(getComputedStyle(node)[side])||0; const r=node.getBoundingClientRect(); const gap=left?(r.left-box.left):(box.right-r.right); node.style.setProperty(side, `${current+(8-gap)}px`, 'important'); }); };
@@ -1408,9 +1562,9 @@ html, body { margin: 0; min-width: 0; min-height: 100%; background: #E0533D; }
   const endEarly = () => { if(state.busy)return; let order=state.players.filter((player)=>player.finished).length; state.players.forEach((player)=>{if(!player.finished){order+=1;player.finished=true;player.finishOrder=order;}}); showResult(); };
   const startGame = () => { state.players=L.createPlayers(state.playerCount); state.turn=0; state.rolls=0; state.lastDice=0; state.eventText=''; state.busy=false; setScreen('game'); };
   const howto = [
-    {title:'① にんずうを えらぶ',text:'2人から4人で にんずうを えらび、あそぶを おすよ。',figure:miniBoard},
-    {title:'② さいころを おす',text:'じゅんばんに まんなかを おして、マスを すすもう。',figure:miniBoard},
-    {title:'③ ゴールまで あそぶ',text:'出来事は いう か さす。パスも できるよ。',figure:miniBoard}
+    {title:'① にんずうを えらぶ',text:'2人から4人で にんずうを えらび、あそぶを おすよ。',figure:howtoCount},
+    {title:'② さいころを おす',text:'じゅんばんに さいころを おして、でた かずだけ すすもう。',figure:howtoRoll},
+    {title:'③ ゴールまで あそぶ',text:'マスの おだいは こえか ゆびで こたえる。むずかしい ときは パス。',figure:howtoGoal}
   ];
   const applySetting = (key,value) => { if(key==='reduceMotion') state.reduced=Boolean(value); if(key==='finishMode') state.finishMode=value==='first'?'first':'all'; saveSettings(); renderGame(); };
   const options={title:'わいわい すごろく',onBack:()=>{if(state.screen==='game')setScreen('title');},sound:{initial:Boolean(saved.sound),onChange:setSound},settings:[{group:'あそびかた',key:'finishMode',label:'おわりかた',type:'choice',options:[{value:'all',label:'全員ゴール'},{value:'first',label:'1人目で終わる'}],value:state.finishMode,onChange:(v)=>applySetting('finishMode',v)},{group:'あそびかた',key:'reduceMotion',label:'うごきを へらす',type:'switch',value:state.reduced,onChange:(v)=>applySetting('reduceMotion',v)}],howto};

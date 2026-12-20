@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="よんもくならべの絵">
+  <rect width="400" height="400" rx="48" fill="#4F8FC0"/>
+  <g transform="translate(54 48) rotate(-4 146 150)">
+    <rect x="12" y="12" width="292" height="296" rx="18" fill="#285C44" stroke="#F3EBDD" stroke-width="18"/>
+    <g fill="#D9773B" stroke="#743416" stroke-width="8">
+      <circle cx="76" cy="238" r="32"/><circle cx="126" cy="188" r="32"/><circle cx="176" cy="138" r="32"/><circle cx="226" cy="88" r="32"/>
+    </g>
+    <g fill="#F7C38F"><circle cx="76" cy="238" r="9"/><circle cx="126" cy="188" r="9"/><circle cx="176" cy="138" r="9"/><circle cx="226" cy="88" r="9"/></g>
+    <g fill="#2F5D8A" stroke="#173B60" stroke-width="8"><circle cx="76" cy="288" r="32"/><circle cx="126" cy="238" r="32"/><circle cx="176" cy="188" r="32"/><circle cx="226" cy="138" r="32"/></g>
+    <g stroke="#B8D2EA" stroke-width="7"><path d="M62 274l28 28M90 274l-28 28"/><path d="M112 224l28 28M140 224l-28 28"/><path d="M162 174l28 28M190 174l-28 28"/><path d="M212 124l28 28M240 124l-28 28"/></g>
+  </g>
+</svg>
