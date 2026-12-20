@@ -773,6 +773,13 @@
 @media (max-width: 599px) {
   #kit-root .kit-title { letter-spacing: 0; }
 }
+/* 5. うすい色のボタンの字と枠を濃く（離れて見ても読める） */
+#kit-root .kit-btn-secondary { color: var(--kit-green-deep); border: 2px solid rgba(43, 104, 76, .45); font-weight: 800; }
+#kit-root .kit-btn-secondary:disabled, #kit-root .kit-btn-secondary[aria-disabled="true"] { color: #7d776e; border-color: rgba(60, 50, 40, .18); }
+/* 6. スマホの結果画面: 結果の札と主なボタンが1画面に収まるよう、上の絵を小さめに */
+@media (max-width: 599px) {
+  #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 660px), 200px); min-height: 96px; }
+}
 
 </style>
 <script id="kit" data-kit-version="2.2.0">
