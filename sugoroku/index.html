@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script src="../kpsave.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; manifest-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<title>わいわい すごろく</title>
+<style id="kit" data-kit-version="2.1.0">
+/* kit 2.1.0 */
+#kit-root {
+  --kit-ground: #f6f1e7;
+  --kit-paper: #fffdf8;
+  --kit-ink: #2b2a28;
+  --kit-muted: #625d55;
+  --kit-green: #2f6b4f;
+  --kit-green-soft: #dceadf;
+  --kit-line: #e4dccb;
+  --kit-orange: #d9773b;
+  --kit-blue: #2f5d8a;
+  --kit-yellow: #e3b23c;
+  --kit-red: #c2463f;
+  --kit-focus-ring: #2f6b4f;
+  --kit-focus-width: 3px;
+  --kit-border-width: 2px;
+  --kit-selected-border-width: 3px;
+  --kit-radius-button: 14px;
+  --kit-radius-card: 20px;
+  --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
+  --kit-header-height: 72px;
+  --kit-side-width: 320px;
+  --kit-side-font-size: 20px;
+  --kit-score-number-size: 40px;
+  --kit-viewport-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--kit-viewport-height);
+  min-height: 0;
+  max-height: 100dvh;
+  overflow: hidden;
+  color: var(--kit-ink);
+  background: var(--kit-ground);
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: .02em;
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+#kit-root *, #kit-root *::before, #kit-root *::after { box-sizing: border-box; }
+#kit-root button, #kit-root input, #kit-root select { font: inherit; }
+#kit-root button {
+  min-height: 64px;
+  border: var(--kit-border-width) solid var(--kit-line);
+  border-radius: var(--kit-radius-button);
+  color: var(--kit-ink);
+  background: var(--kit-paper);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: var(--kit-shadow-raised);
+  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+#kit-root button:hover { border-color: var(--kit-green); }
+#kit-root button:focus,
+#kit-root summary:focus,
+#kit-root [tabindex]:focus { outline: none; }
+#kit-root button:focus-visible,
+#kit-root summary:focus-visible,
+#kit-root [tabindex]:focus-visible { outline: var(--kit-focus-width) solid var(--kit-focus-ring); outline-offset: 2px; }
+#kit-root .kit-pointer-open :focus-visible { outline: none !important; box-shadow: none !important; }
+#kit-root button:active { transform: translateY(2px); filter: brightness(.94); }
+#kit-root button:disabled { color: #968f84; background: #eee9df; cursor: not-allowed; box-shadow: none; }
+#kit-root [hidden] { display: none !important; }
+#kit-root .kit-visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+#kit-root .kit-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto minmax(220px, 1fr);
+  align-items: center;
+  gap: 16px;
+  height: var(--kit-header-height);
+  min-height: 0;
+  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  border-bottom: var(--kit-border-width) solid var(--kit-line);
+  background: var(--kit-paper);
+}
+#kit-root .kit-back { justify-self: start; min-width: 128px; padding: 0 20px; }
+#kit-root .kit-back-icon, #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-icon, #kit-root .kit-settings-label { display: inline-block; }
+#kit-root .kit-back-icon { font-size: 28px; line-height: 1; }
+#kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { line-height: 1.2; }
+#kit-root .kit-sound-label { display: none; }
+#kit-root .kit-settings-icon { display: inline-block; margin-right: 6px; font-size: 26px; line-height: 1; }
+#kit-root .kit-settings-btn { display: inline-flex; align-items: center; justify-content: center; }
+#kit-root .kit-settings-label { display: inline-block; }
+#kit-root .kit-title { min-width: 0; margin: 0; overflow: hidden; color: var(--kit-ink); font-size: clamp(18px, 5vw, 28px); font-weight: 700; line-height: 1.3; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+#kit-root .kit-header-actions { display: flex; justify-content: end; gap: 12px; }
+#kit-root .kit-sound, #kit-root .kit-settings-btn { min-width: 104px; padding: 0 14px; }
+#kit-root .kit-sound { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+#kit-root .kit-speaker { position: relative; display: inline-block; width: 32px; height: 24px; flex: 0 0 32px; }
+#kit-root .kit-speaker::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 9px; background: currentColor; }
+#kit-root .kit-speaker::after { content: ""; position: absolute; left: 7px; top: 4px; width: 13px; height: 17px; background: currentColor; clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%); }
+#kit-root .kit-speaker-waves { position: absolute; left: 21px; top: 3px; width: 11px; height: 19px; }
+#kit-root .kit-speaker-waves::before, #kit-root .kit-speaker-waves::after { content: ""; position: absolute; border-right: 2px solid currentColor; border-radius: 50%; }
+#kit-root .kit-speaker-waves::before { inset: 3px 4px 3px 0; }
+#kit-root .kit-speaker-waves::after { inset: 0 0 0 -3px; }
+#kit-root .kit-sound[data-sound="false"] .kit-speaker-waves { background: linear-gradient(135deg, transparent 43%, currentColor 44%, currentColor 56%, transparent 57%); }
+#kit-root .kit-sound[data-sound="false"] .kit-speaker-waves::before, #kit-root .kit-sound[data-sound="false"] .kit-speaker-waves::after { display: none; }
+#kit-root .kit-sound[data-sound="true"] { color: var(--kit-paper); border: var(--kit-selected-border-width) solid var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-sound[data-sound="false"] { color: var(--kit-muted); }
+#kit-root .kit-sound-text { display: inline-block; }
+
+#kit-root .kit-game-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, var(--kit-side-width));
+  gap: 24px;
+  width: 100%;
+  height: calc(100% - var(--kit-header-height));
+  min-height: 0;
+  padding: 24px 32px max(24px, env(safe-area-inset-bottom));
+}
+#kit-root .kit-game-main {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+}
+#kit-root .kit-side {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+#kit-root .kit-status { display: grid; gap: 12px; }
+#kit-root .kit-turn, #kit-root .kit-hint { border-left: 6px solid var(--kit-green); border-radius: var(--kit-radius-card); background: var(--kit-paper); }
+#kit-root .kit-turn { display: flex; align-items: center; gap: 12px; min-height: 82px; padding: 16px 18px; border-left-color: var(--kit-turn-color, var(--kit-green)); font-size: var(--kit-side-font-size); font-weight: 700; }
+#kit-root .kit-turn::before { content: ""; display: block; width: 22px; height: 22px; flex: 0 0 22px; border: 3px solid var(--kit-turn-color, var(--kit-green)); border-radius: 50%; background: currentColor; }
+#kit-root .kit-turn[data-shape="square"]::before { border-radius: 4px; }
+#kit-root .kit-turn[data-shape="triangle"]::before { border: 0; border-radius: 0; background: var(--kit-turn-color, var(--kit-green)); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+#kit-root .kit-hint { min-height: 72px; padding: 16px 18px; color: var(--kit-muted); font-size: var(--kit-side-font-size); }
+#kit-root .kit-hint::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 10px 1px 0; border: 2px solid var(--kit-blue); border-radius: 50%; }
+#kit-root .kit-btn-primary, #kit-root .kit-btn-secondary { min-width: 180px; padding: 0 24px; }
+#kit-root .kit-btn-primary { color: var(--kit-paper); border-color: var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-btn-secondary { border-color: var(--kit-blue); background: var(--kit-paper); }
+
+#kit-root .kit-target { position: relative; min-width: 60px; min-height: 60px; }
+#kit-root .kit-target::before { content: ""; position: absolute; inset: 12px; border: 3px solid currentColor; border-radius: 50%; opacity: .72; pointer-events: none; }
+#kit-root .kit-target::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: currentColor; transform: translate(-50%, -50%); pointer-events: none; }
+#kit-root .kit-target.kit-target-selected { color: var(--kit-paper); border: var(--kit-selected-border-width) solid var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-target.kit-target-selected::before { inset: 8px; border-width: var(--kit-selected-border-width); opacity: 1; }
+#kit-root .kit-target.kit-target-disabled { opacity: .42; box-shadow: none; cursor: default; }
+
+#kit-root .kit-modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(43, 42, 40, .58);
+}
+#kit-root .kit-modal {
+  display: flex;
+  width: min(680px, 100%);
+  height: fit-content;
+  max-height: min(88dvh, calc(var(--kit-viewport-height) - 32px));
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--kit-border-width) solid var(--kit-line);
+  border-radius: var(--kit-radius-card);
+  background: var(--kit-paper);
+}
+#kit-root .kit-settings-modal { width: min(760px, 100%); }
+#kit-root .kit-modal-head { display: flex; align-items: center; gap: 16px; flex: 0 0 auto; padding: 20px 24px 16px; border-bottom: var(--kit-border-width) solid var(--kit-line); }
+#kit-root .kit-modal-head h2 { margin: 0; font-size: 28px; line-height: 1.3; }
+#kit-root .kit-modal-head button { min-width: 64px; padding: 0 16px; }
+#kit-root .kit-modal-body { position: relative; min-width: 0; min-height: 0; max-width: 100%; max-height: calc(min(88dvh, calc(var(--kit-viewport-height) - 32px)) - 138px); flex: 1 1 auto; overflow: auto; padding: 20px 24px; padding-bottom: max(20px, env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+#kit-root .kit-modal-body.is-scrollable { box-shadow: var(--kit-shadow-raised); }
+#kit-root .kit-settings-modal .kit-modal-body.is-scrollable:not(.is-at-bottom)::after { content: ""; position: sticky; z-index: 1; display: block; width: 100%; height: 26px; margin-top: -26px; background: linear-gradient(to bottom, rgba(255,253,248,0), var(--kit-paper)); pointer-events: none; }
+#kit-root .kit-scroll-cue { position: absolute; z-index: 2; right: 16px; bottom: 12px; display: none; min-width: 0; min-height: 64px; padding: 8px 16px; border-color: var(--kit-green); border-radius: 12px; color: var(--kit-paper); background: var(--kit-green); box-shadow: var(--kit-shadow-raised); font-size: 16px; line-height: 1.2; }
+#kit-root .kit-settings-modal.kit-has-more .kit-scroll-cue { display: inline-flex; align-items: center; justify-content: center; }
+#kit-root .kit-modal-foot { display: flex; justify-content: flex-end; flex: 0 0 auto; padding: 16px 24px max(16px, env(safe-area-inset-bottom)); border-top: var(--kit-border-width) solid var(--kit-line); background: var(--kit-paper); }
+#kit-root .kit-modal-foot button { min-width: 140px; }
+#kit-root .kit-setting-group { margin: 0 0 24px; }
+#kit-root .kit-setting-group:last-child { margin-bottom: 0; }
+#kit-root .kit-setting-group h3 { margin: 0 0 8px; color: var(--kit-muted); font-size: 18px; }
+#kit-root .kit-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; padding: 8px 0; border-bottom: var(--kit-border-width) solid var(--kit-line); }
+#kit-root .kit-setting-label { min-width: 0; flex: 1 1 auto; overflow-wrap: break-word; font-size: 20px; }
+#kit-root .kit-setting-options { display: flex; min-width: 0; max-width: 58%; flex: 0 1 58%; flex-wrap: nowrap; justify-content: end; gap: 6px; }
+#kit-root .kit-setting-options button { position: relative; min-width: 0; min-height: 64px; flex: 1 1 0; padding: 0 8px; box-shadow: none; font-size: clamp(16px, 2vw, 20px); }
+#kit-root .kit-setting-options button[aria-pressed="true"] { color: var(--kit-paper); border: var(--kit-selected-border-width) solid var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-setting-options button[aria-pressed="true"] { padding-left: 28px; }
+#kit-root .kit-setting-options button[aria-pressed="true"]::before { content: ""; position: absolute; left: 9px; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: currentColor; transform: translateY(-50%); }
+#kit-root .kit-switch { position: relative; width: 104px; min-width: 104px; padding: 0 12px 0 42px; text-align: left; box-shadow: none; }
+#kit-root .kit-switch::before { content: ""; position: absolute; left: 12px; top: 50%; width: 22px; height: 22px; border: 2px solid currentColor; border-radius: 50%; transform: translateY(-50%); }
+#kit-root .kit-switch[aria-checked="true"] { color: var(--kit-paper); border: var(--kit-selected-border-width) solid var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-switch[aria-checked="true"]::before { background: var(--kit-paper); }
+#kit-root .kit-setting-options button[aria-pressed="true"],
+#kit-root .kit-setting-options button[aria-pressed="true"]:hover,
+#kit-root .kit-setting-options button[aria-pressed="true"]:active,
+#kit-root .kit-switch[aria-checked="true"],
+#kit-root .kit-switch[aria-checked="true"]:hover,
+#kit-root .kit-switch[aria-checked="true"]:active {
+  color: var(--kit-paper);
+  border-color: var(--kit-green);
+  background-color: var(--kit-green);
+  filter: none;
+  transition: none;
+}
+#kit-root .kit-adult-details { border-top: var(--kit-border-width) solid var(--kit-line); }
+#kit-root .kit-adult-details summary { min-height: 64px; padding: 18px 0; color: var(--kit-ink); cursor: pointer; font-size: 20px; font-weight: 700; }
+#kit-root .kit-adult-details p { margin: 0 0 16px; color: var(--kit-muted); font-size: 18px; }
+
+#kit-root .kit-howto { display: grid; gap: 16px; }
+#kit-root .kit-howto h3 { margin: 0; font-size: 28px; line-height: 1.3; }
+#kit-root .kit-howto p { margin: 0; font-size: 20px; line-height: 1.6; }
+#kit-root .kit-howto-figure { display: grid; width: 100%; max-width: 100%; min-width: 0; min-height: 160px; margin: 0; place-items: center; padding: 16px; border: var(--kit-border-width) solid var(--kit-line); border-radius: var(--kit-radius-card); background: #f1eadc; }
+#kit-root .kit-howto-figure > .kit-demo-board,
+#kit-root .kit-result-figure > .kit-demo-board { position: relative; inset: auto; width: min(100%, 320px); height: 160px; aspect-ratio: auto; }
+#kit-root .kit-howto-nav { display: grid; grid-template-columns: minmax(120px, 1fr) auto minmax(120px, 1fr); align-items: center; width: 100%; gap: 12px; }
+#kit-root .kit-howto-nav button { min-width: 120px; }
+#kit-root .kit-howto-nav button:last-child { justify-self: end; }
+#kit-root .kit-howto-page { min-width: 64px; color: var(--kit-muted); font-size: 18px; font-weight: 700; text-align: center; white-space: nowrap; }
+
+#kit-root .kit-result { display: grid; min-width: 0; max-width: 100%; gap: 20px; padding: 28px; text-align: center; }
+#kit-root .kit-result-modal { height: fit-content; }
+#kit-root .kit-result-modal .kit-modal-body { flex: 0 1 auto; max-height: calc(min(88dvh, calc(var(--kit-viewport-height) - 32px)) - 138px); }
+#kit-root .kit-result-modal .kit-modal-foot { justify-content: stretch; }
+#kit-root .kit-result h2 { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.3; }
+#kit-root .kit-result-figure { display: grid; width: 100%; max-width: 100%; min-width: 0; height: clamp(112px, calc(100dvh - 600px), 300px); position: relative; min-height: 112px; margin: 0; place-items: center; overflow: hidden; padding: 12px; border: var(--kit-border-width) solid var(--kit-line); border-radius: var(--kit-radius-card); background: #f1eadc; }
+#kit-root .kit-result-figure > .kit-demo-board { position: relative; inset: auto; justify-self: center; align-self: center; width: auto; height: min(100%, 320px); max-width: 100%; max-height: 100%; aspect-ratio: 1; }
+#kit-root .kit-result-scores { display: grid; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 12px; }
+#kit-root .kit-score-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-items: center; gap: 4px 8px; min-width: 0; min-height: 132px; padding: 10px; border: var(--kit-border-width) solid var(--kit-line); border-radius: var(--kit-radius-card); background: var(--kit-paper); text-align: left; }
+#kit-root .kit-score-card[data-winner="true"] { color: var(--kit-paper); border: var(--kit-selected-border-width) solid var(--kit-green); background: var(--kit-green); }
+#kit-root .kit-score-card[data-winner="true"] .kit-score-value { color: var(--kit-paper); }
+#kit-root .kit-score-card[data-winner="true"] .kit-score-marker { border-color: var(--kit-paper); }
+#kit-root .kit-score-marker { grid-column: 1; grid-row: 1; align-self: center; width: 24px; height: 24px; border: 3px solid var(--kit-score-color, var(--kit-blue)); border-radius: 50%; background: var(--kit-score-color, var(--kit-blue)); }
+#kit-root .kit-score-marker[data-shape="square"] { border-radius: 5px; }
+#kit-root .kit-score-marker[data-shape="triangle"] { border: 0; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+#kit-root .kit-score-label { grid-column: 2; grid-row: 1; min-width: 0; overflow: hidden; font-size: 18px; font-weight: 700; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+#kit-root .kit-score-value { grid-column: 1 / -1; grid-row: 2; align-self: end; justify-self: center; color: var(--kit-ink); font-size: var(--kit-score-number-size); line-height: 1; }
+#kit-root .kit-score-winner { position: absolute; top: 8px; right: 10px; color: currentColor; font-size: 14px; font-weight: 700; }
+#kit-root .kit-result-lines { display: grid; gap: 2px; margin: 0; color: var(--kit-muted); font-size: 17px; }
+#kit-root .kit-result-lines p { margin: 0; }
+#kit-root .kit-result-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 12px; }
+#kit-root .kit-result-actions button { width: 100%; }
+
+#kit-root .kit-title-screen { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); gap: 32px; align-items: center; height: calc(100% - var(--kit-header-height)); min-height: 0; padding: 32px; overflow: hidden; }
+#kit-root .kit-title-art { display: grid; min-height: 360px; place-items: center; border: var(--kit-border-width) solid var(--kit-line); border-radius: var(--kit-radius-card); background: #dfd0b5; }
+#kit-root .kit-title-copy { display: grid; gap: 20px; align-content: center; }
+#kit-root .kit-title-copy h2 { margin: 0; font-size: 44px; line-height: 1.3; }
+#kit-root .kit-title-copy p { margin: 0; color: var(--kit-muted); font-size: 20px; }
+#kit-root .kit-title-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+#kit-root .kit-seat { position: absolute; z-index: 1; display: grid; min-width: 144px; min-height: 64px; place-items: center; padding: 0 12px; transform: rotate(var(--kit-seat-rotation, 0deg)); }
+#kit-root .kit-seat[data-seat="0"] { left: 50%; bottom: 8px; transform: translateX(-50%) rotate(var(--kit-seat-rotation, 0deg)); --kit-seat-rotation: 0deg; }
+#kit-root .kit-seat[data-seat="1"] { left: 50%; top: 8px; transform: translateX(-50%) rotate(var(--kit-seat-rotation, 0deg)); --kit-seat-rotation: 180deg; }
+#kit-root .kit-seat[data-seat="2"] { left: 8px; top: 50%; transform: translateY(-50%) rotate(var(--kit-seat-rotation, 0deg)); --kit-seat-rotation: 90deg; }
+#kit-root .kit-seat[data-seat="3"] { right: 8px; top: 50%; transform: translateY(-50%) rotate(var(--kit-seat-rotation, 0deg)); --kit-seat-rotation: 270deg; }
+#kit-root .kit-demo-seat-stage { position: relative; width: min(100%, 520px); aspect-ratio: 1; place-self: center; }
+#kit-root .kit-demo-board { position: absolute; inset: 0; width: 100%; height: 100%; border: var(--kit-border-width) solid #c6b69a; border-radius: var(--kit-radius-card); background: #d7d0c3; }
+#kit-root .kit-demo-board-label { color: var(--kit-muted); font-size: 20px; }
+#kit-root .kit-demo-targets { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+#kit-root .kit-demo-targets button { position: relative; width: 72px; min-width: 72px; min-height: 72px; }
+#kit-root .kit-demo-seat-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#kit-root .kit-demo-seat-samples button { min-width: 0; padding: 0 8px; font-size: 16px; }
+#kit-root .kit-demo-controls { display: grid; gap: 8px; min-width: 0; }
+#kit-root .kit-demo-controls summary { min-height: 64px; padding: 18px 12px; border: var(--kit-border-width) solid var(--kit-line); border-radius: var(--kit-radius-button); background: var(--kit-paper); cursor: pointer; font-weight: 700; list-style-position: inside; }
+#kit-root .kit-demo-controls[open] summary { border-color: var(--kit-green); }
+#kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
+
+@media (max-width: 900px) {
+  #kit-root { --kit-header-height: 64px; }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
+  #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
+  #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
+  #kit-root .kit-sound { min-width: 104px; gap: 4px; }
+  #kit-root .kit-speaker { transform: scale(.78); transform-origin: left center; margin-right: -7px; }
+  #kit-root .kit-header-actions { gap: 6px; }
+  #kit-root .kit-game-shell { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+  #kit-root .kit-side { gap: 8px; justify-content: end; }
+  #kit-root .kit-status { grid-template-columns: 1fr 1fr; gap: 8px; }
+  #kit-root .kit-turn, #kit-root .kit-hint { min-height: 64px; padding: 10px 12px; font-size: var(--kit-side-font-size); }
+  #kit-root .kit-side > .kit-btn-primary, #kit-root .kit-side > .kit-btn-secondary { min-width: 0; }
+  #kit-root .kit-title-screen { grid-template-columns: 1fr; grid-template-rows: minmax(150px, 32%) minmax(0, 1fr); gap: 12px; padding: 12px 16px; }
+  #kit-root .kit-title-art { min-height: 0; }
+  #kit-root .kit-title-copy { gap: 12px; }
+  #kit-root .kit-title-copy h2 { font-size: 32px; }
+  #kit-root .kit-title-copy p { font-size: 18px; }
+  #kit-root .kit-title-actions { grid-template-columns: 1fr 1fr; }
+  #kit-root .kit-seat { min-width: 144px; }
+}
+
+@media (max-width: 599px) {
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
+  #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
+  #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
+  #kit-root .kit-back-icon { font-size: 28px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-header-actions { gap: 4px; }
+  #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
+  #kit-root .kit-sound-label { display: none; }
+  #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
+  #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
+  #kit-root .kit-side { gap: 6px; }
+  #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
+  #kit-root .kit-turn, #kit-root .kit-hint { min-height: 64px; padding: 8px 10px; font-size: var(--kit-side-font-size); white-space: nowrap; }
+  #kit-root .kit-turn { gap: 7px; }
+  #kit-root .kit-turn::before { width: 18px; height: 18px; flex-basis: 18px; }
+  #kit-root .kit-modal { border-radius: var(--kit-radius-card); }
+  #kit-root .kit-modal-head { padding: 16px; }
+  #kit-root .kit-modal-head h2 { font-size: 24px; }
+  #kit-root .kit-modal-body { padding: 16px; }
+  #kit-root .kit-modal-foot { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+  #kit-root .kit-setting-row { align-items: center; min-height: 88px; padding: 12px 0; }
+  #kit-root .kit-setting-label { font-size: 20px; }
+  #kit-root .kit-setting-options { max-width: 58%; flex-basis: 58%; }
+  #kit-root .kit-setting-options button { width: auto; min-width: 0; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-howto h3 { font-size: 24px; }
+  #kit-root .kit-howto p { font-size: 18px; }
+  #kit-root .kit-howto-nav { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+  #kit-root .kit-howto-nav button { min-width: 0; padding-right: 8px; padding-left: 8px; }
+  #kit-root .kit-result { gap: 12px; padding: 16px; }
+  #kit-root .kit-result h2 { font-size: 28px; }
+  #kit-root .kit-result-figure { height: clamp(112px, calc(100dvh - 600px), 260px); min-height: 112px; }
+  #kit-root .kit-seat { min-width: 128px; min-height: 64px; padding: 0 8px; font-size: 16px; }
+}
+
+@media (max-width: 560px) {
+  #kit-root .kit-setting-row { display: grid; grid-template-columns: 1fr; align-items: stretch; gap: 8px; min-height: 0; padding: 12px 0 14px; }
+  #kit-root .kit-setting-label { font-size: 20px; }
+  #kit-root .kit-setting-row > .kit-switch { width: 100%; min-width: 0; }
+  #kit-root .kit-setting-options { display: grid; grid-template-columns: repeat(var(--kit-option-count, 3), minmax(0, 1fr)); width: 100%; max-width: none; flex: none; gap: 6px; }
+  #kit-root .kit-setting-options button { width: 100%; padding: 0 3px; font-size: clamp(15px, 4vw, 18px); }
+  #kit-root .kit-setting-options button[aria-pressed="true"] { padding-left: 24px; }
+  #kit-root .kit-setting-options button[aria-pressed="true"]::before { left: 7px; width: 14px; height: 14px; }
+  #kit-root .kit-result-modal .kit-modal-foot { padding-right: 16px; padding-left: 16px; }
+  #kit-root .kit-result-actions { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #kit-root *, #kit-root *::before, #kit-root *::after { scroll-behavior: auto !important; transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+/* 1.3.3 ゲームが渡した図は、図の枠に合わせて縦横比を保ったまま縮める（kit.js の fitFigure） */
+#kit-root .kit-result-figure > .kit-fit { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transform-origin: center center; flex: none; max-width: none; max-height: none; }
+
+/* 1.3.4 『したにも あるよ』は本文に重ねず、足の左の空きに置く */
+#kit-root .kit-modal-foot .kit-scroll-cue { position: static; order: -1; margin-right: auto; min-width: 0; font-size: 18px; color: var(--kit-green); background: transparent; border: 0; box-shadow: none; font-weight: 700; }
+#kit-root .kit-settings-modal .kit-modal-foot { gap: 12px; align-items: center; }
+
+/* 1.3.7 3〜4人の点数の札は、札を低くして2行2列に収め、ボタンの帯に隠れないようにする */
+#kit-root .kit-result-scores:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-label { grid-column: 2; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-card { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-winner { display: none; }
+#kit-root .kit-result:has(.kit-result-scores > :nth-child(3)) .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 220px); min-height: 96px; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-card { padding-top: 4px; padding-bottom: 4px; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-value { grid-column: 4; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-card { min-height: 0; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; padding: 8px 12px; }
+#kit-root .kit-result-scores:has(> :nth-child(3)) .kit-score-value { grid-column: 3; grid-row: 1; align-self: center; font-size: 40px; }
+
+/* ================================================================
+   美術の層 2.0「木と布のあそび箱」
+   配置（大きさ・位置・並び）は上の層のまま。ここでは色・素材・奥行き・動きだけを決める。
+   新しいゲームは、この層の部品（kit-panel / kit-board-frame / kit-felt / kit-chip）を使う。
+   ================================================================ */
+#kit-root {
+  --kit-ground: #efe6d6;
+  --kit-ground-hi: #faf5ec;
+  --kit-ground-lo: #e4d8c3;
+  --kit-paper: #fffcf6;
+  --kit-paper-2: #f7f1e6;
+  --kit-ink: #26231f;
+  --kit-muted: #5c554b;
+  --kit-green: #2b684c;
+  --kit-green-hi: #3a7d5e;
+  --kit-green-lo: #1f513a;
+  --kit-green-deep: #173f2d;
+  --kit-green-soft: #e3eee6;
+  --kit-green-tint: #eef4ef;
+  --kit-line: #e2d6c2;
+  --kit-line-soft: rgba(80, 60, 30, .12);
+  --kit-wood-hi: #d9b07a;
+  --kit-wood: #b9844b;
+  --kit-wood-lo: #8f5f2f;
+  --kit-gold: #d6a43a;
+  --kit-focus-ring: #b07a1c;
+  --kit-radius-button: 16px;
+  --kit-radius-card: 22px;
+  --kit-shadow-raised: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 1px 2px rgba(60, 40, 20, .10), 0 4px 12px rgba(60, 40, 20, .08);
+  --kit-shadow-card: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 2px 4px rgba(60, 40, 20, .06), 0 12px 28px rgba(60, 40, 20, .10);
+  --kit-shadow-float: 0 24px 64px rgba(30, 20, 10, .28), 0 4px 12px rgba(30, 20, 10, .12);
+  --kit-ease: cubic-bezier(.2, .8, .2, 1);
+  background:
+    radial-gradient(120% 80% at 50% -10%, var(--kit-ground-hi) 0%, rgba(250, 245, 236, 0) 60%),
+    radial-gradient(90% 70% at 50% 120%, var(--kit-ground-lo) 0%, rgba(228, 216, 195, 0) 70%),
+    repeating-linear-gradient(45deg, rgba(120, 90, 50, .025) 0 2px, rgba(0, 0, 0, 0) 2px 6px),
+    var(--kit-ground);
+  font-feature-settings: "palt" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- ボタンの約束：主＝深い緑の立体、副＝うすい緑の面、どちらも押すと沈む ---- */
+#kit-root button {
+  border: 1px solid var(--kit-line);
+  background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper-2) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 3px 0 #ddcfb8, 0 6px 14px rgba(60, 40, 20, .10);
+  transition: transform 140ms var(--kit-ease), box-shadow 140ms var(--kit-ease), background-color 140ms ease, border-color 140ms ease, filter 140ms ease;
+}
+#kit-root button:hover { border-color: #cdbda3; filter: brightness(1.02); }
+#kit-root button:active { transform: translateY(3px); filter: none; box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 0 0 #ddcfb8, 0 2px 4px rgba(60, 40, 20, .10); }
+#kit-root button:disabled { background: #ece5d8; box-shadow: none; border-color: #e0d7c6; }
+
+#kit-root .kit-btn-primary {
+  color: #fffdf8;
+  border: 1px solid var(--kit-green-lo);
+  background: linear-gradient(180deg, var(--kit-green-hi) 0%, var(--kit-green) 55%, var(--kit-green-lo) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .28) inset, 0 4px 0 var(--kit-green-deep), 0 10px 20px rgba(23, 63, 45, .28);
+  letter-spacing: .04em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .18);
+}
+#kit-root .kit-btn-primary:hover { border-color: var(--kit-green-lo); filter: brightness(1.05); }
+#kit-root .kit-btn-primary:active { box-shadow: 0 1px 0 rgba(255, 255, 255, .2) inset, 0 1px 0 var(--kit-green-deep), 0 3px 6px rgba(23, 63, 45, .25); }
+#kit-root .kit-btn-secondary {
+  color: var(--kit-green-lo);
+  border: 1px solid rgba(43, 104, 76, .30);
+  background: linear-gradient(180deg, #f6faf6 0%, var(--kit-green-soft) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 3px 0 #c3d6c8, 0 6px 14px rgba(23, 63, 45, .10);
+  letter-spacing: .04em;
+}
+#kit-root .kit-btn-secondary:hover { border-color: rgba(43, 104, 76, .5); }
+
+/* ---- 上の帯：紙の帯に、軽い道具の札 ---- */
+#kit-root .kit-header {
+  border-bottom: 1px solid var(--kit-line-soft);
+  background: linear-gradient(180deg, rgba(255, 253, 249, .96) 0%, rgba(250, 245, 236, .92) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 6px 20px rgba(60, 40, 20, .07);
+}
+#kit-root .kit-title { font-weight: 800; letter-spacing: .08em; color: var(--kit-ink); }
+#kit-root .kit-header button {
+  border-color: transparent;
+  background: rgba(120, 90, 50, .07);
+  box-shadow: none;
+  color: var(--kit-ink);
+}
+#kit-root .kit-header button:hover { background: rgba(120, 90, 50, .12); border-color: transparent; }
+#kit-root .kit-header button:active { transform: translateY(1px); box-shadow: none; }
+#kit-root .kit-header .kit-sound[data-sound="true"] { color: #fffdf8; background: var(--kit-green); border-color: var(--kit-green-lo); }
+#kit-root .kit-header .kit-sound[data-sound="false"] { color: var(--kit-muted); }
+
+/* ---- 横の欄：手番は主役の札、ヒントは静かな添え書き ---- */
+#kit-root .kit-turn {
+  position: relative;
+  border: 1px solid var(--kit-line-soft);
+  border-left: 0;
+  background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper) 100%);
+  border-left: 1px solid var(--kit-line-soft);
+  box-shadow: var(--kit-shadow-card);
+  padding-left: 20px;
+  letter-spacing: .04em;
+}
+#kit-root .kit-turn::before { width: 30px; height: 30px; flex-basis: 30px; box-shadow: 0 0 0 4px rgba(255, 255, 255, .9), 0 2px 6px rgba(0, 0, 0, .25); }
+#kit-root .kit-turn.kit-turn-changed { animation: kit-turn-in 420ms var(--kit-ease); }
+#kit-root .kit-hint {
+  border: 0;
+  border-radius: 16px;
+  color: var(--kit-muted);
+  background: rgba(120, 90, 50, .07);
+  box-shadow: none;
+}
+#kit-root .kit-hint::before { border-color: var(--kit-green); background: var(--kit-green); width: 8px; height: 8px; }
+
+/* ---- 共通の札（得点・操作など） ---- */
+#kit-root .kit-panel {
+  border: 1px solid var(--kit-line-soft);
+  border-radius: var(--kit-radius-card);
+  background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper) 100%);
+  box-shadow: var(--kit-shadow-card);
+}
+#kit-root .kit-panel-label { margin: 0 0 4px; color: var(--kit-muted); font-size: 15px; font-weight: 700; letter-spacing: .12em; }
+#kit-root .kit-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-weight: 800; letter-spacing: 0; }
+#kit-root .kit-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--kit-green-tint); color: var(--kit-green-lo); font-size: 15px; font-weight: 700; letter-spacing: .1em; }
+
+/* ---- 盤の器：木の盆＋布の面。ゲームは盤の外側に kit-board-frame、面に kit-felt を付ける ---- */
+#kit-root .kit-board-frame {
+  position: relative;
+  padding: clamp(10px, 1.6vmin, 18px);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 40%),
+    repeating-linear-gradient(92deg, rgba(90, 55, 20, .10) 0 3px, rgba(0, 0, 0, 0) 3px 11px),
+    linear-gradient(135deg, var(--kit-wood-hi) 0%, var(--kit-wood) 55%, var(--kit-wood-lo) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .45) inset, 0 -2px 0 rgba(0, 0, 0, .18) inset, 0 6px 0 #6f4823, 0 18px 40px rgba(60, 35, 10, .30);
+}
+#kit-root .kit-felt {
+  background:
+    radial-gradient(120% 120% at 50% 35%, rgba(255, 255, 255, .10) 0%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .16) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    #2a6249;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35) inset;
+}
+
+/* ---- 小窓：ぼかした背景に浮かぶ紙 ---- */
+#kit-root .kit-modal-backdrop {
+  background: rgba(34, 26, 18, .46);
+  -webkit-backdrop-filter: blur(6px) saturate(.9);
+  backdrop-filter: blur(6px) saturate(.9);
+}
+#kit-root .kit-modal {
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 28px;
+  background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper) 60%, var(--kit-paper-2) 100%);
+  box-shadow: var(--kit-shadow-float);
+  animation: kit-modal-in 160ms var(--kit-ease);
+}
+#kit-root .kit-modal-head { border-bottom: 1px solid var(--kit-line-soft); }
+#kit-root .kit-modal-head h2 { font-weight: 800; letter-spacing: .06em; }
+#kit-root .kit-modal-foot { border-top: 1px solid var(--kit-line-soft); background: rgba(247, 241, 230, .7); }
+#kit-root .kit-setting-row { border-bottom-color: var(--kit-line-soft); }
+#kit-root .kit-setting-options button[aria-pressed="true"],
+#kit-root .kit-switch[aria-checked="true"] {
+  background: linear-gradient(180deg, var(--kit-green-hi) 0%, var(--kit-green-lo) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 2px 0 var(--kit-green-deep);
+}
+#kit-root .kit-howto-figure { border: 1px solid var(--kit-line-soft); border-radius: 20px; background: linear-gradient(180deg, #f7f0e3 0%, #efe5d3 100%); box-shadow: 0 2px 8px rgba(60, 40, 20, .10) inset; }
+
+/* ---- おわり：勝った札に金の縁、数字はそろえた字 ---- */
+#kit-root .kit-result h2 { font-weight: 800; letter-spacing: .06em; color: var(--kit-green-lo); }
+#kit-root .kit-result-figure { border: 1px solid var(--kit-line-soft); background: linear-gradient(180deg, #f5eddf 0%, #ebdfca 100%); box-shadow: 0 2px 10px rgba(60, 40, 20, .12) inset; }
+#kit-root .kit-score-card { border: 1px solid var(--kit-line-soft); box-shadow: var(--kit-shadow-card); }
+#kit-root .kit-score-value { font-variant-numeric: tabular-nums; font-weight: 800; }
+#kit-root .kit-score-card[data-winner="true"] {
+  border: 2px solid var(--kit-gold);
+  background: linear-gradient(180deg, var(--kit-green-hi) 0%, var(--kit-green-lo) 100%);
+  box-shadow: 0 0 0 4px rgba(214, 164, 58, .25), var(--kit-shadow-card);
+}
+
+/* ---- はじめの画面：絵の台を木の盆に ---- */
+#kit-root .kit-title-art {
+  border: 0;
+  border-radius: 28px;
+  background:
+    radial-gradient(80% 70% at 50% 40%, rgba(255, 255, 255, .35) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(160deg, #ecdcc0 0%, #dcc6a1 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 14px 36px rgba(60, 40, 20, .16);
+}
+#kit-root .kit-title-copy h2 { font-weight: 800; letter-spacing: .06em; }
+
+/* ---- 4人の席の札 ---- */
+#kit-root .kit-seat { border-radius: 16px; box-shadow: var(--kit-shadow-card); }
+
+@keyframes kit-modal-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kit-turn-in { 0% { transform: scale(.97); } 60% { transform: scale(1.02); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #kit-root .kit-modal, #kit-root .kit-turn.kit-turn-changed { animation: none; }
+  #kit-root button { transition: none; }
+}
+
+/* ================================================================
+   2.1 の整理（12/20 伏せた採点の指摘より）
+   ・青い枠をやめ、全体の色（金茶）に合わせる
+   ・光沢と内側の光を消し、ボタンは「平らな面＋下の厚み」だけにする
+   ・角の丸みは 3種（ボタン 14・札 20・小窓 24）
+   ・添え書きの字を濃く、太く
+   ================================================================ */
+#kit-root { --kit-radius-button: 14px; --kit-radius-card: 20px; --kit-focus-width: 3px; }
+#kit-root button:focus-visible, #kit-root summary:focus-visible, #kit-root [tabindex]:focus-visible { outline-offset: 3px; }
+#kit-root button { border-radius: var(--kit-radius-button); background: #fffdf8; box-shadow: 0 2px 0 #ddcfb8, 0 4px 10px rgba(60, 40, 20, .08); }
+#kit-root button:active { box-shadow: 0 0 0 #ddcfb8, 0 1px 3px rgba(60, 40, 20, .10); transform: translateY(2px); }
+#kit-root .kit-btn-primary { background: var(--kit-green); text-shadow: none; box-shadow: 0 3px 0 var(--kit-green-deep), 0 8px 16px rgba(23, 63, 45, .20); }
+#kit-root .kit-btn-primary:active { box-shadow: 0 0 0 var(--kit-green-deep), 0 2px 4px rgba(23, 63, 45, .20); }
+#kit-root .kit-btn-secondary { background: var(--kit-green-soft); box-shadow: 0 2px 0 #c3d6c8; }
+#kit-root .kit-header button, #kit-root .kit-header button:active { box-shadow: none; }
+#kit-root .kit-setting-options button[aria-pressed="true"],
+#kit-root .kit-switch[aria-checked="true"] { background: var(--kit-green); box-shadow: 0 2px 0 var(--kit-green-deep); }
+#kit-root .kit-turn, #kit-root .kit-panel, #kit-root .kit-score-card, #kit-root .kit-seat { background: var(--kit-paper); box-shadow: 0 2px 4px rgba(60, 40, 20, .06), 0 10px 24px rgba(60, 40, 20, .08); }
+#kit-root .kit-panel, #kit-root .kit-turn, #kit-root .kit-score-card, #kit-root .kit-seat, #kit-root .kit-howto-figure, #kit-root .kit-result-figure { border-radius: var(--kit-radius-card); }
+#kit-root .kit-modal { border-radius: 24px; background: var(--kit-paper); }
+#kit-root .kit-hint { color: #3f3a33; font-weight: 600; background: #ece3d3; }
+#kit-root .kit-panel-label { color: #4d463d; font-size: 16px; }
+#kit-root .kit-result-lines { color: #4d463d; font-size: 18px; }
+#kit-root .kit-howto-page { color: #4d463d; }
+#kit-root .kit-header .kit-sound[data-sound="false"] { color: #4d463d; }
+#kit-root .kit-title-art { background: linear-gradient(160deg, #ecdcc0 0%, #dcc6a1 100%); box-shadow: 0 12px 30px rgba(60, 40, 20, .14); }
+
+@media (max-width: 599px) {
+  #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
+  #kit-root .kit-score-card { min-height: 104px; }
+  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
+}
+/* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
+@media (max-width: 560px) {
+  #kit-root .kit-settings-modal { max-height: calc(var(--kit-viewport-height) - 20px); }
+  #kit-root .kit-settings-modal .kit-modal-body { max-height: calc(var(--kit-viewport-height) - 20px - 150px); padding-bottom: 28px; }
+}
+
+</style>
+<script id="kit" data-kit-version="2.1.0">
+/* kit 2.1.0 */
+(function () {
+  'use strict';
+
+  const VERSION = '2.1.0';
+  let current = null;
+  let lastInput = 'programmatic';
+
+  document.addEventListener('pointerdown', () => { lastInput = 'pointer'; }, true);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab' || event.key.startsWith('Arrow') || event.key === 'Enter' || event.key === ' ') lastInput = 'keyboard';
+  }, true);
+
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  const asElement = (root) => typeof root === 'string' ? document.querySelector(root) : root;
+  const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const normaliseSettings = (items) => {
+    const list = Array.isArray(items) ? items.map((item) => ({...item})) : [];
+    const has = (key) => list.some((item) => item.key === key);
+    if (!has('reduceMotion')) list.push({group: 'あそびかた', key: 'reduceMotion', label: 'うごきを へらす', type: 'switch', value: reducedMotion(), onChange: null});
+    if (!has('adultInfo')) list.push({group: 'おとなの方へ', key: 'adultInfo', label: 'おとなの方へ', type: 'switch', value: false, onChange: null});
+    return list;
+  };
+  const optionValue = (option) => typeof option === 'object' ? option.value : option;
+  const optionLabel = (option) => typeof option === 'object' ? option.label : option;
+  const isSoundSetting = (setting) => setting && setting.group === 'おと' && setting.type === 'switch';
+  const settingName = (setting) => isSoundSetting(setting) ? 'おとを ならす' : (setting?.label || '');
+
+  function updateScrollCue(body) {
+    const hasMore = body.scrollHeight > body.clientHeight + 1;
+    body.classList.toggle('is-scrollable', hasMore);
+    body.classList.toggle('is-at-bottom', !hasMore || body.scrollTop + body.clientHeight >= body.scrollHeight - 1);
+    const panel = body.closest('.kit-modal');
+    if (panel) panel.classList.toggle('kit-has-more', body.classList.contains('is-scrollable') && !body.classList.contains('is-at-bottom'));
+  }
+
+  function makeHeader(state) {
+    const header = el('header', 'kit-header');
+    const back = el('button', 'kit-back');
+    back.type = 'button';
+    back.setAttribute('aria-label', 'さいしょの がめんへ もどる');
+    back.append(el('span', 'kit-back-icon', '←'), el('span', 'kit-back-label', 'もどる'));
+    back.addEventListener('click', () => { if (typeof state.options.onBack === 'function') state.options.onBack(); });
+
+    const title = el('h1', 'kit-title', state.options.title || 'あそび');
+    const actions = el('div', 'kit-header-actions');
+    const sound = el('button', 'kit-sound');
+    sound.type = 'button';
+    sound.replaceChildren();
+    const speaker = el('span', 'kit-speaker');
+    speaker.append(el('span', 'kit-speaker-waves'));
+    sound.append(speaker);
+    sound.append(el('span', 'kit-sound-label', 'おと'));
+    sound.append(el('span', 'kit-sound-text'));
+    sound.addEventListener('click', () => setSound(!state.sound));
+    const settings = el('button', 'kit-settings-btn');
+    settings.type = 'button';
+    settings.setAttribute('aria-label', 'せっていを ひらく');
+    settings.append(el('span', 'kit-settings-icon', '⚙'), el('span', 'kit-settings-label', 'せってい'));
+    settings.addEventListener('click', () => openSettings(state, settings));
+    actions.append(sound, settings);
+    header.append(back, title, actions);
+    state.header = header;
+    state.soundButton = sound;
+    state.settingsButton = settings;
+    state.root.prepend(header);
+    updateSound(state);
+  }
+
+  function updateSound(state) {
+    if (!state.soundButton) return;
+    state.soundButton.dataset.sound = String(state.sound);
+    state.soundButton.setAttribute('aria-pressed', String(state.sound));
+    state.soundButton.setAttribute('aria-label', state.sound ? 'おと あり。おとを けす' : 'おと なし。おとを つける');
+    state.soundButton.querySelector('.kit-sound-text').textContent = state.sound ? 'おと：あり' : 'おと：なし';
+    if (state.soundSetting) {
+      state.soundSetting.value = state.sound;
+      if (state.soundSettingButton && state.soundSettingButton.isConnected) {
+        state.soundSettingButton.textContent = state.sound ? 'あり' : 'なし';
+        state.soundSettingButton.setAttribute('aria-checked', String(state.sound));
+        state.soundSettingButton.setAttribute('aria-label', `${settingName(state.soundSetting)} ${state.sound ? 'あり' : 'なし'}`);
+      }
+    }
+  }
+
+  function setInert(state, active) {
+    [...state.root.children].forEach((child) => {
+      if (child === active) return;
+      if ('inert' in child) child.inert = true;
+      else if (active) child.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  function restoreInert(state) {
+    [...state.root.children].forEach((child) => {
+      if ('inert' in child) child.inert = false;
+      else child.removeAttribute('aria-hidden');
+    });
+  }
+
+  function closeModal(state) {
+    if (!state.modal) return;
+    const opener = state.modalOpener;
+    const modal = state.modal;
+    state.modal = null;
+    state.modalOpener = null;
+    restoreInert(state);
+    modal.remove();
+    if (opener && opener.isConnected && typeof opener.focus === 'function') opener.focus();
+  }
+
+  function makeModal(state, title, opener, allowBackdropClose, withClose = true) {
+    closeModal(state);
+    const backdrop = el('div', 'kit-modal-backdrop');
+    const panel = el('section', 'kit-modal');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', title);
+    const head = el('div', 'kit-modal-head');
+    const heading = el('h2', null, title);
+    head.append(heading);
+    const body = el('div', 'kit-modal-body');
+    const foot = el('div', 'kit-modal-foot');
+    let footClose = null;
+    if (withClose) {
+      footClose = el('button', 'kit-btn-secondary', 'とじる');
+      footClose.type = 'button';
+      footClose.addEventListener('click', () => closeModal(state));
+      foot.append(footClose);
+    }
+    panel.append(head, body, foot);
+    backdrop.append(panel);
+    if (allowBackdropClose) backdrop.addEventListener('click', (event) => { if (event.target === backdrop) closeModal(state); });
+    state.root.append(backdrop);
+    state.modal = backdrop;
+    state.modalOpener = opener || document.activeElement;
+    if (lastInput === 'pointer') backdrop.classList.add('kit-pointer-open');
+    setInert(state, backdrop);
+    body.addEventListener('scroll', () => updateScrollCue(body), {passive: true});
+    queueMicrotask(() => updateScrollCue(body));
+
+    const trap = (event) => {
+      if (event.key === 'Escape') { event.preventDefault(); closeModal(state); return; }
+      if (event.key !== 'Tab') backdrop.classList.remove('kit-pointer-open');
+      if (event.key !== 'Tab') return;
+      backdrop.classList.remove('kit-pointer-open');
+      const focusables = [...panel.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    panel.addEventListener('keydown', trap);
+    queueMicrotask(() => {
+      const first = panel.querySelector('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (first) first.focus({preventScroll: true});
+    });
+    return {backdrop, panel, body, foot, footClose};
+  }
+
+  function settingButton(state, setting) {
+    const row = el('div', 'kit-setting-row');
+    const label = el('span', 'kit-setting-label', settingName(setting));
+    row.append(label);
+    const isChoice = setting.type === 'choice' && Array.isArray(setting.options) && setting.options.length > 2;
+    if (isChoice) {
+      const choices = el('div', 'kit-setting-options');
+      choices.style.setProperty('--kit-option-count', String(setting.options.length));
+      (setting.options || []).forEach((option) => {
+        const value = optionValue(option);
+        const button = el('button', null, optionLabel(option));
+        button.type = 'button';
+        button.dataset.value = String(value);
+        button.setAttribute('aria-pressed', String(setting.value === value));
+        button.addEventListener('click', () => {
+          setting.value = value;
+          [...choices.children].forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          if (typeof setting.onChange === 'function') setting.onChange(value);
+        });
+        choices.append(button);
+      });
+      row.append(choices);
+    } else {
+      const button = el('button', 'kit-switch', setting.value ? 'あり' : 'なし');
+      button.type = 'button';
+      button.setAttribute('role', 'switch');
+      button.setAttribute('aria-checked', String(Boolean(setting.value)));
+      button.setAttribute('aria-label', `${settingName(setting)} ${setting.value ? 'あり' : 'なし'}`);
+      if (isSoundSetting(setting)) {
+        state.soundSettingButton = button;
+        updateSound(state);
+      }
+      button.addEventListener('click', () => {
+        if (isSoundSetting(setting)) {
+          setSound(!state.sound);
+          return;
+        }
+        setting.value = !Boolean(setting.value);
+        button.textContent = setting.value ? 'あり' : 'なし';
+        button.setAttribute('aria-checked', String(setting.value));
+        button.setAttribute('aria-label', `${settingName(setting)} ${setting.value ? 'あり' : 'なし'}`);
+        if (typeof setting.onChange === 'function') setting.onChange(setting.value);
+      });
+      row.append(button);
+    }
+    return row;
+  }
+
+  function openSettings(state, opener) {
+    const modal = makeModal(state, 'せってい', opener, true);
+    modal.panel.classList.add('kit-settings-modal');
+    const scrollCue = el('button', 'kit-scroll-cue', '↓ したにも あるよ');
+    scrollCue.type = 'button';
+    scrollCue.setAttribute('aria-label', 'したにも あるよ。おすと 下へ すすむ');
+    scrollCue.addEventListener('click', () => {
+      modal.body.scrollTop = modal.body.scrollHeight;
+      updateScrollCue(modal.body);
+    });
+    const groups = new Map();
+    state.settings.forEach((setting) => {
+      if (!groups.has(setting.group)) groups.set(setting.group, []);
+      groups.get(setting.group).push(setting);
+    });
+    groups.forEach((items, groupName) => {
+      if (groupName === 'おとなの方へ') {
+        const details = el('details', 'kit-adult-details');
+        const summary = el('summary', null, 'おとなの方へ');
+        const content = el('div');
+        content.append(el('p', null, 'こどもと いっしょに、むりなく あそんでください。'));
+        items.forEach((setting) => content.append(settingButton(state, setting)));
+        details.append(summary, content);
+        modal.body.append(details);
+        return;
+      }
+      const group = el('section', 'kit-setting-group');
+      group.append(el('h3', null, groupName));
+      items.forEach((setting) => group.append(settingButton(state, setting)));
+      modal.body.append(group);
+    });
+    modal.foot.append(scrollCue);
+    updateScrollCue(modal.body);
+    return modal;
+  }
+
+  function renderHowto(state, modal, index) {
+    const pages = state.options.howto || [];
+    const page = pages[index];
+    modal.body.replaceChildren();
+    const article = el('article', 'kit-howto');
+    article.append(el('h3', null, page ? page.title : 'あそびかた'));
+    article.append(el('p', null, page ? page.text : 'あそびかたは ありません。'));
+    if (page && typeof page.figure === 'function') {
+      const figure = el('div', 'kit-howto-figure');
+      try {
+        const picture = page.figure();
+        if (picture instanceof Element) figure.append(picture);
+      } catch (_) { /* 見本の絵がなくても本文は表示する */ }
+      article.append(figure);
+    }
+    modal.body.append(article);
+    const nav = el('div', 'kit-howto-nav');
+    const previous = el('button', 'kit-btn-secondary', 'もどる');
+    const next = el('button', 'kit-btn-primary', index >= pages.length - 1 ? 'はじめる' : 'つぎ');
+    const pageMark = el('span', 'kit-howto-page', `${Math.min(index + 1, Math.max(pages.length, 1))} / ${Math.max(pages.length, 1)}`);
+    previous.type = next.type = 'button';
+    previous.disabled = index <= 0;
+    previous.addEventListener('click', () => renderHowto(state, modal, Math.max(0, index - 1)));
+    next.addEventListener('click', () => index >= pages.length - 1 ? closeModal(state) : renderHowto(state, modal, index + 1));
+    nav.append(previous, pageMark, next);
+    modal.foot.replaceChildren(nav);
+    next.focus();
+  }
+
+  function openHowto(state, index, opener) {
+    const pages = state.options.howto || [];
+    const modal = makeModal(state, 'あそびかた', opener || state.settingsButton, true, false);
+    renderHowto(state, modal, Math.max(0, Math.min(Number(index) || 0, Math.max(0, pages.length - 1))));
+    return modal;
+  }
+
+  // ゲームが渡した図（盤など）を、図の枠の中に縦横比を保って収める。はみ出して切れるのを防ぐ。
+  function fitFigure(figure, picture) {
+    picture.classList.add('kit-fit');
+    const fit = () => {
+      if (!figure.isConnected) return;
+      picture.style.transform = 'translate(-50%, -50%)';
+      const box = figure.getBoundingClientRect();
+      const cs = getComputedStyle(figure);
+      const availW = box.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2 * (parseFloat(cs.borderLeftWidth) || 0);
+      const availH = box.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2 * (parseFloat(cs.borderTopWidth) || 0);
+      // 絵（svg）は offsetWidth を持たないので、見た目の大きさで測る（このとき回転・縮小はかけていない）
+      const size = picture.getBoundingClientRect();
+      const w = picture.offsetWidth || size.width;
+      const h = picture.offsetHeight || size.height;
+      if (!w || !h || availW <= 0 || availH <= 0) return;
+      const scale = Math.min(1, availW / w, availH / h);
+      picture.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      picture.dataset.kitScale = String(Math.round(scale * 1000) / 1000);
+    };
+    Promise.resolve().then(fit);
+    requestAnimationFrame(fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(figure);
+    else window.addEventListener('resize', fit);
+  }
+
+  function showResult(state, data) {
+    const modal = makeModal(state, 'おわり', document.activeElement, false, false);
+    modal.panel.classList.add('kit-result-modal');
+    const result = el('article', 'kit-result');
+    result.append(el('h2', null, data && data.headline ? data.headline : 'おわり'));
+    if (data && typeof data.figure === 'function') {
+      const figure = el('figure', 'kit-result-figure');
+      try {
+        const picture = data.figure();
+        if (picture instanceof Element) {
+          figure.append(picture);
+          result.append(figure);
+          if (!picture.classList.contains('kit-demo-board')) fitFigure(figure, picture);
+        }
+      } catch (_) { /* 結果の絵がなくても点数と本文は表示する */ }
+    }
+    if (data && Array.isArray(data.scores) && data.scores.length) {
+      const scores = el('div', 'kit-result-scores');
+      data.scores.forEach((score) => {
+        const item = score || {};
+        const card = el('section', 'kit-score-card');
+        card.dataset.winner = String(Boolean(item.winner));
+        const marker = el('span', 'kit-score-marker');
+        marker.dataset.shape = item.shape || 'circle';
+        if (item.color) marker.style.setProperty('--kit-score-color', item.color);
+        marker.setAttribute('aria-hidden', 'true');
+        const label = el('span', 'kit-score-label', item.label || '');
+        const value = el('strong', 'kit-score-value', item.value ?? '');
+        card.append(marker, label, value);
+        if (item.winner) card.append(el('span', 'kit-score-winner', 'かち'));
+        scores.append(card);
+      });
+      result.append(scores);
+    }
+    const lines = el('div', 'kit-result-lines');
+    (data && Array.isArray(data.lines) ? data.lines : []).forEach((line) => lines.append(el('p', null, line)));
+    result.append(lines);
+    const actions = el('div', 'kit-result-actions');
+    const primary = data && data.primary ? data.primary : {label: 'もういちど あそぶ'};
+    const secondary = data && data.secondary ? data.secondary : {label: 'さいしょの がめんへ'};
+    const addAction = (action, className) => {
+      const button = el('button', className, action.label);
+      button.type = 'button';
+      button.addEventListener('click', () => { closeModal(state); if (typeof action.onClick === 'function') action.onClick(); });
+      return button;
+    };
+    actions.append(addAction(primary, 'kit-btn-primary'), addAction(secondary, 'kit-btn-secondary'));
+    modal.body.append(result);
+    modal.foot.append(actions);
+    modal.panel = modal.panel || modal.backdrop.querySelector('.kit-modal');
+    return modal;
+  }
+
+  function ensureInfo(state, className) {
+    let node = state.root.querySelector(`.${className}`);
+    if (node) return node;
+    const side = state.root.querySelector('.kit-side') || state.root;
+    node = el('div', className);
+    if (className === 'kit-turn' || className === 'kit-hint') {
+      node.setAttribute('role', 'status');
+      node.setAttribute('aria-live', 'polite');
+    }
+    side.prepend(node);
+    state.generatedInfo.push(node);
+    return node;
+  }
+
+  function setSound(value) {
+    if (!current) return;
+    const state = current;
+    const next = Boolean(value);
+    if (next === state.sound) { updateSound(state); return; }
+    state.sound = next;
+    updateSound(state);
+    if (typeof state.options.sound?.onChange === 'function') state.options.sound.onChange(next);
+    if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
+  }
+
+  function mount(root, options) {
+    if (current) current.destroy();
+    const node = asElement(root);
+    if (!node) throw new Error('Kit.mount の root が見つかりません');
+    if (node.id !== 'kit-root') node.id = 'kit-root';
+    const opts = options || {};
+    const settings = normaliseSettings(opts.settings);
+    const state = {
+      root: node,
+      options: opts,
+      sound: Boolean(opts.sound && opts.sound.initial),
+      settings,
+      soundSetting: settings.find(isSoundSetting) || null,
+      soundSettingButton: null,
+      modal: null,
+      modalOpener: null,
+      generatedInfo: [],
+      header: null,
+      soundButton: null,
+      settingsButton: null,
+      destroy() {
+        closeModal(state);
+        state.generatedInfo.forEach((item) => item.remove());
+        if (state.header) state.header.remove();
+        restoreInert(state);
+        if (current === state) current = null;
+      }
+    };
+    current = state;
+    makeHeader(state);
+    return window.Kit;
+  }
+
+  window.Kit = {
+    version: VERSION,
+    mount,
+    openSettings() { if (current) return openSettings(current, current.settingsButton); return null; },
+    openHowto(index = 0) { if (current) return openHowto(current, index, current.settingsButton); return null; },
+    showResult(data) { if (current) return showResult(current, data || {}); return null; },
+    setTurn(data) {
+      if (!current) return;
+      const node = ensureInfo(current, 'kit-turn');
+      const value = data || {};
+      const changed = node.textContent !== (value.label || '');
+      node.textContent = value.label || '';
+      if (changed) { node.classList.remove('kit-turn-changed'); void node.offsetWidth; node.classList.add('kit-turn-changed'); }
+      node.dataset.shape = value.shape || 'circle';
+      if (value.color) node.style.setProperty('--kit-turn-color', value.color);
+    },
+    setHint(text) { if (current) ensureInfo(current, 'kit-hint').textContent = text || ''; },
+    setSound,
+    destroy() { if (current) current.destroy(); }
+  };
+}());
+
+</script>
+<style id="game-style">
+:root { color-scheme: light; }
+html, body { margin: 0; min-width: 0; min-height: 100%; background: #E0533D; }
+#kit-root { --kit-green: #267a55; --kit-blue: #245b86; --kit-side-font-size: 22px; background: #E0533D; }
+#kit-root button { font-weight: 700; }
+.title-screen { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); align-items: center; gap: 28px; min-height: calc(100dvh - var(--kit-header-height)); padding: 28px 34px; background: #E0533D; }
+.title-art { display: grid; place-items: center; min-height: 430px; border: 4px solid #2b2a28; border-radius: 28px; background: #E0533D; }
+.title-art svg { width: min(70%, 430px); height: auto; overflow: visible; }
+.title-copy { display: grid; gap: 18px; align-content: center; min-width: 0; }
+.title-copy h1 { margin: 0; color: #111111; font-size: clamp(40px, 6vw, 76px); line-height: 1.12; letter-spacing: .04em; }
+#kit-root .title-copy p { margin: 0; color: #111111; font-size: 22px; line-height: 1.5; }
+.title-field { display: grid; gap: 10px; padding: 16px; border: 3px solid #2b2a28; border-radius: 18px; background: #fffdf8; }
+.title-field h2 { margin: 0; color: #2b2a28; font-size: 22px; }
+.count-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.count-choices button, .title-actions button { min-height: 70px; }
+.count-choices button[aria-pressed="true"] { color: #fffdf8; border-color: #267a55; background: #267a55; }
+.count-choices button[aria-pressed="true"] { position: relative; padding-left: 28px; }
+.count-choices button[aria-pressed="true"]::before { content: ""; position: absolute; left: 9px; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: currentColor; transform: translateY(-50%); }
+.title-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.title-actions .start { color: #fffdf8; border-color: #267a55; background: #267a55; }
+.kit-game-shell { background: #E0533D; }
+.board-wrap { position: relative; display: grid; width: min(100%, 760px); aspect-ratio: 4 / 3; margin: auto; place-items: center; overflow: visible; }
+.board-svg { display: block; width: 100%; height: 100%; border: 4px solid #2b2a28; border-radius: 26px; background: #d6f0e4; box-shadow: 0 8px 0 rgba(43,42,40,.22); }
+.road-line { fill: none; stroke: #f5d590; stroke-width: 86; stroke-linecap: round; stroke-linejoin: round; }
+.road-edge { fill: none; stroke: #9f6c52; stroke-width: 94; stroke-linecap: round; stroke-linejoin: round; }
+.road-center { fill: none; stroke: #f5d590; stroke-width: 82; stroke-linecap: round; stroke-linejoin: round; }
+.tile { fill: #fffdf8; stroke: #2b2a28; stroke-width: 5; }
+.tile.goal { fill: #f6c34b; }
+.tile-number { fill: #2b2a28; font-size: 22px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+.landmark { stroke: #2b2a28; stroke-width: 4; }
+.token { stroke: #2b2a28; stroke-width: 4; }
+.kit-seat { border-color: #2b2a28 !important; color: #2b2a28; background: #fffdf8; box-shadow: 0 4px 0 rgba(43,42,40,.24); }
+.kit-seat[data-seat="0"] { bottom: 18px; }
+.kit-seat[data-seat="1"] { top: 18px; }
+.kit-seat[data-seat="2"] { left: 18px; }
+.kit-seat[data-seat="3"] { right: 18px; }
+#kit-root .kit-turn[data-shape="star"]::before { border: 0; border-radius: 0; background: var(--kit-turn-color, var(--kit-green)); clip-path: polygon(50% 0, 61% 34%, 98% 35%, 68% 56%, 79% 94%, 50% 71%, 21% 94%, 32% 56%, 2% 35%, 39% 34%); }
+.dice-button { position: absolute; z-index: 3; left: 50%; top: 50%; display: grid; width: 122px; min-width: 122px; height: 122px; min-height: 122px; padding: 10px; place-items: center; border: 5px solid #2b2a28; border-radius: 24px; color: #2b2a28; background: #fffdf8; box-shadow: 0 7px 0 rgba(43,42,40,.28); transform: translate(-50%, -50%); }
+.dice-button:disabled { opacity: .6; }
+.dice-button svg { width: 68px; height: 68px; }
+.dice-label { font-size: 18px; line-height: 1; }
+.game-side-card { display: grid; gap: 10px; min-width: 0; padding: 14px; border: 3px solid #2b2a28; border-radius: 18px; background: #fffdf8; }
+.game-side-card h2 { margin: 0; color: #2b2a28; font-size: 22px; }
+.game-side-card p { margin: 0; color: #2b2a28; font-size: 20px; line-height: 1.35; }
+.player-list { display: grid; gap: 7px; }
+.player-row { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 5px 8px; border: 2px solid #c8bca9; border-radius: 10px; color: #2b2a28; background: #fffdf8; font-size: 18px; }
+.player-row.current { border: 4px solid #267a55; }
+.player-mark { display: inline-grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; color: #fffdf8; font-size: 16px; font-weight: 800; }
+.player-mark.circle { border-radius: 50%; }
+.player-mark.square { border-radius: 4px; }
+.player-mark.triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.player-mark.star { clip-path: polygon(50% 0, 61% 34%, 98% 35%, 68% 56%, 79% 94%, 50% 71%, 21% 94%, 32% 56%, 2% 35%, 39% 34%); }
+.side-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.side-buttons button { min-height: 68px; }
+.side-buttons .pass { border-color: #245b86; background: #fffdf8; }
+.event-note { min-height: 56px; padding: 10px; border-radius: 12px; color: #2b2a28; background: #fff1c9; font-size: 20px; line-height: 1.35; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.howto-board { display: grid; width: min(100%, 430px); aspect-ratio: 4 / 3; place-items: center; }
+.howto-board svg { width: 100%; height: 100%; }
+
+/* The game board owns a frame around the SVG. Seats live in that frame, never on the road. */
+.board-wrap { --board-seat-gap: 78px; width: min(100%, 760px); aspect-ratio: 4 / 3; }
+.board-svg { position: absolute; z-index: 0; inset: var(--board-seat-gap); width: auto; height: auto; max-width: none; max-height: none; }
+#kit-root .kit-seat { z-index: 4; pointer-events: none; }
+#kit-root .kit-seat[data-seat="0"] { bottom: 0; }
+#kit-root .kit-seat[data-seat="1"] { top: 0; }
+#kit-root .kit-seat[data-seat="2"] { left: 32px; transform-origin: left center; }
+#kit-root .kit-seat[data-seat="3"] { right: 32px; transform-origin: right center; }
+.dice-button { z-index: 5; }
+
+/* Kit.setTurn is the single turn label. The list remains a score list, not a second turn banner. */
+.game-side-card > h2, #diceText { display: none; }
+#eventNote { font-size: 22px; font-weight: 700; }
+#eventNote:empty { display: none; }
+.game-side-card, .player-list, .player-row, .side-buttons { min-width: 0; max-width: 100%; }
+#kit-root .side-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#kit-root .side-buttons button { width: 100%; min-width: 0; padding-left: 8px; padding-right: 8px; }
+.game-side-card { width: 100%; overflow: hidden; }
+.player-row.current { border-width: 2px; border-color: #c8bca9; }
+.side-buttons button { min-width: 0; width: 100%; padding-right: 8px; padding-left: 8px; font-size: clamp(16px, 2vw, 20px); white-space: normal; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .title-screen { grid-template-columns: 1fr; grid-template-rows: minmax(180px, 34%) minmax(0, 1fr); gap: 12px; padding: 14px 18px; }
+  .title-art { min-height: 0; }
+  .title-art svg { width: min(42%, 230px); }
+  .title-copy { gap: 10px; }
+  .title-copy h1 { font-size: 38px; }
+  .title-copy p { font-size: 18px; }
+  .kit-game-shell { padding: 10px 14px max(10px, env(safe-area-inset-bottom)); }
+  .board-wrap { width: min(100%, 700px); }
+}
+@media (max-width: 599px) {
+  .title-screen { grid-template-rows: 28% minmax(0, 1fr); padding: 8px 10px; }
+  .title-art { border-width: 3px; border-radius: 18px; }
+  .title-art svg { width: min(38%, 150px); }
+  .title-copy h1 { font-size: 30px; }
+  .title-copy p { display: none; }
+  .title-field { gap: 6px; padding: 10px; }
+  .title-field h2 { font-size: 18px; }
+  .count-choices button, .title-actions button { min-height: 62px; }
+  .title-actions { gap: 8px; }
+  .kit-game-shell { grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 6px 8px; }
+  .board-wrap { width: min(100%, 560px); }
+  .board-wrap { --board-seat-gap: 70px; }
+  .dice-button { width: 96px; min-width: 96px; height: 96px; min-height: 96px; border-radius: 18px; }
+  .dice-button svg { width: 52px; height: 52px; }
+  .dice-label { font-size: 15px; }
+  .game-side-card { padding: 8px; gap: 6px; }
+  .game-side-card h2 { font-size: 18px; }
+  .game-side-card p, .event-note { font-size: 17px; }
+  .player-row { min-height: 38px; font-size: 15px; }
+  .side-buttons button { min-height: 60px; }
+  .kit-seat { min-width: 110px !important; padding: 0 6px !important; font-size: 14px; }
+}
+
+/* 第3回: 盤の外側に席札の余白を取り、さいころを盤の外へ置く。 */
+#kit-root { max-height: none; overflow: auto; }
+#kit-root .kit-game-shell {
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(360px, 32vw));
+  align-items: center;
+  height: auto;
+  min-height: calc(100dvh - var(--kit-header-height));
+  overflow: visible;
+}
+#kit-root .kit-game-main { overflow: visible; }
+#kit-root .board-wrap {
+  position: relative;
+  display: grid;
+  width: min(100%, 760px);
+  margin: auto;
+  grid-template-columns: 76px minmax(0, 1fr) 76px;
+  grid-template-rows: 76px auto 76px;
+  aspect-ratio: auto;
+  place-items: stretch;
+}
+#kit-root .board-svg {
+  position: static;
+  grid-column: 2;
+  grid-row: 2;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-width: none;
+  max-height: none;
+}
+#kit-root .kit-seat { min-width: 144px; min-height: 64px; z-index: 4; pointer-events: none; }
+#kit-root .kit-seat[data-seat="0"] { left: 50%; right: auto; top: auto; bottom: 0; transform: translateX(-50%) rotate(var(--kit-seat-rotation, 0deg)); }
+#kit-root .kit-seat[data-seat="1"] { left: 50%; right: auto; top: 0; bottom: auto; transform: translateX(-50%) rotate(var(--kit-seat-rotation, 0deg)); }
+#kit-root .kit-seat[data-seat="2"] { left: 32px; right: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%) rotate(var(--kit-seat-rotation, 0deg)); }
+#kit-root .kit-seat[data-seat="3"] { left: auto; right: 32px; top: 50%; bottom: auto; transform: translate(50%, -50%) rotate(var(--kit-seat-rotation, 0deg)); }
+#kit-root .dice-dock { display: flex; flex: 0 0 auto; min-height: 142px; align-items: center; justify-content: center; }
+#kit-root .kit-side { min-width: 0; gap: 12px; justify-content: flex-start; }
+#kit-root .dice-button {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  display: grid;
+  width: 130px;
+  min-width: 130px;
+  height: 130px;
+  min-height: 130px;
+  padding: 8px;
+  grid-template-rows: auto auto;
+  gap: 3px;
+  align-content: center;
+  justify-items: center;
+  border-radius: 22px;
+  transform: none;
+}
+#kit-root .dice-button::before, #kit-root .dice-button::after { display: none; }
+#kit-root .dice-button svg { width: 76px; height: 76px; }
+#kit-root .dice-label { font-size: 18px; line-height: 1.1; white-space: nowrap; }
+#kit-root .game-side-card { width: 100%; max-width: 100%; }
+
+@media (max-width: 900px) {
+  #kit-root .kit-game-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: start;
+    min-height: calc(100dvh - var(--kit-header-height));
+  }
+  #kit-root .kit-game-main { min-height: 0; }
+  #kit-root .kit-side { width: 100%; }
+}
+
+@media (max-width: 599px) {
+  #kit-root .kit-game-shell { grid-template-rows: auto auto; padding: 8px 8px max(10px, env(safe-area-inset-bottom)); }
+  #kit-root .board-wrap { width: 100%; grid-template-columns: 76px minmax(0, 1fr) 76px; grid-template-rows: 76px auto 76px; }
+  #kit-root .kit-seat { min-width: 128px; min-height: 64px; padding: 0 8px; font-size: 16px; }
+  #kit-root .dice-dock { min-height: 116px; }
+  #kit-root .dice-button { width: 104px; min-width: 104px; height: 104px; min-height: 104px; padding: 6px; border-radius: 18px; }
+  #kit-root .dice-button svg { width: 58px; height: 58px; }
+  #kit-root .dice-label { font-size: 16px; }
+}
+
+/* 孫悟空 12/20: 横の席の札を、回したあとの見た目の端が盤の外枠の内側 8px に来るよう中心で回して置く */
+#kit-root .board-wrap .kit-seat[data-seat="2"], #kit-root .board-wrap .kit-seat[data-seat="3"] { transform-origin: center center; }
+#kit-root .board-wrap .kit-seat[data-seat="2"] { left: -32px; right: auto; }
+#kit-root .board-wrap .kit-seat[data-seat="3"] { right: -32px; left: auto; }
+@media (max-width: 600px) {
+  #kit-root .board-wrap .kit-seat[data-seat="2"] { left: -24px; }
+  #kit-root .board-wrap .kit-seat[data-seat="3"] { right: -24px; }
+}
+</style>
+
+<style id="art-v2">
+  /* 美術の層 2.0：にぎやかな遊びの地。赤一色をやめ、温かい地に珊瑚色の光と紙吹雪。 */
+  html, body { background: #f6ece0; }
+  #kit-root, #kit-root .kit-game-shell, #kit-root .title-screen {
+    background:
+      radial-gradient(60% 50% at 15% 10%, rgba(232, 110, 84, .20) 0%, rgba(232, 110, 84, 0) 70%),
+      radial-gradient(55% 45% at 90% 90%, rgba(240, 180, 60, .22) 0%, rgba(240, 180, 60, 0) 70%),
+      radial-gradient(circle at 20px 20px, rgba(232, 110, 84, .16) 0 3px, rgba(0,0,0,0) 4px) 0 0 / 120px 120px,
+      radial-gradient(circle at 80px 70px, rgba(52, 120, 180, .14) 0 3px, rgba(0,0,0,0) 4px) 0 0 / 120px 120px,
+      radial-gradient(circle at 60px 30px, rgba(240, 180, 60, .20) 0 2.5px, rgba(0,0,0,0) 3.5px) 0 0 / 90px 90px,
+      #f6ece0;
+  }
+  #kit-root .kit-game-shell, #kit-root .title-screen { background: transparent; }
+  #kit-root .title-art { border: 0; background: linear-gradient(160deg, #fbe3d3 0%, #f4c9b0 100%); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 14px 36px rgba(120, 50, 30, .18); }
+  #kit-root .board-svg { border-width: 3px; box-shadow: 0 6px 0 rgba(43,42,40,.20), 0 20px 40px rgba(120, 60, 30, .18); }
+  #kit-root .title-field, #kit-root .game-side-card {
+    border: 1px solid var(--kit-line-soft);
+    background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper) 100%);
+    box-shadow: var(--kit-shadow-card);
+  }
+  #kit-root .player-row { border: 1px solid var(--kit-line-soft); border-radius: 12px; background: var(--kit-paper-2); }
+  #kit-root .dice-button { border-width: 3px; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 6px 0 rgba(43,42,40,.30), 0 14px 28px rgba(120,60,30,.20); }
+  #kit-root .kit-seat { border-width: 2px !important; border-radius: 14px; box-shadow: var(--kit-shadow-card); }
+  #kit-root .side-buttons .pass { color: var(--kit-green-lo); border: 1px solid rgba(43,104,76,.30); background: linear-gradient(180deg, #f6faf6 0%, var(--kit-green-soft) 100%); }
+  #kit-root .count-choices button[aria-pressed="true"], #kit-root .title-actions .start { border-color: var(--kit-green-lo); background: linear-gradient(180deg, var(--kit-green-hi) 0%, var(--kit-green-lo) 100%); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 4px 0 var(--kit-green-deep); }
+  #kit-root .event-note { background: #fff3d6; box-shadow: inset 0 0 0 1px rgba(200, 150, 40, .25); }
+  /* 2.1：スマホでは4人の記録を2列の小さな札にして、4人目まで1画面に収める */
+  @media (max-width: 599px) {
+    #kit-root .player-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    #kit-root .player-row { min-height: 44px; padding: 4px 8px; gap: 6px; font-size: 15px; }
+    #kit-root .player-row .player-mark { width: 22px; height: 22px; flex: 0 0 22px; }
+    #kit-root .game-side-card h2 { display: none; }
+    #kit-root .kit-hint { min-height: 52px; font-size: 18px; }
+    #kit-root .side-buttons button { min-height: 56px; }
+  }
+</style>
+</head>
+<body>
+<div id="kit-root">
+  <section id="titleScreen" class="kit-title-screen title-screen" aria-label="はじめの画面">
+    <div class="kit-title-art title-art" aria-label="さいころの絵"><svg viewBox="0 0 240 240" role="img" aria-label="さいころ1つ"><rect x="30" y="30" width="180" height="180" rx="28" fill="#fffdf8" stroke="#2b2a28" stroke-width="10" transform="rotate(-8 120 120)"/><circle cx="78" cy="78" r="13" fill="#2b2a28"/><circle cx="162" cy="162" r="13" fill="#2b2a28"/><circle cx="120" cy="120" r="13" fill="#2b2a28"/></svg></div>
+    <div class="kit-title-copy title-copy">
+      <h1>わいわい すごろく</h1>
+      <p>さいころを ふって、みんなで 30マスを すすもう</p>
+      <div class="title-field"><h2>にんずう</h2><div class="count-choices" role="group" aria-label="にんずうをえらぶ"><button type="button" data-count="2" aria-pressed="true">2人</button><button type="button" data-count="3" aria-pressed="false">3人</button><button type="button" data-count="4" aria-pressed="false">4人</button></div></div>
+      <div class="title-actions"><button id="startButton" class="start kit-btn-primary" type="button">あそぶ</button><button id="howButton" class="kit-btn-secondary" type="button">あそびかた</button></div>
+    </div>
+  </section>
+  <main id="gameScreen" class="kit-game-shell" hidden aria-label="あそぶ画面">
+    <section class="kit-game-main" aria-label="30マスの道"><div id="boardWrap" class="board-wrap"></div></section>
+    <aside class="kit-side" aria-label="あそびの情報"><div class="game-side-card"><h2>みんなの すごろく</h2><p id="diceText">さいころを おしてね</p><div id="eventNote" class="event-note" role="status" aria-live="polite">じゅんばんに すすめます</div><div id="playerList" class="player-list"></div><div class="side-buttons"><button id="passButton" class="pass kit-btn-secondary" type="button">パス</button><button id="finishButton" class="kit-btn-secondary" type="button">ここで おわる</button></div></div></aside>
+  </main>
+</div>
+<script id="logic">
+(() => {
+  const GOAL = 30;
+  const EVENTS = [
+    {id:'e01', text:'すきな いろを いう か さす', delta:0},
+    {id:'e02', text:'みんなで 1回 てを たたく か みる', delta:0},
+    {id:'e03', text:'2マス すすむ', delta:2},
+    {id:'e04', text:'1マス もどる', delta:-1},
+    {id:'e05', text:'すきな かたちを 1つ えらぶ', delta:0},
+    {id:'e06', text:'ほしを 1つ えらぶ', delta:1},
+    {id:'e07', text:'まるを 1つ さす', delta:0},
+    {id:'e08', text:'さんかくを 1つ さす', delta:0},
+    {id:'e09', text:'しかくを 1つ えらぶ', delta:1},
+    {id:'e10', text:'みどりの ものを みつける か さす', delta:0},
+    {id:'e11', text:'あおい ものを みつける か さす', delta:0},
+    {id:'e12', text:'あかい ものを みつける か さす', delta:0},
+    {id:'e13', text:'きいろい ものを みつける か さす', delta:0},
+    {id:'e14', text:'1回 にっこり する か にこにこを さす', delta:0},
+    {id:'e15', text:'すきな どうぶつを えらぶ', delta:1},
+    {id:'e16', text:'すきな ばしょを えらぶ', delta:0},
+    {id:'e17', text:'みんなで ゆっくり 1回 うでを のばす か みる', delta:0},
+    {id:'e18', text:'ふかく すって ゆっくり はく か みる', delta:0},
+    {id:'e19', text:'1マス すすむ', delta:1},
+    {id:'e20', text:'つぎの 人に ほしを えらんでもらう', delta:0},
+    {id:'e21', text:'まる・さんかく・しかくから 1つ さす', delta:0},
+    {id:'e22', text:'みんなで すきな えを 1つ さす', delta:0},
+    {id:'e23', text:'しろい ものを 1つ みつける か さす', delta:0},
+    {id:'e24', text:'そらを みる か そらの えを えらぶ', delta:0},
+    {id:'e25', text:'公園の えを 1つ えらぶ', delta:1},
+    {id:'e26', text:'町の えを 1つ えらぶ', delta:0},
+    {id:'e27', text:'海の えを 1つ えらぶ', delta:0},
+    {id:'e28', text:'おなじ 形を 2つ さがす か さす', delta:0},
+    {id:'e29', text:'小さい ものを 1つ えらぶ', delta:0},
+    {id:'e30', text:'大きい ものを 1つ えらぶ', delta:1},
+    {id:'e31', text:'すきな まねを する か 絵を さす', delta:0},
+    {id:'e32', text:'みんなで ほしを 3つ かぞえる か さす', delta:0},
+    {id:'e33', text:'丸い ものを 1つ えらぶ', delta:0},
+    {id:'e34', text:'線の ある ものを 1つ さす', delta:0},
+    {id:'e35', text:'きょうの きもちを 絵から 1つ えらぶ', delta:0},
+    {id:'e36', text:'ゆっくり 1から 3まで かぞえる か さす', delta:0},
+    {id:'e37', text:'すきな 音の まねを する か 絵を さす', delta:0},
+    {id:'e38', text:'つぎの マスを みんなで みる', delta:1},
+    {id:'e39', text:'ゴールの えを みつける', delta:0},
+    {id:'e40', text:'できたら ほしを 1つ えらぶ', delta:0}
+  ];
+  const seededRng = (seed) => { let value = Number(seed); if(!Number.isFinite(value)){ value=0; for(const char of String(seed)) value=(value*31+char.charCodeAt(0))>>>0; } value = (value >>> 0) || 1; return () => { value = (value * 1664525 + 1013904223) >>> 0; return value / 4294967296; }; };
+  const rollDice = (rng = Math.random) => Math.floor(rng() * 6) + 1;
+  const movePlayer = (position, steps, goal = GOAL) => Math.min(goal, Math.max(0, Number(position) + Number(steps)));
+  const eventAt = (index) => EVENTS[(Number(index) || 0) % EVENTS.length];
+  const applyEvent = (position, event, goal = GOAL) => { const item = typeof event === 'number' ? eventAt(event) : event || {delta:0}; const delta = Math.max(-1, Number(item.delta) || 0); return movePlayer(position, delta, goal); };
+  const hasReachedGoal = (position, goal = GOAL) => Number(position) >= goal;
+  const rankPlayers = (players) => [...players].filter((player) => player.finished || hasReachedGoal(player.position)).sort((a,b) => (a.finishOrder ?? 999) - (b.finishOrder ?? 999) || a.index - b.index);
+  const createPlayers = (count) => { const colors = ['#d34b3d','#2d70b4','#e0ae2f','#3d9664']; const shapes = ['circle','triangle','star','square']; return Array.from({length:Math.max(2,Math.min(4,Number(count)||2))}, (_, index) => ({index, color:colors[index], shape:shapes[index], position:0, finished:false, finishOrder:null})); };
+  window.GameLogic = {GOAL, EVENTS, EVENTS_LIST:EVENTS, seededRng, rngFromSeed:seededRng, rollDice, roll:rollDice, dice:rollDice, movePlayer, advance:movePlayer, move:movePlayer, eventAt, getEvent:eventAt, applyEvent, resolveEvent:applyEvent, hasReachedGoal, isGoal:hasReachedGoal, goal:hasReachedGoal, rankPlayers, getRankings:rankPlayers, rank:rankPlayers, createPlayers};
+})();
+</script>
+<script>
+(() => {
+  const L = window.GameLogic;
+  const $ = (id) => document.getElementById(id);
+  const storageKey = 'sugoroku-settings-v1';
+  const readSettings = () => { try { return JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) { return {}; } };
+  const saved = readSettings();
+  const state = {screen:'title', playerCount:2, players:[], turn:0, rolls:0, eventText:'じゅんばんに すすめます', lastDice:0, busy:false, reduced:Boolean(saved.reduceMotion), finishMode:saved.finishMode === 'first' ? 'first' : 'all'};
+  let audioContext = null;
+  const saveSettings = () => { try { localStorage.setItem(storageKey, JSON.stringify({sound:Boolean(saved.sound), reduceMotion:state.reduced, finishMode:state.finishMode})); } catch (_) {} };
+  const tone = () => { if (!saved.sound || !audioContext) return; try { const o=audioContext.createOscillator(), g=audioContext.createGain(); o.frequency.value=420; g.gain.setValueAtTime(.035,audioContext.currentTime); g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.12); o.connect(g).connect(audioContext.destination); o.start(); o.stop(audioContext.currentTime+.12); } catch (_) {} };
+  const setSound = (value) => { saved.sound=Boolean(value); if (saved.sound && !audioContext) { const C=window.AudioContext||window.webkitAudioContext; if(C) { try { audioContext=new C(); audioContext.resume?.(); } catch (_) {} } } saveSettings(); };
+  const svgEl = (name, attrs={}) => { const node=document.createElementNS('http://www.w3.org/2000/svg', name); Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,value)); return node; };
+  const tokenSvg = (player, x, y, scale=1) => { const g=svgEl('g',{class:'token',transform:`translate(${x} ${y}) scale(${scale})`}); if(player.shape==='circle') g.append(svgEl('circle',{cx:0,cy:0,r:17,fill:player.color})); else if(player.shape==='square') g.append(svgEl('rect',{x:-16,y:-16,width:32,height:32,rx:4,fill:player.color})); else if(player.shape==='triangle') g.append(svgEl('polygon',{points:'0,-20 19,15 -19,15',fill:player.color})); else g.append(svgEl('polygon',{points:'0,-21 6,-7 21,-7 9,3 13,19 0,10 -13,19 -9,3 -21,-7 -6,-7',fill:player.color})); return g; };
+  const positions = () => Array.from({length:30},(_,i)=>{ const row=Math.floor(i/6), column=i%6, col=row%2 ? 5-column : column; return {x:85+col*125, y:80+row*108}; });
+  const boardSvg = (players=[], small=false) => { const svg=svgEl('svg',{viewBox:'0 0 800 600',class:'board-svg',role:'img','aria-label':'町と公園と海の30マスの道'}); const bg=svgEl('g'); bg.append(svgEl('rect',{x:0,y:0,width:800,height:600,fill:'#d6f0e4'}),svgEl('rect',{x:0,y:0,width:260,height:160,fill:'#f4c2a8',class:'landmark'}),svgEl('circle',{cx:690,cy:105,r:125,fill:'#8bc7e3',class:'landmark'}),svgEl('circle',{cx:370,cy:300,r:112,fill:'#8fcf92',class:'landmark'}),svgEl('rect',{x:82,y:36,width:52,height:36,rx:7,fill:'#fffdf8',class:'landmark'}),svgEl('rect',{x:604,y:80,width:62,height:35,rx:7,fill:'#fffdf8',class:'landmark'})); svg.append(bg); const p=positions(); const d=p.map((v,i)=>`${i?'L':'M'} ${v.x} ${v.y}`).join(' '); svg.append(svgEl('path',{d,class:'road-edge'}),svgEl('path',{d,class:'road-center'})); p.forEach((v,i)=>{ const c=svgEl('circle',{cx:v.x,cy:v.y,r:32,class:`tile${i===29?' goal':''}`}); c.setAttribute('aria-label',`${i+1}マス`); svg.append(c); const t=svgEl('text',{x:v.x,y:v.y+1,class:'tile-number'}); t.textContent=String(i+1); svg.append(t); }); players.forEach((player)=>{ const at=p[Math.min(29,player.position||0)], same=players.filter((other)=>other.position===player.position).findIndex((other)=>other.index===player.index); svg.append(tokenSvg(player,at.x+(same%2)*22-11,at.y+Math.floor(same/2)*22-11,small?.72:1)); }); return svg; };
+  const miniBoard = () => { const wrap=document.createElement('div'); wrap.className='howto-board'; wrap.append(boardSvg([{index:0,color:'#d34b3d',shape:'circle',position:2}],true)); return wrap; };
+  const dieSvg = (value=1) => { const svg=svgEl('svg',{viewBox:'0 0 100 100','aria-hidden':'true'}); svg.append(svgEl('rect',{x:8,y:8,width:84,height:84,rx:14,fill:'#fffdf8',stroke:'#2b2a28','stroke-width':6})); const spots=[[50,50],[28,28],[72,28],[28,72],[72,72],[28,50],[72,50]]; const map={1:[0],2:[1,4],3:[1,0,4],4:[1,2,3,4],5:[1,2,0,3,4],6:[1,2,5,6,3,4]}; (map[value]||map[1]).forEach((index)=>svg.append(svgEl('circle',{cx:spots[index][0],cy:spots[index][1],r:7,fill:'#2b2a28'}))); return svg; };
+  const setScreen = (screen) => { state.screen=screen; $('titleScreen').hidden=screen!=='title'; $('gameScreen').hidden=screen!=='game'; if(screen==='game') renderGame(); };
+  const currentPlayer = () => state.players[state.turn];
+  const activeNext = () => { if (!state.players.length) return; let n=state.turn; for(let i=0;i<state.players.length;i++){ n=(n+1)%state.players.length; if(!state.players[n].finished){state.turn=n; return;} } };
+  const finishIfNeeded = () => { const all=state.players.every((player)=>player.finished); if((state.finishMode==='first' && state.players.some((player)=>player.finished)) || all) { state.busy=false; showResult(); return true; } return false; };
+  const showResult = () => { const ranking=L.rankPlayers(state.players); const lines=state.players.map((player)=>`${player.index+1}人目は ${player.shape==='circle'?'まる':player.shape==='triangle'?'さんかく':player.shape==='star'?'ほし':'しかく'}で できたね`); Kit.showResult({headline:'みんなで できたね',lines,figure:()=>{const svg=boardSvg(state.players,true); svg.setAttribute('class','result-board-svg'); svg.setAttribute('width','480'); svg.setAttribute('height','360'); svg.style.cssText='display:block;width:480px;height:360px;border:4px solid #2b2a28;border-radius:20px;background:#d6f0e4'; return svg;},scores:ranking.map((player,index)=>({label:`${player.index+1}人目`,value:`${index+1}ばん`,color:player.color,shape:player.shape==='star'?'square':player.shape,winner:index===0})),primary:{label:'もういちど あそぶ',onClick:()=>startGame()},secondary:{label:'さいしょの がめんへ',onClick:()=>setScreen('title')}}); };
+  const renderSeats = (wrap) => { [0,1,2,3].forEach((seat)=>{ if(seat>=state.playerCount) return; const player=state.players[seat]; const node=document.createElement('div'); node.className='kit-seat'; node.dataset.seat=String(seat); node.setAttribute('role','img'); node.setAttribute('aria-label',`${seat+1}人目の席 ${player.shape==='circle'?'まる':player.shape==='triangle'?'さんかく':player.shape==='star'?'ほし':'しかく'}`); node.style.setProperty('--kit-seat-color',player.color); node.innerHTML=`<span class="player-mark ${player.shape}" style="background:${player.color}" aria-hidden="true"></span><span>${seat+1}人目</span>`; wrap.append(node); }); };
+  // 横の席の札は中心で回すので、回したあとの見た目の外側の端が盤の外枠から 8px 内に来るよう、幅と高さから位置を決める
+  const placeSideSeats = (wrap) => { const box=wrap.getBoundingClientRect(); if(!box.width) return; wrap.querySelectorAll('.kit-seat[data-seat="2"], .kit-seat[data-seat="3"]').forEach((node)=>{ const left=node.dataset.seat==='2'; const side=left?'left':'right'; const current=parseFloat(getComputedStyle(node)[side])||0; const r=node.getBoundingClientRect(); const gap=left?(r.left-box.left):(box.right-r.right); node.style.setProperty(side, `${current+(8-gap)}px`, 'important'); }); };
+  const renderGame = () => { const wrap=$('boardWrap'); wrap.replaceChildren(); wrap.append(boardSvg(state.players)); renderSeats(wrap); placeSideSeats(wrap); requestAnimationFrame(()=>placeSideSeats(wrap)); const dice=document.createElement('button'); dice.id='diceButton'; dice.className='dice-button kit-target'; dice.type='button'; dice.disabled=state.busy||!state.players.length||currentPlayer()?.finished; dice.setAttribute('aria-label','さいころを ふる'); dice.append(dieSvg(state.lastDice||1),Object.assign(document.createElement('span'),{className:'dice-label',textContent:'ふる'})); dice.addEventListener('click',rollTurn); const diceDock=document.getElementById('diceDock'); if(diceDock){diceDock.replaceChildren(dice);}else{wrap.append(dice);} const playerList=$('playerList'); playerList.replaceChildren(); state.players.forEach((player,index)=>{ const row=document.createElement('div'); row.className=`player-row${index===state.turn?' current':''}`; row.innerHTML=`<span class="player-mark ${player.shape}" style="background:${player.color}" aria-hidden="true"></span><span>${index+1}人目　${player.position}マス${player.finished?'　ゴール':''}</span>`; playerList.append(row); }); $('diceText').textContent=state.busy?'さいころが ころころ…':`${state.turn+1}人目の ばん`; $('eventNote').textContent=state.eventText; $('passButton').disabled=state.busy; $('finishButton').disabled=state.busy; Kit.setTurn({label:state.busy?'うごいているよ':`${state.turn+1}人目の ばん`,color:currentPlayer()?.color||'#267a55',shape:currentPlayer()?.shape||'circle'}); Kit.setHint(state.busy?'すぐ きまるよ':'まんなかの さいころを おしてね'); };
+  const rollTurn = () => { if(state.busy||!currentPlayer()||currentPlayer().finished)return; state.busy=true; state.rolls++; const player=currentPlayer(); const rng=L.seededRng(`${new URLSearchParams(location.search).get('seed')||'random'}-${state.rolls}-${player.index}`); const value=L.rollDice(rng); state.lastDice=value; player.position=L.movePlayer(player.position,value); const event=L.eventAt(player.position+state.rolls+player.index); player.position=L.applyEvent(player.position,event); if(L.hasReachedGoal(player.position)){player.position=L.GOAL; player.finished=true; player.finishOrder=state.players.filter((item)=>item.finished).length+1;} state.eventText=`${event.text}（${player.position}マス）`; tone(); renderGame(); const delay=state.reduced?0:180; window.setTimeout(()=>{ state.busy=false; if(!finishIfNeeded()){activeNext();renderGame();} },delay); };
+  const passTurn = () => { if(state.busy||!currentPlayer())return; state.eventText=`${state.turn+1}人目は パスしました`; activeNext(); renderGame(); };
+  const endEarly = () => { if(state.busy)return; let order=state.players.filter((player)=>player.finished).length; state.players.forEach((player)=>{if(!player.finished){order+=1;player.finished=true;player.finishOrder=order;}}); showResult(); };
+  const startGame = () => { state.players=L.createPlayers(state.playerCount); state.turn=0; state.rolls=0; state.lastDice=0; state.eventText=''; state.busy=false; setScreen('game'); };
+  const howto = [
+    {title:'① にんずうを えらぶ',text:'2人から4人で にんずうを えらび、あそぶを おすよ。',figure:miniBoard},
+    {title:'② さいころを おす',text:'じゅんばんに まんなかを おして、マスを すすもう。',figure:miniBoard},
+    {title:'③ ゴールまで あそぶ',text:'出来事は いう か さす。パスも できるよ。',figure:miniBoard}
+  ];
+  const applySetting = (key,value) => { if(key==='reduceMotion') state.reduced=Boolean(value); if(key==='finishMode') state.finishMode=value==='first'?'first':'all'; saveSettings(); renderGame(); };
+  const options={title:'わいわい すごろく',onBack:()=>{if(state.screen==='game')setScreen('title');},sound:{initial:Boolean(saved.sound),onChange:setSound},settings:[{group:'あそびかた',key:'finishMode',label:'おわりかた',type:'choice',options:[{value:'all',label:'全員ゴール'},{value:'first',label:'1人目で終わる'}],value:state.finishMode,onChange:(v)=>applySetting('finishMode',v)},{group:'あそびかた',key:'reduceMotion',label:'うごきを へらす',type:'switch',value:state.reduced,onChange:(v)=>applySetting('reduceMotion',v)}],howto};
+  Kit.mount('#kit-root',options);
+  document.querySelectorAll('[data-count]').forEach((button)=>button.addEventListener('click',()=>{state.playerCount=Number(button.dataset.count);document.querySelectorAll('[data-count]').forEach((item)=>item.setAttribute('aria-pressed',String(item===button)));}));
+  $('startButton').addEventListener('click',startGame); $('howButton').addEventListener('click',()=>Kit.openHowto(0)); $('passButton').addEventListener('click',passTurn); $('finishButton').addEventListener('click',endEarly); setScreen('title');
+})();
+</script>
+<script>
+(() => {
+  const board = document.getElementById('boardWrap');
+  const side = document.querySelector('.kit-side');
+  if (!board || !side) return;
+  const dock = document.createElement('div');
+  dock.id = 'diceDock';
+  dock.className = 'dice-dock';
+  dock.setAttribute('aria-label', 'さいころ');
+  side.prepend(dock);
+  const relocateDice = () => {
+    const dice = document.getElementById('diceButton');
+    if (dice && dice.parentElement !== dock) dock.append(dice);
+    const label = dice?.querySelector('.dice-label');
+    if (label) label.textContent = String.fromCodePoint(0x3075, 0x308b);
+    if (label) label.textContent = 'ふる';
+    const hint = document.querySelector('.kit-hint');
+    if (hint) hint.textContent = String.fromCodePoint(0x3055, 0x3044, 0x3053, 0x308d, 0x3092, 0x304a, 0x3057, 0x3066, 0x306d);
+    if (hint) hint.textContent = 'さいころを おしてね';
+  };
+  new MutationObserver(relocateDice).observe(board, {childList: true});
+  relocateDice();
+  const fixJapaneseLabels = () => {
+    const diceLabel = document.querySelector('.dice-label');
+    const hint = document.querySelector('.kit-hint');
+    if (diceLabel) diceLabel.textContent = String.fromCodePoint(0x3075, 0x308b);
+    if (hint) hint.textContent = String.fromCodePoint(0x3055, 0x3044, 0x3053, 0x308d, 0x3092, 0x304a, 0x3057, 0x3066, 0x306d);
+  };
+  new MutationObserver(() => setTimeout(fixJapaneseLabels, 0)).observe(board, {childList: true});
+  fixJapaneseLabels();
+})();
+</script>
+</body>
+</html>
