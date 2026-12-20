@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="しょうぎの王の駒">
+  <rect width="400" height="400" fill="#D9773B"/>
+  <path d="M108 112 200 76l92 36 26 204H82z" fill="#E9D3A6" stroke="#2B2A28" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M108 112h184" fill="none" stroke="#805632" stroke-width="10"/>
+  <text x="200" y="270" text-anchor="middle" font-family="serif" font-size="150" font-weight="700" fill="#2B2A28">王</text>
+</svg>

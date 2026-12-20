@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="チェッカーの王冠つき駒">
+  <rect width="400" height="400" rx="32" fill="#C2463F"/>
+  <g stroke="#3D2B27" stroke-width="12" stroke-linejoin="round">
+    <ellipse cx="202" cy="276" rx="118" ry="48" fill="#2B2A28"/>
+    <ellipse cx="202" cy="245" rx="118" ry="48" fill="#D9A660"/>
+    <path d="M112 214v-94l43 46 47-91 47 91 43-46v94z" fill="#F6D878"/>
+    <path d="M112 214h180c-4 30-40 52-90 52s-86-22-90-52z" fill="#D9A660"/>
+    <circle cx="155" cy="119" r="9" fill="#F6D878"/>
+    <circle cx="202" cy="28" r="9" fill="#F6D878"/>
+    <circle cx="249" cy="119" r="9" fill="#F6D878"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="歩のこまと小さな盤">
+  <rect width="400" height="400" fill="#E3B23C"/>
+  <g transform="translate(65 185) rotate(-8)">
+    <rect x="0" y="0" width="270" height="150" rx="18" fill="#d8ae6d" stroke="#5a351d" stroke-width="12"/>
+    <path d="M54 0v150M108 0v150M162 0v150M216 0v150M0 50h270M0 100h270" stroke="#84542a" stroke-width="8"/>
+  </g>
+  <path d="M128 92 276 92 300 126 278 292 126 292 100 126Z" fill="#f7e1ad" stroke="#4c2d18" stroke-width="12" stroke-linejoin="round"/>
+  <text x="200" y="236" text-anchor="middle" font-family="serif" font-size="132" font-weight="900" fill="#2f241b">歩</text>
+</svg>

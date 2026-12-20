@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="ふたつの こまが ひとつを はさむ え">
+  <rect width="400" height="400" fill="#6E9F3A"/>
+  <path d="M56 258 C112 236 288 236 344 258 L326 332 C250 356 150 356 74 332 Z" fill="#507728" stroke="#263b1e" stroke-width="10"/>
+  <path d="M68 244 C117 223 283 223 332 244 L317 314 C245 336 155 336 83 314 Z" fill="#e9c58f" stroke="#3b2d20" stroke-width="11"/>
+  <g stroke="#3b2d20" stroke-width="11" stroke-linejoin="round">
+    <path d="M94 104 L166 104 L180 130 L166 268 L94 268 L80 130 Z" fill="#efd2a2"/>
+    <path d="M167 82 L233 82 L246 109 L234 255 L166 255 L154 109 Z" fill="#dba879"/>
+    <path d="M234 104 L306 104 L320 130 L306 268 L234 268 L220 130 Z" fill="#efd2a2"/>
+  </g>
+  <path d="M108 122 L151 122" stroke="#fff4d8" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+  <path d="M181 101 L217 101" stroke="#f7d5ad" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+  <path d="M248 122 L291 122" stroke="#fff4d8" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+</svg>

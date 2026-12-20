@@ -1,0 +1,9 @@
+{
+  "name": "かおと ばめん",
+  "short_name": "かおと ばめん",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F1E7",
+  "theme_color": "#E07A6A",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="ごもくならべ">
+  <rect width="400" height="400" fill="#2F5D8A"/>
+  <rect x="62" y="62" width="276" height="276" rx="18" fill="#E5D6B5" stroke="#F6F1E7" stroke-width="10"/>
+  <g stroke="#715C42" stroke-width="7" stroke-linecap="round" opacity=".9"><path d="M112 68v264M162 68v264M212 68v264M262 68v264M312 68v264M68 112h264M68 162h264M68 212h264M68 262h264M68 312h264"/></g>
+  <g stroke="#2B2A28" stroke-width="7"><circle cx="112" cy="112" r="28" fill="#2B2A28"/><circle cx="162" cy="162" r="28" fill="#FFFDF8"/><circle cx="212" cy="212" r="28" fill="#2B2A28"/><circle cx="262" cy="262" r="28" fill="#FFFDF8"/><circle cx="312" cy="312" r="28" fill="#2B2A28"/></g>
+  <path d="M84 84L340 340" stroke="#C2463F" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+</svg>

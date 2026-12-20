@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="じんとり">
+  <rect width="400" height="400" fill="#D98A9A"/>
+  <rect x="72" y="72" width="256" height="256" rx="22" fill="#EFDCE2" stroke="#4A2834" stroke-width="14"/>
+  <path d="M136 72V328M200 72V328M264 72V328M72 136H328M72 200H328M72 264H328" fill="none" stroke="#60404B" stroke-width="10"/>
+  <path d="M136 136H200V200H136ZM200 200H264V264H200Z" fill="#3D7A5C" stroke="#244F3B" stroke-width="10"/>
+  <circle cx="136" cy="136" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="200" cy="136" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="264" cy="136" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="136" cy="200" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="200" cy="200" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="264" cy="200" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="136" cy="264" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="200" cy="264" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="264" cy="264" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="136" cy="328" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="200" cy="328" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+  <circle cx="264" cy="328" r="15" fill="#49333A" stroke="#F9EEF0" stroke-width="5"/>
+</svg>

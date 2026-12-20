@@ -1,0 +1,10 @@
+{
+  "name": "マンカラ",
+  "short_name": "マンカラ",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F1E7",
+  "theme_color": "#8A5A34",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

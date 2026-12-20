@@ -1,0 +1,10 @@
+{
+  "name": "よていの カード",
+  "short_name": "よていの カード",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#E39B4A",
+  "theme_color": "#E39B4A",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

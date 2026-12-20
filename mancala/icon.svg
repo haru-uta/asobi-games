@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="種の入ったくぼみがふたつあるマンカラ">
+  <rect width="400" height="400" fill="#8A5A34"/>
+  <path d="M46 85h308v230H46z" fill="#A96C3B" stroke="#38251B" stroke-width="12"/>
+  <ellipse cx="112" cy="200" rx="55" ry="98" fill="#C88950" stroke="#38251B" stroke-width="12"/>
+  <ellipse cx="288" cy="200" rx="55" ry="98" fill="#C88950" stroke="#38251B" stroke-width="12"/>
+  <ellipse cx="112" cy="200" rx="40" ry="75" fill="#8A5A34" stroke="#70462A" stroke-width="6"/>
+  <ellipse cx="288" cy="200" rx="40" ry="75" fill="#8A5A34" stroke="#70462A" stroke-width="6"/>
+  <g stroke="#2B2A28" stroke-width="5">
+    <circle cx="92" cy="166" r="13" fill="#D9773B"/><circle cx="125" cy="184" r="13" fill="#2F5D8A"/><circle cx="99" cy="218" r="13" fill="#E3B23C"/><circle cx="127" cy="244" r="13" fill="#C2463F"/>
+    <circle cx="270" cy="172" r="13" fill="#E3B23C"/><circle cx="304" cy="188" r="13" fill="#D9773B"/><circle cx="278" cy="218" r="13" fill="#2F5D8A"/><circle cx="306" cy="244" r="13" fill="#C2463F"/>
+  </g>
+</svg>

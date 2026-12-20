@@ -1,0 +1,9 @@
+{
+  "name": "ミニしょうぎ",
+  "short_name": "ミニしょうぎ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1e7d5",
+  "theme_color": "#e3b23c",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml"}]
+}
