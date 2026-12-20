@@ -568,7 +568,7 @@
 #kit-root .kit-seat { border-radius: 16px; box-shadow: var(--kit-shadow-card); }
 
 @keyframes kit-modal-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes kit-turn-in { 0% { transform: scale(.97); } 60% { transform: scale(1.02); } 100% { transform: none; } }
+@keyframes kit-turn-in { 0% { transform: scale(.94); opacity: .55; } 100% { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   #kit-root .kit-modal, #kit-root .kit-turn.kit-turn-changed { animation: none; }
   #kit-root button { transition: none; }
@@ -740,6 +740,11 @@
   #kit-root .kit-result-lines { font-size: 20px; }
   #kit-root .kit-score-label { font-size: 20px; }
   #kit-root .kit-title-copy button { font-size: 22px; }
+}
+
+/* 12/20 スマホの音のマーク: 縮めても中の波が枠からはみ出さないよう、枠は元の32pxのまま縮め、余白で詰める */
+@media (max-width: 599px) {
+  #kit-root .kit-speaker { width: 32px; flex: 0 0 32px; transform: scale(.72); transform-origin: left center; margin: -2px -9px -3px 0; }
 }
 
 </style>
