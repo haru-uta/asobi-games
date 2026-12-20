@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="リバーシ">
-  <rect width="64" height="64" rx="14" fill="#F6F1E7"/>
-  <rect x="8" y="8" width="48" height="48" fill="#285C44" stroke="#214c39" stroke-width="2"/>
-  <path d="M24 8v48M40 8v48M8 24h48M8 40h48" stroke="#F6F1E7" stroke-opacity=".3"/>
-  <circle cx="24" cy="24" r="8" fill="#2B2A28" stroke="#55514d" stroke-width="1.5"/>
-  <circle cx="40" cy="24" r="8" fill="#F3EBDD" stroke="#d8cfbc" stroke-width="1.5"/>
-  <circle cx="24" cy="40" r="8" fill="#F3EBDD" stroke="#d8cfbc" stroke-width="1.5"/>
-  <circle cx="40" cy="40" r="8" fill="#2B2A28" stroke="#55514d" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="リバーシ">
+  <rect width="400" height="400" rx="88" fill="#8E3B46"/>
+  <ellipse cx="200" cy="300" rx="150" ry="30" fill="#5e2129" opacity=".55"/>
+  <circle cx="160" cy="190" r="100" fill="#2B2A28" stroke="#1a1917" stroke-width="10"/>
+  <path d="M100 150a80 80 0 0 1 70-50" fill="none" stroke="#5a5652" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="250" cy="220" r="100" fill="#F6F1E7" stroke="#2B2A28" stroke-width="10"/>
+  <path d="M195 180a70 70 0 0 1 60-45" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
 </svg>

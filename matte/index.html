@@ -1515,7 +1515,7 @@
     function setScreen(next) { screen = next; $('homeScreen').hidden = next !== 'home'; $('gameScreen').hidden = next !== 'game'; if (next !== 'game') { clearTimeout(roundTimer); roundTimer = null; } }
     function setSound(value) { settings.sound = Boolean(value); if (settings.sound) { try { audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)(); audioContext.resume?.(); tone('go'); } catch (_) {} } save(STORE, settings); }
     function updateProgress() { const total = sequence.length; $('progress').innerHTML = `<span class="matte-progress-dots">${sequence.map((_, i) => `<span class="matte-progress-dot ${i < current ? 'done' : ''} ${i === current ? 'current' : ''}" aria-hidden="true"></span>`).join('')}</span><span>${Math.min(current + 1, total)} / ${total}</span>`; $('progress').setAttribute('aria-label', `${Math.min(current + 1, total)} / ${total}`); }
-    function updateStatus(hint) { Kit.setTurn({label: paused ? 'ひとやすみ中' : 'いま あそんでいるよ', color:'#2f6b4f', shape:'circle'}); Kit.setHint(hint); }
+    function updateStatus(hint) { Kit.setTurn({label: paused ? 'ひとやすみ ちゅう' : 'いま あそんでいるよ', color:'#2f6b4f', shape:'circle'}); Kit.setHint(hint); }
     function renderWaiting() { $('animalFigure').innerHTML = waitingSvg(); $('cue').innerHTML = '<span class="matte-cue-dot wait"></span><span>つぎを まっているよ</span>'; $('actionButton').textContent = 'まっているよ'; $('actionButton').disabled = true; updateStatus('つぎの どうぶつを まってね。'); }
     function currentItem() { return sequence[current]; }
     function renderRound() { clearTimeout(roundTimer); const item = currentItem(); if (!item) return finish(); updateProgress(); const red = item.cue === 'red'; $('animalFigure').innerHTML = animalSvg(item.animal, item.hasPillow, red && !item.hasPillow, item.hasPillow); $('cue').innerHTML = `<span class="matte-cue-dot ${red ? 'red' : ''}"></span><span>${red ? 'あかい ぼうしなら おしてね' : 'みどりなら おしてね'}</span>`; $('actionButton').textContent = red ? 'あかい ぼうしなら おす' : 'みどりなら おす'; $('actionButton').setAttribute('aria-label', red ? 'あかい ぼうしの どうぶつを とおす' : 'みどりの どうぶつを とおす'); $('actionButton').disabled = false; $('feedback').textContent = ''; updateStatus(item.hasPillow ? 'ねていたら おさずに みおくろう。' : (red ? 'あかい ぼうしなら おそう。' : 'みどりなら おそう。')); if (item.hasPillow) roundTimer = setTimeout(() => resolveRound('wait', true), item.waitMs); if (settings.speech) speak(item.hasPillow ? 'ねている どうぶつは みおくろう' : 'みどりなら おしてね'); }
@@ -1537,7 +1537,7 @@
     $('instruction')?.remove();
     document.addEventListener('click', (event) => { if (event.target.closest?.('.kit-settings-btn')) window.setTimeout(decorateSettings, 0); });
     $('startButton').addEventListener('click', startGame); $('howtoButton').addEventListener('click', () => Kit.openHowto(0)); $('actionButton').addEventListener('click', () => { if (active) resolveRound('press', false); }); $('endButton').addEventListener('click', finish);
-    $('pauseButton').addEventListener('click', () => { if (paused) { paused = false; active = true; $('pauseButton').textContent = 'やすむ'; renderRound(); } else { paused = true; active = false; clearTimeout(roundTimer); $('pauseButton').textContent = 'つづける'; updateStatus('ひとやすみ中。つづけるときは おしてね。'); } });
+    $('pauseButton').addEventListener('click', () => { if (paused) { paused = false; active = true; $('pauseButton').textContent = 'やすむ'; renderRound(); } else { paused = true; active = false; clearTimeout(roundTimer); $('pauseButton').textContent = 'つづける'; updateStatus('ひとやすみ ちゅう。つづけるときは おしてね。'); } });
     renderArt(); setScreen('home');
   })();
   </script>

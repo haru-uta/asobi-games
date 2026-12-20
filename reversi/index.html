@@ -1975,7 +1975,7 @@
       if (state.busy && state.mode === 'computer' && state.turn === L.WHITE) return 'コンピューターが かんがえています';
       if (state.mode === 'computer' && state.turn === L.WHITE) return 'コンピューターが おくよ';
       if (state.notice && !state.notice.endsWith('の ばん') && state.notice.length <= 18) return state.notice;
-      return state.settings.hints ? 'きいろい わに おいてね' : 'おける ところを えらんでね';
+      return state.settings.hints ? 'きいろい わの ところに おいてね' : 'おける ところを えらんでね';
     };
     const snapshot = () => ({board: state.board.slice(), turn: state.turn, lastMove: state.lastMove, over: state.over, notice: state.notice});
     const restore = (item) => { state.board = item.board.slice(); state.turn = item.turn; state.lastMove = item.lastMove; state.over = item.over; state.notice = item.notice || ''; state.legal = L.getLegalMoves(state.board, state.turn, state.size); render(); };
@@ -2103,8 +2103,8 @@
       const winner = counts.black > counts.white ? L.BLACK : counts.white > counts.black ? L.WHITE : null;
       const finalBoard = state.board.slice();
       Kit.showResult({
-        headline: winner ? '\u3055\u3044\u3054\u307e\u3067 \u3067\u304d\u305f\u306d' : '\u3072\u304d\u308f\u3051',
-        lines: winner ? [`${playerName(winner)}\u306e \u304b\u3061`] : [],
+        headline: winner ? `${playerName(winner)}の かち` : 'ひきわけ',
+        lines: ['さいごまで できたね。'],
         figure: () => resultFigure(finalBoard, state.size),
         scores: [
           {label:playerName(L.BLACK), value:counts.black, color:'#2b2a28', shape:'circle', winner:winner === L.BLACK},
