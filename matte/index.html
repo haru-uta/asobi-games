@@ -827,6 +827,33 @@
   #kit-root .kit-speaker { width: 32px; flex: 0 0 32px; transform: scale(.72); transform-origin: left center; margin: -2px -9px -3px 0; }
 }
 
+/* ===== 12/20 部品集 2.3: 採点の共通の指摘への直し ===== */
+/* 1. 補助の字を少し濃く */
+#kit-root { --kit-muted: #3f3a33; }
+/* 2. 選んでいる物は ● でなくチェックの印（色だけに頼らない） */
+#kit-root .kit-setting-options button[aria-pressed="true"]::before {
+  width: 9px; height: 17px; border-radius: 0; background: transparent;
+  border-right: 4px solid currentColor; border-bottom: 4px solid currentColor;
+  transform: translateY(-62%) rotate(45deg); left: 13px;
+}
+/* 3. 設定の小窓の「したにも あるよ」を目立たせ、下の端をぼかして続きがあると分かるように */
+#kit-root .kit-modal-foot .kit-scroll-cue {
+  min-height: 64px; padding: 6px 16px; border: 2px solid var(--kit-green); border-radius: 999px;
+  background: #e3efe6; color: var(--kit-green-deep); font-size: 18px;
+}
+#kit-root .kit-settings-modal.kit-has-more .kit-modal-body {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), rgba(0, 0, 0, .25) 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), rgba(0, 0, 0, .25) 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #kit-root .kit-modal-foot .kit-scroll-cue { animation: kit-cue-nudge 1.6s ease-in-out 3; }
+  @keyframes kit-cue-nudge { 0%, 100% { transform: none; } 50% { transform: translateY(3px); } }
+}
+/* 4. スマホの上の帯: 題名は1行のまま、字間を詰めて切れにくくする */
+@media (max-width: 599px) {
+  #kit-root .kit-title { letter-spacing: 0; }
+}
+
 </style>
 <script id="kit" data-kit-version="2.2.0">
 /* kit 2.2.0 */
