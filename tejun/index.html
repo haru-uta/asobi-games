@@ -30,7 +30,9 @@
   --kit-radius-button: 14px;
   --kit-radius-card: 20px;
   --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
-  --kit-header-height: 72px;
+  /* 上の帯＝ボタン64px＋上下8pxずつ＋端の切り欠き。帯からボタンがはみ出して盤にかぶらないように */
+  --kit-safe-top: env(safe-area-inset-top, 0px);
+  --kit-header-height: calc(80px + var(--kit-safe-top));
   --kit-side-width: 320px;
   --kit-side-font-size: 20px;
   --kit-score-number-size: 40px;
@@ -93,7 +95,7 @@
   gap: 16px;
   height: var(--kit-header-height);
   min-height: 0;
-  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  padding: calc(8px + var(--kit-safe-top)) max(32px, env(safe-area-inset-right)) 8px max(32px, env(safe-area-inset-left));
   border-bottom: var(--kit-border-width) solid var(--kit-line);
   background: var(--kit-paper);
 }
@@ -286,8 +288,8 @@
 #kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
 
 @media (max-width: 900px) {
-  #kit-root { --kit-header-height: 64px; }
-  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root { --kit-header-height: calc(80px + var(--kit-safe-top)); }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
   #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
   #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
@@ -309,18 +311,18 @@
 }
 
 @media (max-width: 599px) {
-  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: max(4px, env(safe-area-inset-right)); padding-left: max(4px, env(safe-area-inset-left)); }
   #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
   #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
   #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-back-icon { font-size: 28px; }
-  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 13px; font-weight: 700; }
   #kit-root .kit-header-actions { gap: 4px; }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-sound-label { display: none; }
   #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
   #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
-  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 12px; letter-spacing: -.06em; font-weight: 700; line-height: 1.1; }
   #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #kit-root .kit-side { gap: 6px; }
   #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
@@ -607,7 +609,7 @@
 @media (max-width: 599px) {
   #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
   #kit-root .kit-score-card { min-height: 104px; }
-  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-sound-text { font-size: 12px; letter-spacing: -.06em; font-weight: 700; }
   #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
 }
 /* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
@@ -1694,6 +1696,69 @@
     if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
   }
 
+  // 盤を、遊ぶ画面の残りの場所に収める（上の帯や番・点数の欄に盤がかぶらないように）。
+  // 縦横の比が決まっている盤の枠（.kit-board-frame か data-kit-fit）だけに効かせる。
+  function boardFitAll() {
+    const visible = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const px = (v) => parseFloat(v) || 0;
+    document.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen').forEach((shell) => {
+      if (!visible(shell)) return;
+      shell.querySelectorAll('.kit-board-frame, [data-kit-fit]').forEach((frame) => {
+        if (frame.closest('.kit-modal, .kit-howto, .kit-result') || frame.hasAttribute('data-kit-nofit')) return;
+        const cs0 = getComputedStyle(frame);
+        if (cs0.aspectRatio === 'auto' && !frame.hasAttribute('data-kit-fit')) return;
+        let main = frame; while (main.parentElement && main.parentElement !== shell) main = main.parentElement;
+        if (main.parentElement !== shell) return;
+        frame.style.removeProperty('width'); frame.style.removeProperty('max-width'); frame.style.removeProperty('height');
+        const fr = frame.getBoundingClientRect(); if (!fr.width || !fr.height) return;
+        const ratio = fr.height / fr.width;
+        const scs = getComputedStyle(shell); const sr = shell.getBoundingClientRect();
+        const rowGap = px(scs.rowGap); const colGap = px(scs.columnGap);
+        const mr = main.getBoundingClientRect(); const mcs = getComputedStyle(main);
+        let availH = sr.height - px(scs.paddingTop) - px(scs.paddingBottom) - px(scs.borderTopWidth) - px(scs.borderBottomWidth);
+        let availW = mr.width - px(mcs.paddingLeft) - px(mcs.paddingRight);
+        // 同じ列に積まれた欄の高さを引く
+        [...shell.children].forEach((c) => {
+          if (c === main || !visible(c) || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed') return;
+          const r = c.getBoundingClientRect();
+          const overlapX = Math.min(r.right, mr.right) - Math.max(r.left, mr.left);
+          if (overlapX > 8) availH -= r.height + rowGap;
+        });
+        availH -= px(mcs.paddingTop) + px(mcs.paddingBottom);
+        // 遊ぶ所の中で盤の上下に積まれた物（持ち駒など）の高さを引く
+        if (main !== frame) {
+          let top = Infinity, bottom = -Infinity;
+          [...main.children].forEach((c) => { if (!visible(c) || ['absolute', 'fixed'].includes(getComputedStyle(c).position)) return; const r = c.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+          if (bottom > top) availH -= Math.max(0, (bottom - top) - fr.height);
+        }
+        const fitW = Math.floor(Math.min(fr.width, availW, availH / ratio));
+        if (fitW > 120 && fitW < fr.width - 1) {
+          frame.style.setProperty('width', fitW + 'px', 'important');
+          frame.style.setProperty('max-width', '100%', 'important');
+          if (cs0.aspectRatio !== 'auto') frame.style.setProperty('height', 'auto', 'important');
+          frame.dataset.kitFitted = String(fitW);
+        } else {
+          delete frame.dataset.kitFitted;
+        }
+      });
+    });
+  }
+  let boardFitQueued = false;
+  function queueBoardFit() {
+    if (boardFitQueued) return; boardFitQueued = true;
+    requestAnimationFrame(() => { boardFitQueued = false; boardFitAll(); requestAnimationFrame(boardFitAll); });
+  }
+  function watchBoardFit(root) {
+    window.addEventListener('resize', queueBoardFit);
+    window.addEventListener('orientationchange', queueBoardFit);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queueBoardFit);
+      root.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen, .kit-side').forEach((n) => ro.observe(n));
+    }
+    if (window.MutationObserver) new MutationObserver(queueBoardFit).observe(root, {attributes: true, attributeFilter: ['hidden', 'class'], subtree: true});
+    queueBoardFit();
+  }
+
   function mount(root, options) {
     if (current) current.destroy();
     const node = asElement(root);
@@ -1724,6 +1789,7 @@
     };
     current = state;
     makeHeader(state);
+    watchBoardFit(node);
     return window.Kit;
   }
 
@@ -1775,6 +1841,8 @@ html, body { margin: 0; padding: 0; }
 #kit-root .tejun-slot[role="button"]:focus-visible, #kit-root .tejun-card[role="button"]:focus-visible { outline: var(--kit-focus-width) solid var(--kit-focus-ring); outline-offset: 3px; }
 #kit-root .tejun-slot { flex-direction: column; border-style: dashed; }
 #kit-root .tejun-slot.filled { border-style: solid; background: #fffdf8; }
+#kit-root .tejun-slot.tejun-adult-work { border-style: dashed; background: var(--kit-paper); cursor: default; }
+#kit-root .tejun-adult-badge { position: absolute; z-index: 1; top: 6px; left: 8px; padding: 1px 7px; border-radius: 999px; color: var(--kit-paper); background: var(--kit-green); font-size: 16px; font-weight: 800; line-height: 1.35; }
 #kit-root .tejun-slot.next { border-color: var(--kit-green); box-shadow: 0 0 0 4px rgba(47,107,79,.2), 0 2px 0 rgba(60,40,20,.14); }
 #kit-root .tejun-slot.next::after { content: "つぎ"; position: absolute; top: 4px; right: 6px; color: var(--kit-green); font-size: 16px; font-weight: 800; }
 #kit-root .tejun-card { flex-direction: column; cursor: pointer; }
@@ -1984,6 +2052,27 @@ html, body { margin: 0; padding: 0; }
     radial-gradient(120% 120% at 70% 20%, rgba(255, 255, 255, .10) 0%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .18) 100%),
     #375a7f !important; }
 </style>
+<style id="fit-1221">
+#kit-root #playScreen .kit-game-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: start; }
+#kit-root #playScreen .tejun-board-frame { max-height: none !important; }
+</style>
+<style id="fit-1221b">
+/* 12/21 スマホで始めの札とボタンが右にはみ出していた：列を画面の幅に収める */
+@media (max-width: 899px) {
+  #kit-root .tejun-preview { grid-template-columns: minmax(0, 1fr) !important; }
+  #kit-root .tejun-preview-card { min-width: 0; max-width: 100%; }
+  #kit-root .tejun-preview-card { grid-template-columns: minmax(0, 1fr); }
+  #kit-root .tejun-preview-step { min-width: 0; padding: 8px 4px; }
+  #kit-root .tejun-preview-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  #kit-root .tejun-preview-actions > button { min-width: 0 !important; width: 100%; }
+}
+@media (max-width: 599px) {
+  /* スマホ：3つの札を縦に並べ、言葉を途中で折らない */
+  #kit-root .tejun-preview-steps { grid-template-columns: minmax(0, 1fr) !important; gap: 8px; }
+  #kit-root .tejun-preview-step { display: flex !important; min-height: 56px !important; align-items: center; justify-content: flex-start; gap: 12px; padding: 8px 14px !important; text-align: left; }
+  #kit-root .tejun-preview-step strong { font-size: 18px !important; white-space: nowrap; }
+}
+</style>
 </head>
 <body>
 <div id="kit-root">
@@ -2013,7 +2102,7 @@ html, body { margin: 0; padding: 0; }
     {id:'change',name:'きがえ',steps:['ふくを えらぶ','いまの ふくを ぬぐ','シャツを きる','ズボンを はく','ぬいだ ふくを かごへ'],art:['shirt','shirt','shirt','pants','basket'],groups:[]},
     {id:'shoes',name:'くつを はく',steps:['くつを だす','すわる','ひだりの くつを はく','みぎの くつを はく','くつを そろえる'],art:['shoes','sit','shoe','shoe','pair'],groups:[]},
     {id:'bath',name:'おふろ',steps:['ふくを ぬぐ','からだを あらう','あたまを あらう','シャワーで ながす','からだを ふく'],art:['clothes','body','hair','shower','towel'],groups:[]},
-    {id:'noodle',name:'カップめんを つくる',steps:['カップを だす','ふくろを あける','おとなに おゆを いれてもらう','ふたを する','すこし まつ','ふたを あける'],art:['cup','packet','adult','lid','clock','cup'],groups:[[2,3]]},
+    {id:'noodle',name:'カップめんを つくる',steps:['カップを だす','ふくろを あける','おゆは おとなが いれる','ふたを する','すこし まつ','ふたを あける'],art:['cup','packet','adult','lid','clock','cup'],groups:[],adultSlots:[2]},
     {id:'laundry',name:'せんたくものを たたむ',steps:['せんたくものを だす','ひろげる','たたむ','かごに いれる'],art:['basket','shirt','fold','basket'],groups:[]},
     {id:'shopping',name:'かいもの',steps:['かいものぶくろを もつ','かうものを みる','かごに いれる','おとなに おかねを わたす','ぶくろを もつ'],art:['bag','list','basket','coin','bag'],groups:[]},
     {id:'morning',name:'あさの じゅんび',steps:['おきる','かおを あらう','ふくを きる','あさごはんを たべる','かばんを もつ','いってきます'],art:['bed','face','shirt','meal','bag','wave'],groups:[]},
@@ -2028,7 +2117,7 @@ html, body { margin: 0; padding: 0; }
   function validateOrder(order,expected,groups=[]){if(!Array.isArray(order)||order.length!==expected.length)return false;const used=new Set();for(let i=0;i<order.length;i++){const value=order[i];if(!Number.isInteger(value)||value<0||value>=expected.length||used.has(value))return false;used.add(value);if(value!==expected[i]){let ok=false;for(const group of groups){if(group.includes(i)&&group.includes(value)&&group.includes(expected[i])){ok=true;break;}}if(!ok)return false;}}return true;}
   function isPlacementValid(order,expected,slot,card,groups=[]){if(slot<0||slot>=expected.length||card<0||card>=expected.length)return false;if(order[slot]!==null)return false;const next=order.findIndex((x)=>x===null);if(slot!==next)return false;const candidate=order.slice();candidate[slot]=card;const prefix=candidate.slice(0,slot+1);for(let i=0;i<prefix.length;i++){if(prefix[i]===null)continue;if(prefix[i]!==expected[i]&&!sameGroup(i,prefix[i],groups))return false;}return card===expected[slot]||sameGroup(slot,card,groups);}
   function firstMissing(order){return order.findIndex((x)=>x===null);}
-  function createRound(routine,rng=Math.random,difficulty=1){const n=routine.steps.length;const keep=Math.min(n-1,Math.max(0,difficulty===0?2:difficulty===2?0:1));const placed=Array(n).fill(null);placed[0]=0;placed[n-1]=n-1;const available=[];for(let i=1;i<n-1;i++)available.push(i);if(keep===2&&n>4){placed[1]=1;available.splice(0,1);}return {placed,available:shuffle(available,rng),expected:Array.from({length:n},(_,i)=>i)};}
+  function createRound(routine,rng=Math.random,difficulty=1){const n=routine.steps.length;const keep=Math.min(n-1,Math.max(0,difficulty===0?2:difficulty===2?0:1));const placed=Array(n).fill(null);const fixedSlots=new Set([0,n-1,...(Array.isArray(routine.adultSlots)?routine.adultSlots:[])]);fixedSlots.forEach((slot)=>{if(Number.isInteger(slot)&&slot>=0&&slot<n)placed[slot]=slot;});const available=[];for(let i=1;i<n-1;i++){if(!fixedSlots.has(i))available.push(i);}if(keep===2&&available.length){const first=available.shift();placed[first]=first;}return {placed,available:shuffle(available,rng),expected:Array.from({length:n},(_,i)=>i)};}
   function hintFor(mistakes,next,available){if(mistakes<=0)return {kind:'none',indexes:[]};if(mistakes===1)return {kind:'near',indexes:available.filter((x)=>Math.abs(x-next)<=1)};if(mistakes===2)return {kind:'answer',indexes:[next]};return {kind:'together',indexes:[next]};}
   function advanceDifficulty(level,streak,difficult){let next=Math.max(0,Math.min(2,level));let run=streak;if(difficult){next=Math.max(0,next-1);run=0;}else{run+=1;if(run>=2){next=Math.min(2,next+1);run=0;}}return {level:next,streak:run};}
   function routineById(id){return routines.find((r)=>r.id===id)||routines[0];}
@@ -2081,7 +2170,7 @@ html, body { margin: 0; padding: 0; }
     {title:'② わくを おす',text:'カードを えらび、わくを おすよ。',figure:()=>makeHowtoFigure(1)},
     {title:'③ ぜんぶ ならべたら できあがり',text:'ぜんぶ ならべたら、できあがり。',figure:()=>makeHowtoFigure(2)}
   ];}
-  const adultText='このアプリは、診断・評価・治療・効果をはかる ためのものでは ありません。子どもが あそび方を えらび、おとなが その日の ようすを 見る ための 手助けです。正しいか どうかや 力の 段階は、子どもには 見せません。いつでも 休んだり 終わったり できます。ねらい：毎日の 手順を、カードを ならべながら あそびの中で 体験する。こつ：最初と最後を 一緒に見て、「つぎは どれかな」と 短く 声をかけます。違っていても、手がかりを 見ながら やり直せます。医療の判断・診断に 使うものでは ありません。';
+  const adultText='このアプリは、診断・評価・治療・効果をはかる ためのものでは ありません。子どもが あそび方を えらび、おとなが その日の ようすを 見る ための 手助けです。正しいか どうかや 力の 段階は、子どもには 見せません。いつでも 休んだり 終わったり できます。お湯・火・刃物の手順は、必ず大人が行う前提で練習してください。ねらい：毎日の 手順を、カードを ならべながら あそびの中で 体験する。こつ：最初と最後を 一緒に見て、「つぎは どれかな」と 短く 声をかけます。違っていても、手がかりを 見ながら やり直せます。医療の判断・診断に 使うものでは ありません。';
   function settingsList(){return[
     {group:'おと',key:'sound',label:'おとを ならす',type:'switch',value:state.settings.sound,onChange:value=>{state.settings.sound=Boolean(value);saveSettings();}},
     {group:'みため',key:'speech',label:'ことばを よみあげる',type:'switch',value:Boolean(state.settings.speech),onChange:value=>{state.settings.speech=Boolean(value);saveSettings();}},
@@ -2094,11 +2183,12 @@ html, body { margin: 0; padding: 0; }
   function labelLines(label){const words=String(label).trim().split(/\s+/);if(words.length<2)return [String(label)];const split=Math.max(1,words.length-1);return [words.slice(0,split).join(' '),words.slice(split).join(' ')];}
   function appendLabel(node,label){const wrap=document.createElement('span');wrap.className='tejun-label';labelLines(label).forEach((line)=>{const text=document.createElement('span');text.className='tejun-label-line';text.textContent=line;wrap.append(text);});node.append(wrap);}
   function interactiveTile(className,index,action){const node=document.createElement('div');node.className=className;node.dataset[className==='tejun-card'?'cardIndex':'slotIndex']=index;node.setAttribute('role','button');node.tabIndex=0;node.addEventListener('click',action);node.addEventListener('keydown',(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();action();}});return node;}
-  function renderRound(){const r=state.routine,round=state.round;$('#routineName').textContent=r.name;$('#remainingCount').textContent=`${state.total-state.roundIndex}かい`;const slots=$('#slots');slots.replaceChildren();round.placed.forEach((value,index)=>{const b=interactiveTile('tejun-slot',index,()=>place(index));b.classList.toggle('filled',value!==null);b.classList.toggle('next',value===null&&index===G.firstMissing(round.placed));b.setAttribute('aria-label',`${index+1}ばんめの わく`);if(value!==null){b.append(svgElement(r.art[value]));appendLabel(b,r.steps[value]);}else{const t=document.createElement('span');t.className='tejun-slot-number';t.textContent=`${index+1}ばんめ`;b.append(t);const p=document.createElement('span');p.className='tejun-label-line';p.textContent='ここに おく';b.append(p);}slots.append(b);});const av=$('#available');av.replaceChildren();round.available.forEach((value)=>{const b=interactiveTile('tejun-card',value,()=>selectCard(value));b.classList.toggle('selected',state.selected===value);b.setAttribute('aria-selected',String(state.selected===value));const hint=G.hintFor(state.mistakes,G.firstMissing(round.placed),round.available);if(hint.indexes.includes(value))b.classList.add(hint.kind==='near'?'hint-near':'hint-answer');b.setAttribute('aria-label',`${r.steps[value]}のカード`);b.append(svgElement(r.art[value]));appendLabel(b,r.steps[value]);av.append(b);});const hasSelection=state.selected!==null;const instruction=hasSelection?'つぎの わくを おしてね。':'カードを えらんでね。';$('#boardInstruction').textContent=hasSelection?'わく':'カード';Kit.setTurn({label:instruction,color:'#375a7f',shape:'star'});Kit.setHint(instruction);window.__tejunState={round:state.roundIndex,slot:G.firstMissing(round.placed),available:round.available.slice(),routine:r.id};}
+  function renderRound(){const r=state.routine,round=state.round;$('#routineName').textContent=r.name;$('#remainingCount').textContent=`${state.total-state.roundIndex}かい`;const adultSlots=Array.isArray(r.adultSlots)?r.adultSlots:[];const slots=$('#slots');slots.replaceChildren();round.placed.forEach((value,index)=>{const isAdultWork=adultSlots.includes(index);const b=isAdultWork?document.createElement('div'):interactiveTile('tejun-slot',index,()=>place(index));if(isAdultWork)b.className='tejun-slot tejun-adult-work';b.dataset.slotIndex=index;b.classList.toggle('filled',value!==null);b.classList.toggle('next',value===null&&index===G.firstMissing(round.placed));b.setAttribute('aria-label',isAdultWork?'おとなの しごと：おゆは おとなが いれる':`${index+1}ばんめの わく`);if(isAdultWork){const badge=document.createElement('span');badge.className='tejun-adult-badge';badge.textContent='おとな';b.append(badge);}if(value!==null){b.append(svgElement(r.art[value]));appendLabel(b,r.steps[value]);}else{const t=document.createElement('span');t.className='tejun-slot-number';t.textContent=`${index+1}ばんめ`;b.append(t);const p=document.createElement('span');p.className='tejun-label-line';p.textContent='ここに おく';b.append(p);}slots.append(b);});const av=$('#available');av.replaceChildren();round.available.forEach((value)=>{const b=interactiveTile('tejun-card',value,()=>selectCard(value));b.classList.toggle('selected',state.selected===value);b.setAttribute('aria-selected',String(state.selected===value));const hint=G.hintFor(state.mistakes,G.firstMissing(round.placed),round.available);if(hint.indexes.includes(value))b.classList.add(hint.kind==='near'?'hint-near':'hint-answer');b.setAttribute('aria-label',`${r.steps[value]}のカード`);b.append(svgElement(r.art[value]));appendLabel(b,r.steps[value]);av.append(b);});const hasSelection=state.selected!==null;const instruction=hasSelection?'つぎの わくを おしてね。':'カードを えらんでね。';$('#boardInstruction').textContent=hasSelection?'わく':'カード';Kit.setTurn({label:instruction,color:'#375a7f',shape:'star'});Kit.setHint(instruction);window.__tejunState={round:state.roundIndex,slot:G.firstMissing(round.placed),available:round.available.slice(),routine:r.id,adultSlots:adultSlots.slice()};}
   function selectCard(value){state.selected=state.selected===value?null:value;renderRound();if(state.selected!==null){Kit.setHint('つぎの わくを おしてね。');sound();}}
   function place(slot){if(state.selected===null){Kit.setHint('カードを えらんでから、わくを おしてね。');return;}const r=state.routine,round=state.round,next=G.firstMissing(round.placed);if(slot!==next){Kit.setHint('ひだりの わくを おしてね。');return;}if(G.isPlacementValid(round.placed,round.expected,slot,state.selected,r.groups)){const hadMistake=state.mistakes>0;round.placed[slot]=state.selected;round.available=round.available.filter((x)=>x!==state.selected);state.selected=null;state.mistakes=0;sound();speak(r.steps[slot]);renderRound();if(G.firstMissing(round.placed)===-1)completeRound(hadMistake);}else{state.mistakes++;state.selected=null;renderRound();Kit.setHint(state.mistakes===1?'ちかい カードを みてみよう。':state.mistakes===2?'みどりの カードを みてみよう。':'このカードを つぎに おいてみよう。');}}
   function completeRound(hadMistake=false){const change=G.advanceDifficulty(state.level,state.streak,hadMistake);state.level=change.level;state.streak=change.streak;setTimeout(()=>{if(state.roundIndex+1>=state.total){finish();return;}state.roundIndex++;state.routineIndex=(state.routineIndex+1)%G.routines.length;startRound();},state.settings.reduced?0:420);}
-  function startRound(){state.routine=state.customRoutine||G.routines[state.routineIndex];const fixed=state.settings.difficulty==='easy'?0:state.settings.difficulty==='hard'?2:state.settings.difficulty==='normal'?1:state.level;state.round=G.createRound(state.routine,rng,fixed);state.mistakes=0;state.selected=null;renderRound();}
+  function playableRoutine(routine){if(routine?.id!=='noodle')return routine;const base=G.routineById('noodle');return Object.assign({},routine,{steps:base.steps.slice(),art:base.art.slice(),groups:[],adultSlots:base.adultSlots.slice()});}
+  function startRound(){state.routine=playableRoutine(state.customRoutine||G.routines[state.routineIndex]);const fixed=state.settings.difficulty==='easy'?0:state.settings.difficulty==='hard'?2:state.settings.difficulty==='normal'?1:state.level;state.round=G.createRound(state.routine,rng,fixed);state.mistakes=0;state.selected=null;renderRound();}
   function begin(){state.roundIndex=0;state.routineIndex=Math.floor(rng()*G.routines.length);state.customRoutine=read('tejun-custom-v1',null);state.level=1;state.streak=0;state.paused=0;state.total=4;state.startedAt=Date.now();startRound();show('#playScreen');recordUse();}
   function recordUse(){const records=read(storeKey,[]);records.unshift({date:new Date().toLocaleDateString('ja-JP'),count:1,game:'てじゅん ならべ',pause:0,setting:state.settings.difficulty});write(storeKey,records.slice(0,20));}
   function finish(){Kit.showResult({headline:'できた てじゅん',lines:['さいごまで ならべたね。','じゅんばんが わかったね。'],figure:makeResultFigure,scores:[],primary:{label:'もういちど あそぶ',onClick:begin},secondary:{label:'さいしょの がめんへ',onClick:goHome}});}

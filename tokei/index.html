@@ -29,7 +29,9 @@
   --kit-radius-button: 14px;
   --kit-radius-card: 20px;
   --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
-  --kit-header-height: 72px;
+  /* 上の帯＝ボタン64px＋上下8pxずつ＋端の切り欠き。帯からボタンがはみ出して盤にかぶらないように */
+  --kit-safe-top: env(safe-area-inset-top, 0px);
+  --kit-header-height: calc(80px + var(--kit-safe-top));
   --kit-side-width: 320px;
   --kit-side-font-size: 20px;
   --kit-score-number-size: 40px;
@@ -92,7 +94,7 @@
   gap: 16px;
   height: var(--kit-header-height);
   min-height: 0;
-  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  padding: calc(8px + var(--kit-safe-top)) max(32px, env(safe-area-inset-right)) 8px max(32px, env(safe-area-inset-left));
   border-bottom: var(--kit-border-width) solid var(--kit-line);
   background: var(--kit-paper);
 }
@@ -285,8 +287,8 @@
 #kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
 
 @media (max-width: 900px) {
-  #kit-root { --kit-header-height: 64px; }
-  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root { --kit-header-height: calc(80px + var(--kit-safe-top)); }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
   #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
   #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
@@ -308,18 +310,18 @@
 }
 
 @media (max-width: 599px) {
-  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: max(4px, env(safe-area-inset-right)); padding-left: max(4px, env(safe-area-inset-left)); }
   #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
   #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
   #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-back-icon { font-size: 28px; }
-  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 13px; font-weight: 700; }
   #kit-root .kit-header-actions { gap: 4px; }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-sound-label { display: none; }
   #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
   #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
-  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 12px; letter-spacing: -.06em; font-weight: 700; line-height: 1.1; }
   #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #kit-root .kit-side { gap: 6px; }
   #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
@@ -606,7 +608,7 @@
 @media (max-width: 599px) {
   #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
   #kit-root .kit-score-card { min-height: 104px; }
-  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-sound-text { font-size: 12px; letter-spacing: -.06em; font-weight: 700; }
   #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
 }
 /* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
@@ -1863,6 +1865,69 @@
     if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
   }
 
+  // 盤を、遊ぶ画面の残りの場所に収める（上の帯や番・点数の欄に盤がかぶらないように）。
+  // 縦横の比が決まっている盤の枠（.kit-board-frame か data-kit-fit）だけに効かせる。
+  function boardFitAll() {
+    const visible = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const px = (v) => parseFloat(v) || 0;
+    document.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen').forEach((shell) => {
+      if (!visible(shell)) return;
+      shell.querySelectorAll('.kit-board-frame, [data-kit-fit]').forEach((frame) => {
+        if (frame.closest('.kit-modal, .kit-howto, .kit-result') || frame.hasAttribute('data-kit-nofit')) return;
+        const cs0 = getComputedStyle(frame);
+        if (cs0.aspectRatio === 'auto' && !frame.hasAttribute('data-kit-fit')) return;
+        let main = frame; while (main.parentElement && main.parentElement !== shell) main = main.parentElement;
+        if (main.parentElement !== shell) return;
+        frame.style.removeProperty('width'); frame.style.removeProperty('max-width'); frame.style.removeProperty('height');
+        const fr = frame.getBoundingClientRect(); if (!fr.width || !fr.height) return;
+        const ratio = fr.height / fr.width;
+        const scs = getComputedStyle(shell); const sr = shell.getBoundingClientRect();
+        const rowGap = px(scs.rowGap); const colGap = px(scs.columnGap);
+        const mr = main.getBoundingClientRect(); const mcs = getComputedStyle(main);
+        let availH = sr.height - px(scs.paddingTop) - px(scs.paddingBottom) - px(scs.borderTopWidth) - px(scs.borderBottomWidth);
+        let availW = mr.width - px(mcs.paddingLeft) - px(mcs.paddingRight);
+        // 同じ列に積まれた欄の高さを引く
+        [...shell.children].forEach((c) => {
+          if (c === main || !visible(c) || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed') return;
+          const r = c.getBoundingClientRect();
+          const overlapX = Math.min(r.right, mr.right) - Math.max(r.left, mr.left);
+          if (overlapX > 8) availH -= r.height + rowGap;
+        });
+        availH -= px(mcs.paddingTop) + px(mcs.paddingBottom);
+        // 遊ぶ所の中で盤の上下に積まれた物（持ち駒など）の高さを引く
+        if (main !== frame) {
+          let top = Infinity, bottom = -Infinity;
+          [...main.children].forEach((c) => { if (!visible(c) || ['absolute', 'fixed'].includes(getComputedStyle(c).position)) return; const r = c.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+          if (bottom > top) availH -= Math.max(0, (bottom - top) - fr.height);
+        }
+        const fitW = Math.floor(Math.min(fr.width, availW, availH / ratio));
+        if (fitW > 120 && fitW < fr.width - 1) {
+          frame.style.setProperty('width', fitW + 'px', 'important');
+          frame.style.setProperty('max-width', '100%', 'important');
+          if (cs0.aspectRatio !== 'auto') frame.style.setProperty('height', 'auto', 'important');
+          frame.dataset.kitFitted = String(fitW);
+        } else {
+          delete frame.dataset.kitFitted;
+        }
+      });
+    });
+  }
+  let boardFitQueued = false;
+  function queueBoardFit() {
+    if (boardFitQueued) return; boardFitQueued = true;
+    requestAnimationFrame(() => { boardFitQueued = false; boardFitAll(); requestAnimationFrame(boardFitAll); });
+  }
+  function watchBoardFit(root) {
+    window.addEventListener('resize', queueBoardFit);
+    window.addEventListener('orientationchange', queueBoardFit);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queueBoardFit);
+      root.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen, .kit-side').forEach((n) => ro.observe(n));
+    }
+    if (window.MutationObserver) new MutationObserver(queueBoardFit).observe(root, {attributes: true, attributeFilter: ['hidden', 'class'], subtree: true});
+    queueBoardFit();
+  }
+
   function mount(root, options) {
     if (current) current.destroy();
     const node = asElement(root);
@@ -1893,6 +1958,7 @@
     };
     current = state;
     makeHeader(state);
+    watchBoardFit(node);
     return window.Kit;
   }
 
@@ -2024,7 +2090,6 @@ html, body { margin: 0; padding: 0; }
   #kit-root .clock-mini strong { font-size: 16px; }
   #kit-root .clock-span-choices button { min-height: 64px; font-size: 18px; }
   #kit-root .clock-demo .clock-face { width: 180px; }
-  #kit-root .clock-side-actions #sideEndButton { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { #kit-root .clock-cloud { animation: none; } }
 
@@ -2137,6 +2202,61 @@ html, body { margin: 0; padding: 0; }
   /* art-gpt-portrait：縦長の iPad では絵を低くして、題名とボタンを1画面に収める */
   @media (min-width: 600px) and (max-aspect-ratio: 1/1) { html body #kit-root .kit-title-art { min-height: clamp(180px, 24vh, 300px) !important; } }
 </style>
+<style id="layout-v3">
+#kit-root .clock-question-panel { display: grid; min-width: 0; gap: 8px; align-content: start; }
+#kit-root .clock-question-panel .clock-question { position: static; }
+#kit-root .clock-game-main { grid-area: clock; grid-template-rows: minmax(0, 1fr); min-height: 0; }
+#kit-root .clock-side { grid-area: controls; min-height: 0; justify-content: flex-start; gap: 8px; }
+#kit-root .clock-side-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#kit-root .clock-span-choices { grid-column: auto; width: 100%; }
+#kit-root .clock-read-panel { position: relative; display: block; }
+#kit-root .clock-read-panel > .clock-face { width: 100%; height: 100%; max-width: 100%; max-height: none; }
+#kit-root .clock-read-panel > .clock-face-note { position: absolute; z-index: 2; left: 8px; right: 8px; bottom: 8px; }
+@media (min-width: 900px) and (orientation: landscape) {
+  #kit-root .clock-game-shell {
+    grid-template-columns: minmax(0, 1fr) var(--kit-side-width);
+    grid-template-rows: minmax(0, auto) minmax(0, 1fr);
+    grid-template-areas: "clock question" "clock controls";
+    align-items: stretch;
+  }
+  #kit-root .clock-question-panel { grid-area: question; }
+  #kit-root .clock-game-main { grid-area: clock; }
+  #kit-root .clock-side { grid-area: controls; }
+  #kit-root .clock-board-frame { width: min(100%, calc(100dvh - 220px), 680px); }
+  #kit-root .clock-question-panel .clock-guidance { display: grid; grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 899px) {
+  #kit-root .clock-game-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "question" "clock" "controls";
+  }
+  #kit-root .clock-question-panel { grid-area: question; }
+  #kit-root .clock-game-main { grid-area: clock; }
+  #kit-root .clock-side { grid-area: controls; }
+  #kit-root .clock-board-frame { width: min(100%, calc(100dvh - 630px), 680px); }
+  #kit-root .clock-question-panel .clock-guidance { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
+}
+@media (max-width: 599px) {
+  #kit-root .clock-board-frame { width: min(100%, calc(100dvh - 552px), 380px); }
+  #kit-root .clock-question-panel { gap: 4px; }
+  #kit-root .clock-question-panel .clock-guidance { gap: 6px; }
+  #kit-root .clock-question-panel .clock-guidance > * { padding-block: 6px; min-height: 0; }
+  #kit-root .clock-question-panel .clock-guidance .kit-turn, #kit-root .clock-question-panel .clock-guidance .kit-turn * { white-space: normal !important; min-width: 0; }
+}
+</style>
+<style id="fit-1221">
+/* 12/21 字が時計にかぶらないように：吹き出しは選んでいる針のボタンと同じ内容なので、目には見せず読み上げにだけ残す */
+#kit-root .clock-read-panel > .clock-face-note { position:absolute !important; width:1px !important; height:1px !important; min-height:0 !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; border:0 !important; white-space:nowrap !important; }
+#kit-root .clock-hand-controls button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--kit-green-deep, #24543d), 0 2px 0 rgba(34,37,42,.12); font-weight: 800; }
+@media (max-width: 599px) {
+  /* スマホ：時計の上の札を詰めて、時計を大きくする */
+  #kit-root .clock-question-panel { gap: 6px; }
+  #kit-root .clock-question { padding: 8px 12px !important; min-height: 0 !important; font-size: 20px !important; }
+  #kit-root .clock-question-panel .kit-turn, #kit-root .clock-question-panel .kit-hint { padding: 6px 10px !important; min-height: 0 !important; font-size: 15px !important; line-height: 1.35 !important; }
+  #kit-root .clock-side { gap: 6px !important; }
+}
+</style>
 </head>
 <body>
 <div id="kit-root">
@@ -2155,19 +2275,25 @@ html, body { margin: 0; padding: 0; }
     </div>
   </main>
 
-  <main id="gameScreen" class="kit-game-shell hidden" aria-label="とけいと いちにちの あそびがめん">
+  <main id="gameScreen" class="kit-game-shell clock-game-shell hidden" aria-label="とけいと いちにちの あそびがめん">
+    <section id="questionPanel" class="clock-question-panel">
+      <div id="question" class="clock-question"></div>
+      <div class="clock-guidance"><div class="kit-turn" role="status" aria-live="polite"></div><div class="kit-hint" role="status" aria-live="polite"></div></div>
+      <div id="progress" class="clock-progress">のこり <span id="progressText">3</span><span id="progressDots" class="clock-progress-dots" aria-hidden="true"></span></div>
+    </section>
     <div class="kit-game-main clock-game-main">
-      <div class="clock-quick-actions"><div id="progress" class="clock-progress">のこり <span id="progressText">3</span><span id="progressDots" class="clock-progress-dots" aria-hidden="true"></span></div><button id="pauseButton" class="kit-btn-secondary" type="button" aria-label="やすむ">やすむ</button><button id="endButton" class="kit-btn-secondary" type="button" aria-label="おわる">おわる</button></div>
-      <div id="playArea" class="clock-board-frame kit-board-frame"><div class="clock-board kit-felt"><div id="clockReadPanel" class="clock-read-panel"><div id="question" class="clock-question"></div><div id="clock" class="clock-face" role="img" aria-label="とけい"></div></div><div id="spanPanel" class="clock-span-board hidden"></div></div></div>
+      <div id="playArea" class="clock-board-frame kit-board-frame"><div class="clock-board kit-felt"><div id="clockReadPanel" class="clock-read-panel"><div id="clock" class="clock-face" role="img" aria-label="とけい"></div></div><div id="spanPanel" class="clock-span-board hidden"></div></div></div>
       <div id="restArea" class="clock-rest hidden"><div class="clock-rest-card"><div class="clock-cloud" aria-hidden="true"></div><h2>ここで ひとやすみ</h2><p>ゆっくり いきを してね。</p><button id="resumeButton" class="kit-btn-primary" type="button">つづける</button></div></div>
     </div>
-    <aside class="kit-side clock-side"><div class="kit-turn" role="status" aria-live="polite"></div><div class="kit-hint" role="status" aria-live="polite"></div><div id="clockStatus" class="clock-status"><div id="handChoice" class="clock-hand-controls"><button id="shortHand" class="kit-btn-secondary" type="button" aria-pressed="true">みじかい はり</button><button id="longHand" class="kit-btn-secondary" type="button" aria-pressed="false">ながい はり</button></div><div id="clockAdjust" class="clock-adjust"><button id="minusButton" class="kit-btn-secondary" type="button" aria-label="はりを ひとつ もどす">−</button><button id="plusButton" class="kit-btn-secondary" type="button" aria-label="はりを ひとつ すすめる">＋</button></div><div id="answerActions" class="clock-answer-actions"><button id="checkButton" class="kit-btn-primary" type="button">できたよ</button><button id="seeAnswerButton" class="kit-btn-secondary" type="button">もういちど みる</button></div><div class="clock-side-actions"><button id="nextButton" class="kit-btn-primary hidden" type="button">つぎへ</button><button id="sideEndButton" class="kit-btn-secondary" type="button">おわる</button></div></div></aside>
+    <aside class="kit-side clock-side"><div id="spanChoices" class="clock-span-choices hidden"></div><div id="clockStatus" class="clock-status"><div id="handChoice" class="clock-hand-controls"><button id="shortHand" class="kit-btn-secondary" type="button" aria-pressed="true">みじかい はり</button><button id="longHand" class="kit-btn-secondary" type="button" aria-pressed="false">ながい はり</button></div><div id="clockAdjust" class="clock-adjust"><button id="minusButton" class="kit-btn-secondary" type="button" aria-label="はりを ひとつ もどす">−</button><button id="plusButton" class="kit-btn-secondary" type="button" aria-label="はりを ひとつ すすめる">＋</button></div><div id="answerActions" class="clock-answer-actions"><button id="checkButton" class="kit-btn-primary" type="button">できたよ</button><button id="seeAnswerButton" class="kit-btn-secondary" type="button">もういちど みる</button></div><div class="clock-side-actions"><button id="nextButton" class="kit-btn-primary hidden" type="button">つぎへ</button><button id="pauseButton" class="kit-btn-secondary" type="button" aria-label="やすむ">やすむ</button><button id="endButton" class="kit-btn-secondary" type="button" aria-label="おわる">おわる</button></div></div></aside>
   </main>
 
   <script id="logic">
   (()=>{
     const LEVEL_STEPS=[0,30,15,5,1];
     const ACTIVITIES=[{id:'wake',label:'おきる',hour:7},{id:'meal',label:'ごはん',hour:12},{id:'sleep',label:'ねる',hour:21}];
+    const SPAN_MINUTES=[15,30,60];
+    const SPAN_PLANS=[{hour:7,minute:0,act:'wake'},{hour:12,minute:30,act:'meal'},{hour:21,minute:0,act:'sleep'}];
     const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
     const normaliseHour=(hour)=>((Math.trunc(hour)-1+12)%12)+1;
     const normaliseMinute=(minute)=>((Math.trunc(minute)%60)+60)%60;
@@ -2179,11 +2305,12 @@ html, body { margin: 0; padding: 0; }
     const seededRng=(seed=1)=>{let value=(Number(seed)>>>0)||1;return()=>{value=(value*1664525+1013904223)>>>0;return value/4294967296}};
     const randomIndex=(length,rng)=>Math.min(length-1,Math.max(0,Math.floor((typeof rng==='function'?rng():Math.random())*length)));
     const activityForHour=(hour)=>{const h=((Math.trunc(hour)%24)+24)%24;return ACTIVITIES.reduce((best,item)=>Math.abs(item.hour-h)<Math.abs(best.hour-h)?item:best,ACTIVITIES[0])};
-    const makeRound=(index=0,level=0,rng=seededRng(1))=>{const base=[{hour:7,minute:0},{hour:12,minute:30},{hour:21,minute:0},{hour:8,minute:5},{hour:18,minute:15}][index%5];const step=LEVEL_STEPS[clamp(level,0,4)];const minute=step===0?0:Math.round(base.minute/step)*step%60;const hour=base.hour+(randomIndex(2,rng)===1&&level>2?0:0);return{hour:normaliseHour(hour),minute,activity:activityForHour(hour),step}};
+    const makeRound=(index=0,level=0,rng=seededRng(1))=>{const base=[{hour:7,minute:0,act:'wake'},{hour:12,minute:30,act:'meal'},{hour:21,minute:0,act:'sleep'},{hour:8,minute:5,act:'wake'},{hour:18,minute:15,act:'meal'}][index%5];const step=LEVEL_STEPS[clamp(level,0,4)];const minute=step===0?0:Math.round(base.minute/step)*step%60;const hour=base.hour+(randomIndex(2,rng)===1&&level>2?0:0);return{hour:normaliseHour(hour),minute,activity:ACTIVITIES.find((item)=>item.id===base.act)||activityForHour(hour),period:hour<11?'あさ':hour<16?'ひる':'よる',step}};
+    const makeSpanRound=(index=0)=>{const plan=SPAN_PLANS[index%SPAN_PLANS.length];const spanMinutes=SPAN_MINUTES[index%SPAN_MINUTES.length];const next={hour:normaliseHour(plan.hour),minute:plan.minute};const now=minutesToTime(timeToMinutes(next.hour,next.minute)-spanMinutes);return{now,next,spanMinutes,activity:ACTIVITIES.find((item)=>item.id===plan.act)||activityForHour(next.hour),period:plan.hour<11?'あさ':plan.hour<16?'ひる':'よる'}};
     const distanceMinutes=(fromHour,fromMinute,toHour,toMinute)=>{const from=timeToMinutes(fromHour,fromMinute);const to=timeToMinutes(toHour,toMinute);return(to-from+720)%720};
     const adjustDifficulty=(level,results)=>{const current=clamp(level,0,4);if(!Array.isArray(results)||!results.length)return current;const last=results[results.length-1];if(last==='hard')return clamp(current-1,0,4);if(results.length>=2&&results[results.length-1]==='done'&&results[results.length-2]==='done')return clamp(current+1,0,4);return current};
     const nextDifficulty=(level,results)=>adjustDifficulty(level,results);
-    window.GameLogic={LEVEL_STEPS,ACTIVITIES,normaliseHour,normaliseMinute,timeToMinutes,minutesToTime,handAngles,timeFromHands,isTimeMatch,seededRng,activityForHour,makeRound,distanceMinutes,adjustDifficulty,nextDifficulty};
+    window.GameLogic={LEVEL_STEPS,ACTIVITIES,SPAN_MINUTES,normaliseHour,normaliseMinute,timeToMinutes,minutesToTime,handAngles,timeFromHands,isTimeMatch,seededRng,activityForHour,makeRound,makeSpanRound,distanceMinutes,adjustDifficulty,nextDifficulty};
   })();
   </script>
   <script>
@@ -2219,55 +2346,26 @@ html, body { margin: 0; padding: 0; }
     function updateContinue(){const has=Boolean(readProgress());$('continueButton').classList.toggle('hidden',!has);$('continueNote').classList.toggle('hidden',!has)}
     function saveProgress(){if(!state||state.finished)return;save(SAVE,{round:state.round,level:state.level,results:state.results,mode:state.mode,opponent:state.opponent,target:state.target,current:state.current,selectedHand:state.selectedHand,attempts:state.attempts,awaitNext:state.awaitNext})}
     function addRecord(){let list=[];try{const value=JSON.parse(localStorage.getItem(RECORDS)||'[]');if(Array.isArray(value))list=value}catch(_){}const day=new Date().toISOString().slice(0,10);list.push({date:day,plays:1,choice:state.mode==='clock'?'なんじ？':'あと どれくらい？',pauses:state.pauses,settings:`${settings.rounds}こ・${settings.numbers?'すうじあり':'すうじなし'}`});save(RECORDS,list.slice(-20))}
-    function newState(saved=null){const level=saved?.level??0;const mode=saved?.mode||settings.mode;const base={round:saved?.round||0,level,results:Array.isArray(saved?.results)?saved.results:[],mode,opponent:saved?.opponent||settings.opponent,target:saved?.target||null,current:saved?.current||{hour:12,minute:0},selectedHand:saved?.selectedHand||'hour',attempts:saved?.attempts||0,awaitNext:Boolean(saved?.awaitNext),paused:false,pauses:0,finished:false};if(!base.target)base.target=G.makeRound(base.round,base.level,G.seededRng(Number(new URLSearchParams(location.search).get('seed')||1)+base.round));return base}
+    function roundTarget(round,level,mode){const seed=Number(new URLSearchParams(location.search).get('seed')||1)+round;return mode==='span'?G.makeSpanRound(round):G.makeRound(round,level,G.seededRng(seed))}
+    function newState(saved=null){const level=saved?.level??0;const mode=saved?.mode||settings.mode;const base={round:saved?.round||0,level,results:Array.isArray(saved?.results)?saved.results:[],mode,opponent:saved?.opponent||settings.opponent,target:saved?.target||null,current:saved?.current||{hour:12,minute:0},selectedHand:saved?.selectedHand||'hour',attempts:saved?.attempts||0,awaitNext:Boolean(saved?.awaitNext),selectedSpan:saved?.selectedSpan||null,paused:false,pauses:0,finished:false};if(!base.target||(mode==='span'&&!Number.isFinite(base.target.spanMinutes)))base.target=roundTarget(base.round,base.level,mode);return base}
     function begin(saved=null){state=newState(saved);$('titleScreen').classList.add('hidden');$('gameScreen').classList.remove('hidden');render();speak('とけいを あわせよう')}
     function goHome(){if(state&&!state.finished)saveProgress();state=null;$('gameScreen').classList.add('hidden');$('titleScreen').classList.remove('hidden');updateContinue();applyOpponent()}
     function applyOpponent(){$('soloChoice').setAttribute('aria-pressed',String(settings.opponent==='solo'));$('adultChoice').setAttribute('aria-pressed',String(settings.opponent==='adult'))}
     function progress(){const total=Number(settings.rounds)||3;const left=Math.max(0,total-state.round);$('progressText').textContent=left;const dots=$('progressDots');dots.replaceChildren();for(let i=0;i<total;i++){const dot=document.createElement('span');dot.className=`clock-progress-dot ${i<state.round?'done':''}`;dot.setAttribute('aria-label',i<state.round?'できた かい':'のこり');dots.append(dot)}}
-    function renderClock(){const host=$('clock');host.replaceChildren();host.append(createSvgClock(state.current.hour,state.current.minute));host.setAttribute('aria-label',`${state.current.hour}じ ${state.current.minute}ふんの とけい`);const note=document.createElement('span');note.className='clock-face-note';note.textContent=state.selectedHand==='hour'?'みじかい はりを えらんでいます':'ながい はりを えらんでいます';host.append(note)}
-    function renderSpan(){const panel=$('spanPanel');panel.replaceChildren();const now=G.minutesToTime(state.round===0?6*60:state.round===1?11*60+30:18*60);const next=G.minutesToTime(G.timeToMinutes(now.hour,now.minute)+30);const q=document.createElement('div');q.className='clock-question clock-span-question';q.textContent='つぎの よていまで あと どれくらい？';const left=document.createElement('div');left.className='clock-mini';left.append(Object.assign(document.createElement('strong'),{textContent:'いま'}),clockElement(now.hour,now.minute));const arrow=Object.assign(document.createElement('span'),{className:'clock-arrow',textContent:'→'});const right=document.createElement('div');right.className='clock-mini';right.append(Object.assign(document.createElement('strong'),{textContent:'つぎ'}),clockElement(next.hour,next.minute));const choices=document.createElement('div');choices.className='clock-span-choices';[15,30,60].forEach(value=>{const button=document.createElement('button');button.type='button';button.className='kit-btn-secondary';button.dataset.minutes=String(value);button.textContent=value===60?'1じかん':`${value}ぷん`;button.setAttribute('aria-label',button.textContent);if(state.selectedSpan===value)button.setAttribute('aria-pressed','true');button.addEventListener('click',()=>{state.selectedSpan=value;checkSpan(value)});choices.append(button)});panel.append(q,left,arrow,right,choices)}
-    function checkSpan(value){const target=30;if(value===target){state.awaitNext=true;Kit.setHint('じかんの ながさが わかったね。');tone()}else{state.attempts++;Kit.setHint(state.attempts>=2?'いっしょに もういちど みよう。':'いろの ながさを みてみよう。');if(state.attempts>=2)state.awaitNext=true}render()}
-    function render(){if(!state)return;progress();const paused=state.paused;$('playArea').classList.toggle('hidden',paused);$('restArea').classList.toggle('hidden',!paused);$('clockStatus').classList.toggle('hidden',paused);if(paused){Kit.setTurn({label:'やすんでいます',color:'#c9a227',shape:'circle'});Kit.setHint('つづけるまで、ゆっくり してね。');return}if(state.mode==='clock'){ $('clockReadPanel').classList.remove('hidden');$('spanPanel').classList.add('hidden');$('question').textContent=`${state.target.hour}じに ${state.target.activity.label}`;renderClock();$('shortHand').setAttribute('aria-pressed',String(state.selectedHand==='hour'));$('longHand').setAttribute('aria-pressed',String(state.selectedHand==='minute'));$('checkButton').classList.toggle('hidden',state.awaitNext);$('seeAnswerButton').classList.toggle('hidden',state.awaitNext);$('nextButton').classList.toggle('hidden',!state.awaitNext);$('clockAdjust').classList.toggle('hidden',state.awaitNext);$('handChoice').classList.toggle('hidden',state.awaitNext);Kit.setTurn({label:'あなたの ばん',color:'#c9a227',shape:'circle'});Kit.setHint(state.awaitNext?'できたね。つぎへ すすもう。':'みじかい はり、ながい はりを みてね。')}else{$('clockReadPanel').classList.add('hidden');$('spanPanel').classList.remove('hidden');$('checkButton').classList.add('hidden');$('seeAnswerButton').classList.add('hidden');$('nextButton').classList.toggle('hidden',!state.awaitNext);renderSpan();Kit.setTurn({label:'あなたの ばん',color:'#c9a227',shape:'circle'});Kit.setHint(state.awaitNext?'じかんの ながさが わかったね。':'とけいの あいだを みてね。')}saveProgress()}
+    function renderClock(){const host=$('clock');const panel=host.parentElement;panel.querySelector('.clock-face-note')?.remove();host.replaceChildren();host.append(createSvgClock(state.current.hour,state.current.minute));host.setAttribute('aria-label',`${state.current.hour}じ ${state.current.minute}ふんの とけい`);const note=document.createElement('span');note.className='clock-face-note';note.textContent=state.selectedHand==='hour'?'みじかい はりを えらんでいます':'ながい はりを えらんでいます';panel.append(note)}
+    function renderSpan(){const panel=$('spanPanel');const choices=$('spanChoices');panel.replaceChildren();choices.replaceChildren();const round=Number.isFinite(state.target?.spanMinutes)?state.target:(state.target=G.makeSpanRound(state.round));$('question').textContent='つぎの よていまで あと どれくらい？';const now=round.now;const next=round.next;const left=document.createElement('div');left.className='clock-mini';left.append(Object.assign(document.createElement('strong'),{textContent:'いま'}),clockElement(now.hour,now.minute));const arrow=Object.assign(document.createElement('span'),{className:'clock-arrow',textContent:'→'});const right=document.createElement('div');right.className='clock-mini';right.append(Object.assign(document.createElement('strong'),{textContent:'つぎ'}),clockElement(next.hour,next.minute));G.SPAN_MINUTES.forEach(value=>{const button=document.createElement('button');button.type='button';button.className='kit-btn-secondary';button.dataset.minutes=String(value);button.textContent=value===60?'1じかん':`${value}ぷん`;button.setAttribute('aria-label',button.textContent);if(state.selectedSpan===value)button.setAttribute('aria-pressed','true');button.addEventListener('click',()=>{state.selectedSpan=value;checkSpan(value)});choices.append(button)});panel.append(left,arrow,right)}
+    function checkSpan(value){const target=Number.isFinite(state.target?.spanMinutes)?state.target.spanMinutes:G.makeSpanRound(state.round).spanMinutes;if(value===target){state.awaitNext=true;Kit.setHint('じかんの ながさが わかったね。');tone()}else{state.attempts++;Kit.setHint(state.attempts>=2?'いっしょに もういちど みよう。':'いろの ながさを みてみよう。');if(state.attempts>=2)state.awaitNext=true}render()}
+    function render(){if(!state)return;progress();const paused=state.paused;$('questionPanel').classList.toggle('hidden',paused);$('playArea').classList.toggle('hidden',paused);$('restArea').classList.toggle('hidden',!paused);$('clockStatus').classList.toggle('hidden',paused);$('spanChoices').classList.toggle('hidden',paused||state.mode!=='span');if(paused){Kit.setTurn({label:'やすんでいます',color:'#c9a227',shape:'circle'});Kit.setHint('つづけるまで、ゆっくり してね。');return}if(state.mode==='clock'){ $('clockReadPanel').classList.remove('hidden');$('spanPanel').classList.add('hidden');$('question').textContent=`${state.target.period?state.target.period+' ':''}${state.target.hour}じ${state.target.minute?' '+state.target.minute+'ふん':''}に ${state.target.activity.label}`;renderClock();$('shortHand').setAttribute('aria-pressed',String(state.selectedHand==='hour'));$('longHand').setAttribute('aria-pressed',String(state.selectedHand==='minute'));$('checkButton').classList.toggle('hidden',state.awaitNext);$('seeAnswerButton').classList.toggle('hidden',state.awaitNext);$('nextButton').classList.toggle('hidden',!state.awaitNext);$('clockAdjust').classList.toggle('hidden',state.awaitNext);$('handChoice').classList.toggle('hidden',state.awaitNext);Kit.setTurn({label:'あなたの ばん',color:'#c9a227',shape:'circle'});Kit.setHint(state.awaitNext?'できたね。つぎへ すすもう。':'みじかい はり、ながい はりを みてね。')}else{$('clockReadPanel').classList.add('hidden');$('spanPanel').classList.remove('hidden');$('spanChoices').classList.remove('hidden');$('checkButton').classList.add('hidden');$('seeAnswerButton').classList.add('hidden');$('nextButton').classList.toggle('hidden',!state.awaitNext);renderSpan();Kit.setTurn({label:'あなたの ばん',color:'#c9a227',shape:'circle'});Kit.setHint(state.awaitNext?'じかんの ながさが わかったね。':'とけいの あいだを みてね。')}saveProgress()}
     function adjustHand(delta){if(!state||state.paused||state.awaitNext)return;if(state.selectedHand==='hour')state.current.hour=G.normaliseHour(state.current.hour+delta);else state.current.minute=G.normaliseMinute(state.current.minute+delta*(G.LEVEL_STEPS[state.level]||5));tone();render()}
     function checkClock(){if(!state||state.paused||state.awaitNext)return;const step=G.LEVEL_STEPS[state.level]||0;if(G.isTimeMatch(state.current.hour,state.current.minute,state.target.hour,state.target.minute,step||1)){state.awaitNext=true;state.results.push('done');Kit.setHint('はりを あわせられたね。');tone();render();return}state.attempts++;if(state.attempts===1)Kit.setHint('みじかい はりを もういちど みてみよう。');else if(state.attempts===2)Kit.setHint('ながい はりの ちかくを みてみよう。');else{state.current={hour:state.target.hour,minute:state.target.minute};state.awaitNext=true;state.results.push('hard');Kit.setHint('いっしょに はりを あわせたね。')}render()}
     function seeAnswer(){if(!state||state.paused)return;state.current={hour:state.target.hour,minute:state.target.minute};state.attempts++;Kit.setHint('もういちど みたね。ゆっくり あわせよう。');render()}
-    function nextRound(){if(!state||!state.awaitNext)return;state.round++;if(state.round>=Number(settings.rounds)){finish();return}if(settings.difficulty==='auto')state.level=G.nextDifficulty(state.level,state.results);state.target=G.makeRound(state.round,state.level,G.seededRng(Number(new URLSearchParams(location.search).get('seed')||1)+state.round));state.current={hour:12,minute:0};state.selectedHand='hour';state.attempts=0;state.awaitNext=false;state.selectedSpan=null;render();speak('つぎの とけいです')}
+    function nextRound(){if(!state||!state.awaitNext)return;state.round++;if(state.round>=Number(settings.rounds)){finish();return}if(settings.difficulty==='auto')state.level=G.nextDifficulty(state.level,state.results);state.target=roundTarget(state.round,state.level,state.mode);state.current={hour:12,minute:0};state.selectedHand='hour';state.attempts=0;state.awaitNext=false;state.selectedSpan=null;render();speak('つぎの とけいです')}
     function finish(){if(!state)return;state.finished=true;remove(SAVE);addRecord();Kit.showResult({headline:'おしまい',lines:['さいごまで とけいを みられたね。','おきる・ごはん・ねるの じかんを おもいうかべたね。'],figure:resultFigure,primary:{label:'もういちど あそぶ',onClick:()=>begin()},secondary:{label:'さいしょの がめんへ',onClick:goHome}})}
     function endNow(){if(state){state.finished=true;remove(SAVE);addRecord();Kit.showResult({headline:'ここで おしまい',lines:['やすむ ばしょを えらべたね。'],figure:resultFigure,primary:{label:'もういちど あそぶ',onClick:()=>begin()},secondary:{label:'さいしょの がめんへ',onClick:goHome}})}}
     function mountKit(){Kit.mount('#kit-root',{title:'とけいと いちにち',onBack:goHome,sound:{initial:Boolean(settings.sound),onChange:value=>{settings.sound=Boolean(value);save(STORAGE,settings)}},settings:settingsList(),howto:howtoPages()});Kit.setSound(Boolean(settings.sound));applyOpponent();updateContinue();if(!localStorage.getItem('tokei-howto-seen-v1')){localStorage.setItem('tokei-howto-seen-v1','true');setTimeout(()=>Kit.openHowto(0),0)}}
-    $('soloChoice').addEventListener('click',()=>{settings.opponent='solo';save(STORAGE,settings);applyOpponent()});$('adultChoice').addEventListener('click',()=>{settings.opponent='adult';save(STORAGE,settings);applyOpponent()});$('startButton').addEventListener('click',()=>begin());$('continueButton').addEventListener('click',()=>begin(readProgress()));$('howtoButton').addEventListener('click',()=>Kit.openHowto(0));$('pauseButton').addEventListener('click',()=>{if(!state)return;state.paused=true;state.pauses++;saveProgress();render()});$('resumeButton').addEventListener('click',()=>{if(!state)return;state.paused=false;render()});$('endButton').addEventListener('click',endNow);$('sideEndButton').addEventListener('click',endNow);$('shortHand').addEventListener('click',()=>{state.selectedHand='hour';render()});$('longHand').addEventListener('click',()=>{state.selectedHand='minute';render()});$('minusButton').addEventListener('click',()=>adjustHand(-1));$('plusButton').addEventListener('click',()=>adjustHand(1));$('checkButton').addEventListener('click',checkClock);$('seeAnswerButton').addEventListener('click',seeAnswer);$('nextButton').addEventListener('click',nextRound);mountKit();window.addEventListener('beforeunload',saveProgress);
+    $('soloChoice').addEventListener('click',()=>{settings.opponent='solo';save(STORAGE,settings);applyOpponent()});$('adultChoice').addEventListener('click',()=>{settings.opponent='adult';save(STORAGE,settings);applyOpponent()});$('startButton').addEventListener('click',()=>begin());$('continueButton').addEventListener('click',()=>begin(readProgress()));$('howtoButton').addEventListener('click',()=>Kit.openHowto(0));$('pauseButton').addEventListener('click',()=>{if(!state)return;state.paused=true;state.pauses++;saveProgress();render()});$('resumeButton').addEventListener('click',()=>{if(!state)return;state.paused=false;render()});$('endButton').addEventListener('click',endNow);$('shortHand').addEventListener('click',()=>{state.selectedHand='hour';render()});$('longHand').addEventListener('click',()=>{state.selectedHand='minute';render()});$('minusButton').addEventListener('click',()=>adjustHand(-1));$('plusButton').addEventListener('click',()=>adjustHand(1));$('checkButton').addEventListener('click',checkClock);$('seeAnswerButton').addEventListener('click',seeAnswer);$('nextButton').addEventListener('click',nextRound);mountKit();window.addEventListener('beforeunload',saveProgress);
   })();
   </script>
-<script>
-/* ゲーム固有の案内を、盤の直下へ移す。Kit の共通部品は変更しない。 */
-(()=>{
-  const root=document.getElementById('kit-root');
-  const main=root?.querySelector('.clock-game-main');
-  const side=root?.querySelector('.clock-side');
-  const rest=root?.querySelector('#restArea');
-  if(!root||!main||!side||!rest)return;
-  const turn=side.querySelector('.kit-turn');
-  const hint=side.querySelector('.kit-hint');
-  if(turn&&hint){
-    const guidance=document.createElement('div');
-    guidance.className='clock-guidance';
-    guidance.append(turn,hint);
-    main.insertBefore(guidance,rest);
-  }
-  const clock=root.querySelector('#clock');
-  if(clock){
-    const moveNote=()=>{
-      const note=clock.querySelector('.clock-face-note');
-      if(note&&note.parentElement===clock){
-        clock.parentElement.insertBefore(note,clock.nextSibling);
-        note.classList.add('clock-state-note');
-      }
-    };
-    new MutationObserver(moveNote).observe(clock,{childList:true});
-    moveNote();
-  }
-})();
-</script>
 </div>
 </body>
 </html>

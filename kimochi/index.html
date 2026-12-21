@@ -29,7 +29,9 @@
   --kit-radius-button: 14px;
   --kit-radius-card: 20px;
   --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
-  --kit-header-height: 72px;
+  /* 上の帯＝ボタン64px＋上下8pxずつ＋端の切り欠き。帯からボタンがはみ出して盤にかぶらないように */
+  --kit-safe-top: env(safe-area-inset-top, 0px);
+  --kit-header-height: calc(80px + var(--kit-safe-top));
   --kit-side-width: 320px;
   --kit-side-font-size: 20px;
   --kit-score-number-size: 40px;
@@ -92,7 +94,7 @@
   gap: 16px;
   height: var(--kit-header-height);
   min-height: 0;
-  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  padding: calc(8px + var(--kit-safe-top)) max(32px, env(safe-area-inset-right)) 8px max(32px, env(safe-area-inset-left));
   border-bottom: var(--kit-border-width) solid var(--kit-line);
   background: var(--kit-paper);
 }
@@ -285,8 +287,8 @@
 #kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
 
 @media (max-width: 900px) {
-  #kit-root { --kit-header-height: 64px; }
-  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root { --kit-header-height: calc(80px + var(--kit-safe-top)); }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
   #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
   #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
@@ -308,18 +310,18 @@
 }
 
 @media (max-width: 599px) {
-  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: max(4px, env(safe-area-inset-right)); padding-left: max(4px, env(safe-area-inset-left)); }
   #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
   #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
   #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-back-icon { font-size: 28px; }
-  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 13px; font-weight: 700; }
   #kit-root .kit-header-actions { gap: 4px; }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-sound-label { display: none; }
   #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
   #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
-  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 12px; letter-spacing: -.06em; font-weight: 700; line-height: 1.1; }
   #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #kit-root .kit-side { gap: 6px; }
   #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
@@ -606,7 +608,7 @@
 @media (max-width: 599px) {
   #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
   #kit-root .kit-score-card { min-height: 104px; }
-  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-sound-text { font-size: 12px; letter-spacing: -.06em; font-weight: 700; }
   #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
 }
 /* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
@@ -2002,6 +2004,69 @@ html, body { margin: 0; padding: 0; }
     if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
   }
 
+  // 盤を、遊ぶ画面の残りの場所に収める（上の帯や番・点数の欄に盤がかぶらないように）。
+  // 縦横の比が決まっている盤の枠（.kit-board-frame か data-kit-fit）だけに効かせる。
+  function boardFitAll() {
+    const visible = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const px = (v) => parseFloat(v) || 0;
+    document.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen').forEach((shell) => {
+      if (!visible(shell)) return;
+      shell.querySelectorAll('.kit-board-frame, [data-kit-fit]').forEach((frame) => {
+        if (frame.closest('.kit-modal, .kit-howto, .kit-result') || frame.hasAttribute('data-kit-nofit')) return;
+        const cs0 = getComputedStyle(frame);
+        if (cs0.aspectRatio === 'auto' && !frame.hasAttribute('data-kit-fit')) return;
+        let main = frame; while (main.parentElement && main.parentElement !== shell) main = main.parentElement;
+        if (main.parentElement !== shell) return;
+        frame.style.removeProperty('width'); frame.style.removeProperty('max-width'); frame.style.removeProperty('height');
+        const fr = frame.getBoundingClientRect(); if (!fr.width || !fr.height) return;
+        const ratio = fr.height / fr.width;
+        const scs = getComputedStyle(shell); const sr = shell.getBoundingClientRect();
+        const rowGap = px(scs.rowGap); const colGap = px(scs.columnGap);
+        const mr = main.getBoundingClientRect(); const mcs = getComputedStyle(main);
+        let availH = sr.height - px(scs.paddingTop) - px(scs.paddingBottom) - px(scs.borderTopWidth) - px(scs.borderBottomWidth);
+        let availW = mr.width - px(mcs.paddingLeft) - px(mcs.paddingRight);
+        // 同じ列に積まれた欄の高さを引く
+        [...shell.children].forEach((c) => {
+          if (c === main || !visible(c) || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed') return;
+          const r = c.getBoundingClientRect();
+          const overlapX = Math.min(r.right, mr.right) - Math.max(r.left, mr.left);
+          if (overlapX > 8) availH -= r.height + rowGap;
+        });
+        availH -= px(mcs.paddingTop) + px(mcs.paddingBottom);
+        // 遊ぶ所の中で盤の上下に積まれた物（持ち駒など）の高さを引く
+        if (main !== frame) {
+          let top = Infinity, bottom = -Infinity;
+          [...main.children].forEach((c) => { if (!visible(c) || ['absolute', 'fixed'].includes(getComputedStyle(c).position)) return; const r = c.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+          if (bottom > top) availH -= Math.max(0, (bottom - top) - fr.height);
+        }
+        const fitW = Math.floor(Math.min(fr.width, availW, availH / ratio));
+        if (fitW > 120 && fitW < fr.width - 1) {
+          frame.style.setProperty('width', fitW + 'px', 'important');
+          frame.style.setProperty('max-width', '100%', 'important');
+          if (cs0.aspectRatio !== 'auto') frame.style.setProperty('height', 'auto', 'important');
+          frame.dataset.kitFitted = String(fitW);
+        } else {
+          delete frame.dataset.kitFitted;
+        }
+      });
+    });
+  }
+  let boardFitQueued = false;
+  function queueBoardFit() {
+    if (boardFitQueued) return; boardFitQueued = true;
+    requestAnimationFrame(() => { boardFitQueued = false; boardFitAll(); requestAnimationFrame(boardFitAll); });
+  }
+  function watchBoardFit(root) {
+    window.addEventListener('resize', queueBoardFit);
+    window.addEventListener('orientationchange', queueBoardFit);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queueBoardFit);
+      root.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen, .kit-side').forEach((n) => ro.observe(n));
+    }
+    if (window.MutationObserver) new MutationObserver(queueBoardFit).observe(root, {attributes: true, attributeFilter: ['hidden', 'class'], subtree: true});
+    queueBoardFit();
+  }
+
   function mount(root, options) {
     if (current) current.destroy();
     const node = asElement(root);
@@ -2032,6 +2097,7 @@ html, body { margin: 0; padding: 0; }
     };
     current = state;
     makeHeader(state);
+    watchBoardFit(node);
     return window.Kit;
   }
 
@@ -2147,11 +2213,10 @@ html, body { margin: 0; padding: 0; }
     { id: 'words-hurt', text: 'ひどい ことばを いう' }
   ];
   var LEVELS = [
-    { value: 1, text: 'ちょっと' },
-    { value: 2, text: 'すこし おおきい' },
-    { value: 3, text: 'おおきい' },
-    { value: 4, text: 'とても おおきい' },
-    { value: 5, text: 'いちばん おおきい' }
+    { id: 'small', value: 1, text: 'ちいさい' },
+    { id: 'big', value: 3, text: 'おおきい' },
+    { id: 'very-big', value: 5, text: 'とても おおきい' },
+    { id: 'unknown', value: 3, text: 'わからない' }
   ];
 
   function makeRng(seed) {
@@ -2170,20 +2235,17 @@ html, body { margin: 0; padding: 0; }
     return pool[Math.max(0, Math.min(pool.length - 1, index))];
   }
   function actionChoices(rng, round) {
-    var addUnsafe = Number(round || 0) > 0 && Number(round || 0) % 3 === 0;
-    var choices = addUnsafe ? SAFE.slice(0, 3) : SAFE.slice(0, 4);
-    if (addUnsafe) {
-      var unsafe = UNSAFE[Math.floor((rng || Math.random)() * UNSAFE.length)];
-      var position = Math.floor((rng || Math.random)() * (choices.length + 1));
-      choices.splice(position, 0, { id: unsafe.id, text: unsafe.text, unsafe: true });
-    }
-    return choices;
+    var count = Number(round || 0) > 0 && Number(round || 0) % 3 === 0 ? 3 : 4;
+    return SAFE.slice(0, count).map(function (item) { return { id: item.id, text: item.text }; });
   }
   function isUnsafeAction(action) {
     return !!(action && UNSAFE.some(function (item) { return item.id === action.id; }));
   }
   function unsafeMessage() {
-    return 'たたきたく なるほど おおきい きもち だったんだね。たたくと けがを するよ。';
+    return 'そうしたいほど おおきい きもち だったんだね。きもちは そのままで いいよ。からだや ものを きずつけない ほうほうを えらぼう。';
+  }
+  function isBodyCondition(text) {
+    return /いたい|つらい/.test(String(text || ''));
   }
   function safeRetryChoices() {
     return SAFE.filter(function (item) {
@@ -2245,6 +2307,7 @@ html, body { margin: 0; padding: 0; }
     actionChoices: actionChoices,
     isUnsafeAction: isUnsafeAction,
     unsafeMessage: unsafeMessage,
+    isBodyCondition: isBodyCondition,
     safeRetryChoices: safeRetryChoices,
     evaluateUnsafeChoice: evaluateUnsafeChoice,
     breathingGuide: breathingGuide,
@@ -2267,7 +2330,7 @@ html, body { margin: 0; padding: 0; }
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var breathTimer = null;
   var state = {
-    screen: 'home', scene: null, body: [], level: null, method: null,
+    screen: 'home', scene: null, body: [], level: null, levelChoice: null, method: null, now: null,
     breath: 0, actions: null, actionSelected: null, warning: false, list: [], persist: false,
     round: 2, sound: false, call: false, sleep: false, meter: false, reduceMotion: false, methodSaved: false,
     sceneMore: false, bodyMore: false, feedback: ''
@@ -2382,9 +2445,10 @@ html, body { margin: 0; padding: 0; }
       return '<div class="thermometer thermometer-empty" aria-label="きもちの メーター まだ えらんでいない"><div class="thermo-stem"></div><div class="thermo-copy"><span>まだ えらんでいない</span></div></div>';
     }
     var level = state.level;
-    var labels = ['ちょっと', 'すこし おおきい', 'おおきい', 'とても おおきい', 'いちばん おおきい'];
     var colors = ['#2F5D8A', '#5379A0', '#E3B23C', '#D9773B', '#C2463F'];
-    return '<div class="thermometer" aria-label="きもちの メーター ' + level + ' ' + labels[level - 1] + '"><div class="thermo-stem" style="--level:' + level + ';--thermo-color:' + colors[level - 1] + '"><i class="thermo-fill"></i></div><div class="thermo-copy"><strong>' + level + '</strong><span>' + nw(labels[level - 1]) + '</span></div></div>';
+    var selected = logic.LEVELS.filter(function (item) { return item.id === state.levelChoice; })[0];
+    var label = selected ? selected.text : 'わからない';
+    return '<div class="thermometer" aria-label="きもちの メーター ' + esc(label) + '"><div class="thermo-stem" style="--level:' + level + ';--thermo-color:' + colors[level - 1] + '"><i class="thermo-fill"></i></div><div class="thermo-copy"><span>' + nw(label) + '</span></div></div>';
   }
   function sceneLabel(item) {
     var labels = {
@@ -2443,7 +2507,7 @@ html, body { margin: 0; padding: 0; }
   }
   function level() {
     var cards = logic.LEVELS.map(function (item) {
-      return '<button class="kimochi-choice kit-panel ' + (state.level === item.value ? 'selected' : '') + '" data-level="' + item.value + '" aria-pressed="' + String(state.level === item.value) + '"><strong class="level-number kit-num">' + item.value + '</strong><span class="card-title">' + nw(item.text) + '</span></button>';
+      return '<button class="kimochi-choice kit-panel ' + (state.levelChoice === item.id ? 'selected' : '') + '" data-level="' + item.value + '" data-level-choice="' + item.id + '" aria-pressed="' + String(state.levelChoice === item.id) + '"><span class="card-title">' + nw(item.text) + '</span></button>';
     }).join('');
     return flowPage(words.level, 3, '<div class="prompt"><h2>どのくらい おおきい きもちかな？</h2></div><div class="kimochi-grid scale">' + cards + '</div><div class="kimochi-bottom"><button class="kit-btn-secondary" data-a="level-skip">とばす</button><button class="kit-btn-primary" data-a="level-next">つぎへ</button></div>');
   }
@@ -2463,21 +2527,18 @@ html, body { margin: 0; padding: 0; }
   }
   function nowPage() {
     var cards = [['changed', 'かわった', 'face'], ['same', 'かわらない', 'chest'], ['unknown', 'わからない', 'question']].map(function (item) {
-      return '<button class="kimochi-choice kit-panel" data-now="' + item[0] + '" aria-pressed="false">' + icon(item[2]) + '<span class="card-title">' + nw(item[1]) + '</span></button>';
+      return '<button class="kimochi-choice kit-panel ' + (state.now === item[0] ? 'selected' : '') + '" data-now="' + item[0] + '" aria-pressed="' + String(state.now === item[0]) + '">' + icon(item[2]) + '<span class="card-title">' + nw(item[1]) + '</span></button>';
     }).join('');
     return flowPage(words.now, 5, '<div class="prompt"><h2>ためして みて、いまは どう？</h2></div><div class="kimochi-grid now-grid">' + cards + '</div>');
   }
   function actions() {
     if (!state.actions) state.actions = logic.actionChoices(rng, state.round);
-    var kinds = { leave: 'leave', 'say-stop': 'mouth', 'tell-adult': 'adult', help: 'adult', wait: 'face', hit: 'fist', throw: 'fist', 'words-hurt': 'mouth' };
+    var kinds = { leave: 'leave', 'say-stop': 'mouth', 'tell-adult': 'adult', help: 'adult', wait: 'face' };
     function actionCard(item) {
-      return '<button class="kimochi-choice kit-panel action ' + (item.unsafe ? 'unsafe' : '') + (state.actionSelected === item.id && !item.unsafe ? ' selected' : '') + '" data-action-id="' + item.id + '" aria-pressed="' + String(state.actionSelected === item.id && !item.unsafe) + '">' + artImage('action-' + item.id, 'icon-art', function () { return fallbackIcon(kinds[item.id] || 'face', 'icon'); }) + '<span class="card-title">' + nw(item.text) + '</span></button>';
+      return '<button class="kimochi-choice kit-panel action' + (state.actionSelected === item.id ? ' selected' : '') + '" data-action-id="' + item.id + '" aria-pressed="' + String(state.actionSelected === item.id) + '">' + artImage('action-' + item.id, 'icon-art', function () { return fallbackIcon(kinds[item.id] || 'face', 'icon'); }) + '<span class="card-title">' + nw(item.text) + '</span></button>';
     }
-    var safe = state.actions.filter(function (item) { return !item.unsafe; }).map(actionCard).join('');
-    var unsafe = state.actions.filter(function (item) { return item.unsafe; }).map(actionCard).join('');
-    var warning = state.warning ? '<div class="notice" role="alert"><p>' + nw(logic.unsafeMessage()) + '</p></div>' : '';
-    var unsafeSection = unsafe ? '<section class="unsafe-actions"><h3>たたきたくなる きもち</h3><p class="quiet">「たたく」は こうどうです。きもちが あっても、からだを まもる ほうほうを えらびます。</p><div class="kimochi-grid action-grid">' + unsafe + '</div></section>' : '';
-    return flowPage(words.action, 6, '<div class="prompt"><h2>つぎに どうする？</h2></div>' + warning + '<section class="safe-actions"><h3>あんぜんな ほうほう</h3><div class="kimochi-grid action-grid">' + safe + '</div></section>' + (state.warning ? '' : unsafeSection) + '<div class="kimochi-bottom"><button class="kit-btn-secondary" data-a="action-skip">とばす</button></div>');
+    var safe = state.actions.map(actionCard).join('');
+    return flowPage(words.action, 6, '<div class="prompt"><h2>つぎに どうする？</h2></div><section class="safe-actions"><h3>あんぜんな ほうほう</h3><div class="kimochi-grid action-grid">' + safe + '</div></section><div class="kimochi-bottom"><button class="kit-btn-secondary" data-a="action-skip">とばす</button></div>');
   }
   function rest() {
     return '<main class="kit-game-shell kimochi-shell"><section class="kit-game-main"><div class="kit-panel kimochi-message"><h2>ここで やすめます</h2>' + poco(true) + '<p>やめたくなったら、いつでも はじめへ。</p><button class="kit-btn-primary" data-a="wake">もどる</button></div></section>' + side() + '</main>';
@@ -2506,7 +2567,7 @@ html, body { margin: 0; padding: 0; }
       {group: 'みため', key: 'meter', label: 'たてなが メーターを つかう', type: 'switch', value: state.meter, onChange: function (value) { state.meter = Boolean(value); render(); }},
       {group: 'あそびかた', key: 'persist', label: 'えらんだ ほうほうを のこす', type: 'switch', value: state.persist, onChange: function (value) { state.persist = Boolean(value); }},
       {group: 'あそびかた', key: 'reduceMotion', label: 'うごきを へらす', type: 'switch', value: state.reduceMotion, onChange: function (value) { state.reduceMotion = Boolean(value); render(); }},
-      {group: 'おとなの方へ', key: 'adultInfo', label: '落ち着いているときに、職員やおうちの人と一緒に「ためしてみる」遊びです。強く怒っている最中・危ないときには使いません。危ないときはゲームをやめ、安全をまもり、近くの大人が手伝います。事業所の手順に従ってください。怒りはだれにでもある気持ちで、悪いものではありません。この遊びは診断や治療ではなく、怒りがおさまる・行動がよくなることを約束しません。困りごとが大きいときは、主治医や相談先へ。声かけは「そう かんじたんだね」「からだは どうなってた？」「いまは やすむ？ たすけを よぶ？」など。理由を問いつめず、本人が選んだ方法を大事にします。「やめて」と言えなくても悪くありません。言うと危ないときは、はなれて大人を呼べばよいです。', type: 'switch', value: false, onChange: null}
+      {group: 'おとなの方へ', key: 'adultInfo', label: '落ち着いているときに、職員やおうちの人と一緒に「ためしてみる」遊びです。強く怒っている最中・危ないときには使いません。危ないときはゲームをやめ、安全をまもり、近くの大人が手伝います。事業所の手順に従ってください。怒りはだれにでもある気持ちで、悪いものではありません。この遊びは診断や治療ではなく、怒りがおさまる・行動がよくなることを約束しません。困りごとが大きいときは、主治医や相談先へ。声かけは「そう かんじたんだね」「からだは どうなってた？」「いまは やすむ？ たすけを よぶ？」など。理由を問いつめず、本人が選んだ方法を大事にします。「やめて」と言えなくても悪くありません。言うと危ないときは、はなれて大人を呼べばよいです。危ない行動は選択肢に出しません。話題になった時は、気持ちを受け止めてから安全な方法を一緒に考えてください。', type: 'switch', value: false, onChange: null}
     ];
   }
   function mountKit() {
@@ -2529,7 +2590,11 @@ html, body { margin: 0; padding: 0; }
   }
   function showReflection() {
     saveMethod();
-    var lines = state.list.length ? state.list.map(function (item) { return 'ためしたい ほうほう：' + item; }) : ['えらんだ ほうほうは ありません。'];
+    var nowLabels = { changed: 'かわった', same: 'かわらない', unknown: 'わからない' };
+    var initial = (logic.LEVELS.filter(function (item) { return item.id === state.levelChoice; })[0] || {text: 'わからない'}).text;
+    var current = nowLabels[state.now] || 'わからない';
+    var change = 'さいしょ：' + initial + ' → いま：' + current;
+    var lines = [change].concat(state.list.length ? state.list.map(function (item) { return 'ためしたい ほうほう：' + item; }) : ['えらんだ ほうほうは ありません。']);
     Kit.showResult({
       headline: 'ふりかえり',
       lines: lines.concat(['ここで やめても だいじょうぶです。']),
@@ -2555,7 +2620,7 @@ html, body { margin: 0; padding: 0; }
   function start() {
     stopBreath();
     state.screen = 'scene'; state.round += 1; state.scene = null; state.body = [];
-    state.level = null; state.method = null; state.breath = 0; state.actions = null; state.actionSelected = null;
+    state.level = null; state.levelChoice = null; state.method = null; state.now = null; state.breath = 0; state.actions = null; state.actionSelected = null;
     state.warning = false; state.list = []; state.methodSaved = false; state.sleep = false; state.call = false;
     state.sceneMore = false; state.bodyMore = false; state.feedback = '';
     render(); say('ばめんを えらびます');
@@ -2611,11 +2676,11 @@ html, body { margin: 0; padding: 0; }
       var bodyChoice = logic.BODY_CHOICES[Number(button.getAttribute('data-body'))];
       var bodyIndex = state.body.indexOf(bodyChoice);
       if (bodyIndex >= 0) state.body.splice(bodyIndex, 1); else state.body.push(bodyChoice);
-      state.feedback = bodyIndex >= 0 ? 'はずしても だいじょうぶだよ' : 'からだの かんじを えらべたね';
+      state.feedback = bodyIndex >= 0 ? 'はずしても だいじょうぶだよ' : logic.isBodyCondition(bodyChoice) ? 'からだが つらい ときは、おとなに つたえよう。' : 'からだの かんじを えらべたね';
       render(); return;
     }
     if (action === 'body-next') return go('level');
-    if (button.hasAttribute('data-level')) { state.level = Number(button.getAttribute('data-level')); state.feedback = 'きもちの おおきさを えらべたね'; render(); return; }
+    if (button.hasAttribute('data-level')) { state.level = Number(button.getAttribute('data-level')); state.levelChoice = button.getAttribute('data-level-choice'); state.feedback = 'おしえて くれて ありがとう。'; render(); return; }
     if (action === 'level-skip' || action === 'level-next') return go('method');
     if (button.hasAttribute('data-method')) {
       state.method = logic.METHODS.filter(function (item) { return item.id === button.getAttribute('data-method'); })[0];
@@ -2623,13 +2688,12 @@ html, body { margin: 0; padding: 0; }
     }
     if (button.hasAttribute('data-breath')) { chooseBreath(button.getAttribute('data-breath')); return; }
     if (action === 'method-stop' || action === 'method-next') { saveMethod(); return go('now'); }
-    if (button.hasAttribute('data-now')) { state.feedback = 'いまの かんじを おしえてくれて ありがとう'; return go('action'); }
+    if (button.hasAttribute('data-now')) { state.now = button.getAttribute('data-now'); state.feedback = 'いまの かんじを おしえてくれて ありがとう'; return go('action'); }
     if (button.hasAttribute('data-action-id')) {
       var id = button.getAttribute('data-action-id');
-      var selected = logic.SAFE_ACTIONS.concat(logic.UNSAFE_ACTIONS).filter(function (item) { return item.id === id; })[0];
+      if (!logic.SAFE_ACTIONS.some(function (item) { return item.id === id; })) return;
       state.actionSelected = id;
-      if (logic.isUnsafeAction(selected)) { state.warning = true; state.feedback = ''; render(); say(logic.unsafeMessage()); }
-      else { state.warning = false; state.feedback = 'えらべたね。ためしてみよう'; showReflection(); }
+      state.warning = false; state.feedback = 'えらべたね。ためしてみよう'; showReflection();
       return;
     }
     if (action === 'action-skip') return showReflection();

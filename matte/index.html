@@ -107,7 +107,9 @@
   --kit-radius-button: 14px;
   --kit-radius-card: 20px;
   --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
-  --kit-header-height: 72px;
+  /* 上の帯＝ボタン64px＋上下8pxずつ＋端の切り欠き。帯からボタンがはみ出して盤にかぶらないように */
+  --kit-safe-top: env(safe-area-inset-top, 0px);
+  --kit-header-height: calc(80px + var(--kit-safe-top));
   --kit-side-width: 320px;
   --kit-side-font-size: 20px;
   --kit-score-number-size: 40px;
@@ -170,7 +172,7 @@
   gap: 16px;
   height: var(--kit-header-height);
   min-height: 0;
-  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  padding: calc(8px + var(--kit-safe-top)) max(32px, env(safe-area-inset-right)) 8px max(32px, env(safe-area-inset-left));
   border-bottom: var(--kit-border-width) solid var(--kit-line);
   background: var(--kit-paper);
 }
@@ -363,8 +365,8 @@
 #kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
 
 @media (max-width: 900px) {
-  #kit-root { --kit-header-height: 64px; }
-  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root { --kit-header-height: calc(80px + var(--kit-safe-top)); }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
   #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
   #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
@@ -386,18 +388,18 @@
 }
 
 @media (max-width: 599px) {
-  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: max(4px, env(safe-area-inset-right)); padding-left: max(4px, env(safe-area-inset-left)); }
   #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
   #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
   #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-back-icon { font-size: 28px; }
-  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 13px; font-weight: 700; }
   #kit-root .kit-header-actions { gap: 4px; }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-sound-label { display: none; }
   #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
   #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
-  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 12px; letter-spacing: -.06em; font-weight: 700; line-height: 1.1; }
   #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #kit-root .kit-side { gap: 6px; }
   #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
@@ -684,7 +686,7 @@
 @media (max-width: 599px) {
   #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
   #kit-root .kit-score-card { min-height: 104px; }
-  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-sound-text { font-size: 12px; letter-spacing: -.06em; font-weight: 700; }
   #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
 }
 /* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
@@ -1771,6 +1773,69 @@
     if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
   }
 
+  // 盤を、遊ぶ画面の残りの場所に収める（上の帯や番・点数の欄に盤がかぶらないように）。
+  // 縦横の比が決まっている盤の枠（.kit-board-frame か data-kit-fit）だけに効かせる。
+  function boardFitAll() {
+    const visible = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const px = (v) => parseFloat(v) || 0;
+    document.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen').forEach((shell) => {
+      if (!visible(shell)) return;
+      shell.querySelectorAll('.kit-board-frame, [data-kit-fit]').forEach((frame) => {
+        if (frame.closest('.kit-modal, .kit-howto, .kit-result') || frame.hasAttribute('data-kit-nofit')) return;
+        const cs0 = getComputedStyle(frame);
+        if (cs0.aspectRatio === 'auto' && !frame.hasAttribute('data-kit-fit')) return;
+        let main = frame; while (main.parentElement && main.parentElement !== shell) main = main.parentElement;
+        if (main.parentElement !== shell) return;
+        frame.style.removeProperty('width'); frame.style.removeProperty('max-width'); frame.style.removeProperty('height');
+        const fr = frame.getBoundingClientRect(); if (!fr.width || !fr.height) return;
+        const ratio = fr.height / fr.width;
+        const scs = getComputedStyle(shell); const sr = shell.getBoundingClientRect();
+        const rowGap = px(scs.rowGap); const colGap = px(scs.columnGap);
+        const mr = main.getBoundingClientRect(); const mcs = getComputedStyle(main);
+        let availH = sr.height - px(scs.paddingTop) - px(scs.paddingBottom) - px(scs.borderTopWidth) - px(scs.borderBottomWidth);
+        let availW = mr.width - px(mcs.paddingLeft) - px(mcs.paddingRight);
+        // 同じ列に積まれた欄の高さを引く
+        [...shell.children].forEach((c) => {
+          if (c === main || !visible(c) || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed') return;
+          const r = c.getBoundingClientRect();
+          const overlapX = Math.min(r.right, mr.right) - Math.max(r.left, mr.left);
+          if (overlapX > 8) availH -= r.height + rowGap;
+        });
+        availH -= px(mcs.paddingTop) + px(mcs.paddingBottom);
+        // 遊ぶ所の中で盤の上下に積まれた物（持ち駒など）の高さを引く
+        if (main !== frame) {
+          let top = Infinity, bottom = -Infinity;
+          [...main.children].forEach((c) => { if (!visible(c) || ['absolute', 'fixed'].includes(getComputedStyle(c).position)) return; const r = c.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+          if (bottom > top) availH -= Math.max(0, (bottom - top) - fr.height);
+        }
+        const fitW = Math.floor(Math.min(fr.width, availW, availH / ratio));
+        if (fitW > 120 && fitW < fr.width - 1) {
+          frame.style.setProperty('width', fitW + 'px', 'important');
+          frame.style.setProperty('max-width', '100%', 'important');
+          if (cs0.aspectRatio !== 'auto') frame.style.setProperty('height', 'auto', 'important');
+          frame.dataset.kitFitted = String(fitW);
+        } else {
+          delete frame.dataset.kitFitted;
+        }
+      });
+    });
+  }
+  let boardFitQueued = false;
+  function queueBoardFit() {
+    if (boardFitQueued) return; boardFitQueued = true;
+    requestAnimationFrame(() => { boardFitQueued = false; boardFitAll(); requestAnimationFrame(boardFitAll); });
+  }
+  function watchBoardFit(root) {
+    window.addEventListener('resize', queueBoardFit);
+    window.addEventListener('orientationchange', queueBoardFit);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queueBoardFit);
+      root.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen, .kit-side').forEach((n) => ro.observe(n));
+    }
+    if (window.MutationObserver) new MutationObserver(queueBoardFit).observe(root, {attributes: true, attributeFilter: ['hidden', 'class'], subtree: true});
+    queueBoardFit();
+  }
+
   function mount(root, options) {
     if (current) current.destroy();
     const node = asElement(root);
@@ -1801,6 +1866,7 @@
     };
     current = state;
     makeHeader(state);
+    watchBoardFit(node);
     return window.Kit;
   }
 
@@ -1942,6 +2008,15 @@
   @media (max-width: 599px) { html body #kit-root .kit-title-art { min-height: 170px !important; background-position: 78% 50% !important; } }
   /* art-gpt-portrait：縦長の iPad では絵を低くして、題名とボタンを1画面に収める */
   @media (min-width: 600px) and (max-aspect-ratio: 1/1) { html body #kit-root .kit-title-art { min-height: clamp(180px, 24vh, 300px) !important; } }
+</style>
+<style id="fit-1221">
+#kit-root #gameScreen .kit-game-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 599px) {
+  #kit-root #gameScreen .matte-round-panel { gap: 8px !important; padding: 10px !important; min-height: 0 !important; }
+  #kit-root #gameScreen .matte-animal-card { min-height: 0 !important; height: clamp(130px, 22dvh, 210px) !important; }
+  #kit-root #gameScreen .matte-animal-figure svg { height: 100% !important; width: auto !important; max-width: 100%; margin: 0 auto; }
+  #kit-root #gameScreen .matte-action { min-height: 96px !important; }
+}
 </style>
 </head>
 <body>
@@ -2087,8 +2162,8 @@
     function updateStatus(hint) { Kit.setTurn({label: paused ? 'ひとやすみ ちゅう' : 'いま あそんでいるよ', color:'#2f6b4f', shape:'circle'}); Kit.setHint(hint); }
     function renderWaiting() { $('animalFigure').innerHTML = waitingSvg(); $('cue').innerHTML = '<span class="matte-cue-dot wait"></span><span>つぎを まっているよ</span>'; $('actionButton').textContent = 'まっているよ'; $('actionButton').disabled = true; updateStatus('つぎの どうぶつを まってね。'); }
     function currentItem() { return sequence[current]; }
-    function renderRound() { clearTimeout(roundTimer); const item = currentItem(); if (!item) return finish(); updateProgress(); const red = item.cue === 'red'; $('animalFigure').innerHTML = animalSvg(item.animal, item.hasPillow, red && !item.hasPillow, item.hasPillow); $('cue').innerHTML = `<span class="matte-cue-dot ${red ? 'red' : ''}"></span><span>${red ? 'あかい ぼうしなら おしてね' : 'みどりなら おしてね'}</span>`; $('actionButton').textContent = red ? 'あかい ぼうしなら おす' : 'みどりなら おす'; $('actionButton').setAttribute('aria-label', red ? 'あかい ぼうしの どうぶつを とおす' : 'みどりの どうぶつを とおす'); $('actionButton').disabled = false; $('feedback').textContent = ''; updateStatus(item.hasPillow ? 'ねていたら おさずに みおくろう。' : (red ? 'あかい ぼうしなら おそう。' : 'みどりなら おそう。')); if (item.hasPillow) roundTimer = setTimeout(() => resolveRound('wait', true), item.waitMs); if (settings.speech) speak(item.hasPillow ? 'ねている どうぶつは みおくろう' : 'みどりなら おしてね'); }
-    function resolveRound(action, automatic) { if (!active) return; clearTimeout(roundTimer); const item = currentItem(); if (!item) return; const result = G.judgeAction(item, action); history.push(result.correct); if (result.correct && item.canGo) { goCount++; tone('go'); $('feedback').textContent = 'すすめたね。みどりを みつけたね。'; } else if (!item.canGo && !automatic) $('feedback').textContent = 'おやすみの ひとは じぶんで とおるよ。みてみよう。'; else if (!item.canGo) { waitCount++; tone('wait'); $('feedback').textContent = 'おやすみを まてたね。'; } else $('feedback').textContent = 'もういちど みてみよう。ゲートの まえで まっているよ。'; const delay = reduced() ? 0 : result.correct ? 420 : 520; active = false; renderWaiting(); roundTimer = setTimeout(() => { current++; active = true; if (current >= sequence.length) finish(); else { if (sequence[current].cue === 'red' && !ruleAnnounced) { $('ruleStrip').textContent = 'こんどから あかい ぼうしが とおるよ。'; ruleAnnounced = true; } renderRound(); } }, delay); }
+    function renderRound() { clearTimeout(roundTimer); const item = currentItem(); if (!item) return finish(); updateProgress(); const red = item.cue === 'red'; $('animalFigure').innerHTML = animalSvg(item.animal, item.hasPillow, red && !item.hasPillow, item.hasPillow); $('cue').innerHTML = `<span class="matte-cue-dot ${red ? 'red' : ''}"></span><span>${red ? 'あかい ぼうしなら おしてね' : 'みどりなら おしてね'}</span>`; $('actionButton').textContent = red ? 'あかい ぼうしなら おす' : 'みどりなら おす'; $('actionButton').setAttribute('aria-label', red ? 'あかい ぼうしの どうぶつを とおす' : 'みどりの どうぶつを とおす'); $('actionButton').disabled = false; $('feedback').textContent = ''; updateStatus(item.hasPillow ? 'ねていたら おさずに みおくろう。' : (red ? 'あかい ぼうしなら おそう。' : 'みどりなら おそう。')); if (item.hasPillow) roundTimer = setTimeout(() => resolveRound('wait', true), item.waitMs); if (settings.speech) speak(item.hasPillow ? 'ねている どうぶつは みおくろう' : (red ? 'あかい ぼうしなら おしてね' : 'みどりなら おしてね')); }
+    function resolveRound(action, automatic) { if (!active) return; clearTimeout(roundTimer); const item = currentItem(); if (!item) return; const result = G.judgeAction(item, action); history.push(result.correct); if (result.correct && item.canGo) { goCount++; tone('go'); $('feedback').textContent = item.cue === 'red' ? 'すすめたね。あかい ぼうしを みつけたね。' : 'すすめたね。みどりを みつけたね。'; } else if (!item.canGo && !automatic) $('feedback').textContent = 'おやすみの ひとは じぶんで とおるよ。みてみよう。'; else if (!item.canGo) { waitCount++; tone('wait'); $('feedback').textContent = 'おやすみを まてたね。'; } else $('feedback').textContent = 'もういちど みてみよう。ゲートの まえで まっているよ。'; const delay = reduced() ? 0 : result.correct ? 420 : 520; active = false; renderWaiting(); roundTimer = setTimeout(() => { current++; active = true; if (current >= sequence.length) finish(); else { if (sequence[current].cue === 'red' && !ruleAnnounced) { $('ruleStrip').textContent = 'こんどから あかい ぼうしが とおるよ。'; ruleAnnounced = true; } renderRound(); } }, delay); }
     function startGame() { const seed = new URLSearchParams(location.search).get('seed') || 1; const level = settings.difficulty === 'easy' ? 0 : settings.difficulty === 'steady' ? 2 : Number(settings.autoLevel) || 1; sequence = G.createSequence(seed, level, settings.count, false); current = 0; goCount = 0; waitCount = 0; history = []; ruleAnnounced = false; paused = false; active = true; $('pauseButton').textContent = 'やすむ'; $('ruleStrip').textContent = 'どうぶつを よくみてね。'; setScreen('game'); renderRound(); }
     function resultFigure() { return svgElement(animalSvg('くま', false, false, false), 'できた どうぶつ'); }
     function finish() { active = false; clearTimeout(roundTimer); roundTimer = null; const records = load(RECORDS, []); records.push({date:new Date().toLocaleDateString('ja-JP'), count:sequence.length, go:goCount, wait:waitCount, play:'まって・すすめ'}); save(RECORDS, records.slice(-30)); if (settings.difficulty === 'auto') { settings.autoLevel = G.difficultyForHistory(settings.autoLevel, history, false); save(STORE, settings); } const doneLines = []; if (goCount > 0) doneLines.push('みどりの ときに、ボタンを おせたね。'); if (waitCount > 0) doneLines.push('ねている どうぶつを、まって みおくれたね。'); if (!doneLines.length) doneLines.push('さいごまで いっしょに みられたね。'); Kit.showResult({headline:'さいごまで できたね', lines:doneLines, figure:resultFigure, scores:[{label:'おせた', value:goCount + 'かい', color:'#2f6b4f', shape:'triangle'},{label:'まてた', value:waitCount + 'かい', color:'#2f5d8a', shape:'circle'}], primary:{label:'もういちど あそぶ', onClick:startGame}, secondary:{label:'さいしょの がめんへ', onClick:() => setScreen('home')}}); }

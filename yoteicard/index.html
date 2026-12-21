@@ -28,7 +28,9 @@
   --kit-radius-button: 14px;
   --kit-radius-card: 20px;
   --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
-  --kit-header-height: 72px;
+  /* 上の帯＝ボタン64px＋上下8pxずつ＋端の切り欠き。帯からボタンがはみ出して盤にかぶらないように */
+  --kit-safe-top: env(safe-area-inset-top, 0px);
+  --kit-header-height: calc(80px + var(--kit-safe-top));
   --kit-side-width: 320px;
   --kit-side-font-size: 20px;
   --kit-score-number-size: 40px;
@@ -91,7 +93,7 @@
   gap: 16px;
   height: var(--kit-header-height);
   min-height: 0;
-  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  padding: calc(8px + var(--kit-safe-top)) max(32px, env(safe-area-inset-right)) 8px max(32px, env(safe-area-inset-left));
   border-bottom: var(--kit-border-width) solid var(--kit-line);
   background: var(--kit-paper);
 }
@@ -284,8 +286,8 @@
 #kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
 
 @media (max-width: 900px) {
-  #kit-root { --kit-header-height: 64px; }
-  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root { --kit-header-height: calc(80px + var(--kit-safe-top)); }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
   #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
   #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
@@ -307,18 +309,18 @@
 }
 
 @media (max-width: 599px) {
-  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: max(4px, env(safe-area-inset-right)); padding-left: max(4px, env(safe-area-inset-left)); }
   #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
   #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
   #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-back-icon { font-size: 28px; }
-  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 13px; font-weight: 700; }
   #kit-root .kit-header-actions { gap: 4px; }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-sound-label { display: none; }
   #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
   #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
-  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 12px; letter-spacing: -.06em; font-weight: 700; line-height: 1.1; }
   #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #kit-root .kit-side { gap: 6px; }
   #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
@@ -605,7 +607,7 @@
 @media (max-width: 599px) {
   #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
   #kit-root .kit-score-card { min-height: 104px; }
-  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-sound-text { font-size: 12px; letter-spacing: -.06em; font-weight: 700; }
   #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
 }
 /* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
@@ -1692,6 +1694,69 @@
     if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
   }
 
+  // 盤を、遊ぶ画面の残りの場所に収める（上の帯や番・点数の欄に盤がかぶらないように）。
+  // 縦横の比が決まっている盤の枠（.kit-board-frame か data-kit-fit）だけに効かせる。
+  function boardFitAll() {
+    const visible = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const px = (v) => parseFloat(v) || 0;
+    document.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen').forEach((shell) => {
+      if (!visible(shell)) return;
+      shell.querySelectorAll('.kit-board-frame, [data-kit-fit]').forEach((frame) => {
+        if (frame.closest('.kit-modal, .kit-howto, .kit-result') || frame.hasAttribute('data-kit-nofit')) return;
+        const cs0 = getComputedStyle(frame);
+        if (cs0.aspectRatio === 'auto' && !frame.hasAttribute('data-kit-fit')) return;
+        let main = frame; while (main.parentElement && main.parentElement !== shell) main = main.parentElement;
+        if (main.parentElement !== shell) return;
+        frame.style.removeProperty('width'); frame.style.removeProperty('max-width'); frame.style.removeProperty('height');
+        const fr = frame.getBoundingClientRect(); if (!fr.width || !fr.height) return;
+        const ratio = fr.height / fr.width;
+        const scs = getComputedStyle(shell); const sr = shell.getBoundingClientRect();
+        const rowGap = px(scs.rowGap); const colGap = px(scs.columnGap);
+        const mr = main.getBoundingClientRect(); const mcs = getComputedStyle(main);
+        let availH = sr.height - px(scs.paddingTop) - px(scs.paddingBottom) - px(scs.borderTopWidth) - px(scs.borderBottomWidth);
+        let availW = mr.width - px(mcs.paddingLeft) - px(mcs.paddingRight);
+        // 同じ列に積まれた欄の高さを引く
+        [...shell.children].forEach((c) => {
+          if (c === main || !visible(c) || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed') return;
+          const r = c.getBoundingClientRect();
+          const overlapX = Math.min(r.right, mr.right) - Math.max(r.left, mr.left);
+          if (overlapX > 8) availH -= r.height + rowGap;
+        });
+        availH -= px(mcs.paddingTop) + px(mcs.paddingBottom);
+        // 遊ぶ所の中で盤の上下に積まれた物（持ち駒など）の高さを引く
+        if (main !== frame) {
+          let top = Infinity, bottom = -Infinity;
+          [...main.children].forEach((c) => { if (!visible(c) || ['absolute', 'fixed'].includes(getComputedStyle(c).position)) return; const r = c.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+          if (bottom > top) availH -= Math.max(0, (bottom - top) - fr.height);
+        }
+        const fitW = Math.floor(Math.min(fr.width, availW, availH / ratio));
+        if (fitW > 120 && fitW < fr.width - 1) {
+          frame.style.setProperty('width', fitW + 'px', 'important');
+          frame.style.setProperty('max-width', '100%', 'important');
+          if (cs0.aspectRatio !== 'auto') frame.style.setProperty('height', 'auto', 'important');
+          frame.dataset.kitFitted = String(fitW);
+        } else {
+          delete frame.dataset.kitFitted;
+        }
+      });
+    });
+  }
+  let boardFitQueued = false;
+  function queueBoardFit() {
+    if (boardFitQueued) return; boardFitQueued = true;
+    requestAnimationFrame(() => { boardFitQueued = false; boardFitAll(); requestAnimationFrame(boardFitAll); });
+  }
+  function watchBoardFit(root) {
+    window.addEventListener('resize', queueBoardFit);
+    window.addEventListener('orientationchange', queueBoardFit);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queueBoardFit);
+      root.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen, .kit-side').forEach((n) => ro.observe(n));
+    }
+    if (window.MutationObserver) new MutationObserver(queueBoardFit).observe(root, {attributes: true, attributeFilter: ['hidden', 'class'], subtree: true});
+    queueBoardFit();
+  }
+
   function mount(root, options) {
     if (current) current.destroy();
     const node = asElement(root);
@@ -1722,6 +1787,7 @@
     };
     current = state;
     makeHeader(state);
+    watchBoardFit(node);
     return window.Kit;
   }
 
@@ -2057,6 +2123,16 @@
   /* art-gpt-portrait：縦長の iPad では絵を低くして、題名とボタンを1画面に収める */
   @media (min-width: 600px) and (max-aspect-ratio: 1/1) { html body #kit-root .kit-title-art { min-height: clamp(180px, 24vh, 300px) !important; } }
 </style>
+<style id="fit-1221">
+#kit-root #gameScreen .yotei-game-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: start; }
+#kit-root #gameScreen .yotei-board-frame { height: auto !important; }
+#kit-root #gameScreen .yotei-board { height: auto !important; min-height: 0 !important; grid-template-rows: auto auto !important; }
+#kit-root #gameScreen .schedule-row { min-height: 0 !important; grid-template-rows: auto !important; }
+#kit-root #gameScreen .card-pool { grid-auto-rows: auto !important; }
+#kit-root #gameScreen .schedule-slot { min-height: clamp(92px, 18dvh, 150px) !important; }
+#kit-root .schedule-slot.kit-target::before { display: none; }
+#kit-root .schedule-slot.kit-target::after { top: auto; bottom: 10px; transform: translateX(-50%); }
+</style>
 </head>
 <body>
 <div id="kit-root">
@@ -2077,7 +2153,7 @@
   (() => {
     const CARD_LIST = [
       {id:'wake', label:'おきる', icon:'sun'}, {id:'meal', label:'あさごはん', icon:'meal'}, {id:'brush', label:'はみがき', icon:'brush'}, {id:'dress', label:'きがえ', icon:'dress'},
-      {id:'leave', label:'でかける', icon:'bag'}, {id:'school', label:'がっこう', icon:'school'}, {id:'study', label:'べんきょう', icon:'book'}, {id:'lunch', label:'きゅうしょく', icon:'meal'},
+      {id:'leave', label:'あるいて いく', icon:'bag'}, {id:'school', label:'がっこう', icon:'school'}, {id:'study', label:'べんきょう', icon:'book'}, {id:'lunch', label:'きゅうしょく', icon:'meal'},
       {id:'clean', label:'そうじ', icon:'broom'}, {id:'home', label:'かえる', icon:'home'}, {id:'snack', label:'おやつ', icon:'snack'}, {id:'park', label:'こうえん', icon:'park'},
       {id:'play', label:'あそぶ', icon:'ball'}, {id:'help', label:'てつだい', icon:'help'}, {id:'dinner', label:'ばんごはん', icon:'meal'}, {id:'bath', label:'おふろ', icon:'bath'},
       {id:'pajamas', label:'パジャマ', icon:'dress'}, {id:'read', label:'ほん', icon:'book'}, {id:'sleep', label:'ねる', icon:'moon'}, {id:'rain', label:'あめ', icon:'rain'},
@@ -2085,7 +2161,17 @@
     ];
     const DEFAULT_PLAN = ['wake','meal','school','park','sleep'];
     const CHANGE_PLAN = ['wake','meal','school','inside','sleep'];
-    const CHANGE_STEPS = ['notice','reason','feeling','action','replan','done'];
+    const CHANGE_STEPS = ['notice','reason','feeling','action','breathe','adult','replan','done'];
+    const REPLACEMENT_PLANS = {
+      rain: ['inside','read','play'],
+      holiday: ['inside','help','snack'],
+      car: ['leave','home','help']
+    };
+    const ACTION_PHRASES = {
+      replace: 'かわりの よていを えらんだね。',
+      breathe: 'しんこきゅうを えらんだね。',
+      ask: 'おとなに きくことを えらんだね。'
+    };
     const clone = (value) => JSON.parse(JSON.stringify(value));
     const cardById = (id) => CARD_LIST.find((card) => card.id === id) || null;
     const planForCount = (count = 5) => DEFAULT_PLAN.slice(0, count === 3 ? 3 : 5);
@@ -2093,16 +2179,20 @@
     const isOrderComplete = (order, target) => Array.isArray(order) && Array.isArray(target) && order.length === target.length && order.every((id, index) => id === target[index]);
     const orderSummary = (order, target) => ({placed: Array.isArray(order) ? order.filter(Boolean).length : 0, total: Array.isArray(target) ? target.length : 0, complete: isOrderComplete(order, target)});
     const changeFlowNext = (step, action = '') => {
+      if (step === 'action' && ['replace','かわりの よていを えらぶ'].includes(action)) return 'replan';
+      if (step === 'action' && ['breathe','しんこきゅう'].includes(action)) return 'breathe';
+      if (step === 'action' && ['ask','おとなに きく'].includes(action)) return 'adult';
+      if (step === 'breathe' || step === 'adult') return 'replan';
       const index = CHANGE_STEPS.indexOf(step);
-      if (step === 'action' && action === 'もとの よていに もどす') return 'replan';
       return CHANGE_STEPS[Math.min(CHANGE_STEPS.length - 1, Math.max(0, index + 1))] || 'notice';
     };
-    const replacementPlan = (reason = 'rain') => reason === 'holiday' ? ['wake','meal','inside','park','sleep'] : CHANGE_PLAN.slice();
+    const replacementPlan = (reason = 'rain') => (REPLACEMENT_PLANS[reason] || REPLACEMENT_PLANS.rain).slice();
+    const changeFeedback = (feeling = '', action = '') => `${feeling || 'わからない'} きもちだったね。${ACTION_PHRASES[action] || 'どうするかを えらんだね。'}`;
     const savePlanData = (ids) => JSON.stringify({version:3, ids:Array.isArray(ids) ? ids.filter((id) => cardById(id)).slice(0,5) : []});
     const readPlanData = (text) => { try { const value = JSON.parse(text); return value && value.version === 3 && Array.isArray(value.ids) ? value.ids.filter((id) => cardById(id)).slice(0,5) : []; } catch (_) { return []; } };
     const saveGameData = (state) => JSON.stringify({version:3, state:clone(state)});
     const readGameData = (text) => { try { const value = JSON.parse(text); return value && value.version === 3 && value.state && Array.isArray(value.state.target) ? value.state : null; } catch (_) { return null; } };
-    window.GameLogic = {CARD_LIST, DEFAULT_PLAN, CHANGE_PLAN, CHANGE_STEPS, cardById, planForCount, makePool, isOrderComplete, orderSummary, changeFlowNext, replacementPlan, savePlanData, readPlanData, saveGameData, readGameData};
+    window.GameLogic = {CARD_LIST, DEFAULT_PLAN, CHANGE_PLAN, CHANGE_STEPS, cardById, planForCount, makePool, isOrderComplete, orderSummary, changeFlowNext, replacementPlan, changeFeedback, savePlanData, readPlanData, saveGameData, readGameData};
   })();
   </script>
   <script>
@@ -2164,13 +2254,13 @@
       {title:'② じゅんばんを みる',text:'あさから よるまでの ながれを、ゆっくり みてみよう。',figure:()=>makeHowtoCards(['wake','meal','sleep'],2)},
       {title:'③ かわる ときも だいじょうぶ',text:'つぎの カードを どうする？ えらんで ならべます。',figure:()=>makeHowtoCards(['rain','inside','sleep'],0)}
     ]; }
-    function makeState(saved = null) { const custom=readSavedPlan(); const target=saved?.target || (custom.length >= 3 ? custom.slice(0, Number(settings.cardCount)===3 ? 3 : Math.min(5,custom.length)) : G.planForCount(Number(settings.cardCount))); return Object.assign({stage:'arrange',target,order:[],selected:null,pool:G.makePool(target),reason:'rain',flow:'notice',originalTarget:target.slice(),changed:false,rests:0},saved || {}); }
+    function makeState(saved = null) { const custom=readSavedPlan(); const target=saved?.target || (custom.length >= 3 ? custom.slice(0, Number(settings.cardCount)===3 ? 3 : Math.min(5,custom.length)) : G.planForCount(Number(settings.cardCount))); return Object.assign({stage:'arrange',target,order:[],selected:null,pool:G.makePool(target),reason:'rain',feeling:null,action:null,flow:'notice',originalTarget:target.slice(),changed:false,rests:0},saved || {}); }
     function applyScreen(screen) { ['titleScreen','prepScreen','customScreen','gameScreen','changeScreen','pauseScreen'].forEach(hide); show(screen); }
     function goHome() { state=null; applyScreen('titleScreen'); updateContinue(); Kit.setTurn({label:'',color:'#375a7f',shape:'circle'}); Kit.setHint(''); }
     function updateContinue() { $('continueButton').classList.toggle('hidden',!readSavedGame()); }
     function startPrep() { state=makeState(); applyScreen('prepScreen'); Kit.setTurn({label:'みとおし',color:'#d8943d',shape:'square'}); Kit.setHint('はじめる まえに ながれを みよう。'); }
     function startGame(saved = null) { state=makeState(saved); state.stage='arrange'; applyScreen('gameScreen'); render(); }
-    function startOrContinue() { const saved=readSavedGame(); startGame(saved); }
+    function startOrContinue() { const saved=readSavedGame(); if(!saved){startGame();return;} state=makeState(saved); if(state.stage==='change'){applyScreen('changeScreen');renderFlow();} else {state.stage='arrange';applyScreen('gameScreen');render();} }
     function renderSchedule() { const row=$('scheduleRow'),pool=$('cardPool'); row.replaceChildren(); pool.replaceChildren(); const count=state.target.length; row.style.setProperty('--schedule-count',String(count)); for(let index=0;index<count;index++){const slot=document.createElement('button');slot.type='button';slot.className='schedule-slot';slot.dataset.slot=String(index);slot.setAttribute('aria-label',`${index+1}ばんめの ばしょ`);slot.innerHTML=`<span class="schedule-number">${index+1}</span>`; const id=state.order[index]; if(id){const card=G.cardById(id),mini=document.createElement('span');mini.className='card-mini';mini.append(iconSvg(card.icon));slot.append(mini);slot.setAttribute('aria-label',`${index+1}ばんめ ${card.label}`);} else if(index===state.order.length){slot.classList.add('kit-target'); slot.addEventListener('click',()=>placeSelected(index));} else {slot.disabled=true;} if(state.selected && !id && index===state.order.length){slot.classList.add('selected-slot');} row.append(slot);}
       state.pool.forEach((card)=>{const button=document.createElement('button');button.type='button';button.className='plan-card';button.dataset.id=card.id;button.setAttribute('aria-label',`${card.label}を えらぶ`);button.setAttribute('aria-pressed',String(state.selected===card.id));button.disabled=state.order.includes(card.id);button.append(iconSvg(card.icon),document.createTextNode(card.label));button.addEventListener('click',()=>selectCard(card.id));pool.append(button);}); }
     function selectCard(id) { if(!state || state.stage!=='arrange' || state.order.includes(id)) return; state.selected=state.selected===id?null:id; Kit.setHint(state.selected?'カードを いれる ばしょを おしてね。':'カードを えらんでね。'); speak(state.selected ? `${G.cardById(id).label}を えらびました` : 'カードを えらんでね'); renderSchedule(); }
@@ -2179,9 +2269,9 @@
     function render() { if(!state)return; renderSchedule(); renderDots(); Kit.setTurn({label:state.selected?'いれる ばしょを おしてね。':'カードを えらんでね。',color:'#d8943d',shape:'square'}); Kit.setHint(''); saveGame(); }
     function openFlow() { applyScreen('changeScreen'); renderFlow(); }
     function flowButton(label, action, icon, extra='') { const button=document.createElement('button');button.type='button';button.className=`kit-btn-secondary flow-choice ${extra}`;button.dataset.action=action;button.append(iconSvg(icon),document.createTextNode(label));button.addEventListener('click',()=>handleFlow(action));return button; }
-    function renderFlow() { const panel=$('flowPanel');panel.replaceChildren(); const step=state.flow; Kit.setTurn({label:'よていの おしらせ',color:'#d8943d',shape:'triangle'}); if(step==='notice'){panel.innerHTML='<h2>よていが かわります</h2><div class="notice-picture"></div><p>このあと、よていが ひとつ かわります。</p><button class="kit-btn-primary" data-next="reason" type="button">つぎへ</button>';panel.querySelector('.notice-picture').append(iconSvg('rain'));panel.querySelector('[data-next]').addEventListener('click',()=>{state.flow='reason';renderFlow();});} else if(step==='reason'){panel.innerHTML='<h2>なにが あったのかな？</h2><p>りゆうの えを ひとつ えらびます。</p>';const grid=document.createElement('div');grid.className='reason-grid';[['あめ','rain'],['おやすみ','bed'],['くるまが こしょう','car']].forEach(([label,icon])=>grid.append(flowButton(label,label,icon)));panel.append(grid);} else if(step==='feeling'){panel.innerHTML='<h2>どんな きもち？</h2><p>どれを えらんでも だいじょうぶです。</p>';const grid=document.createElement('div');grid.className='feeling-grid';[['びっくり','sun'],['かなしい','rain'],['わからない','breathe'],['きいてみる','help']].forEach(([label,icon])=>grid.append(flowButton(label,label,icon)));panel.append(grid);} else if(step==='action'){panel.innerHTML='<h2>どうする？</h2><p>いま できそうな ことを えらびます。</p>';const grid=document.createElement('div');grid.className='action-grid';[['かわりの よていを えらぶ','replace','inside'],['ふかく いきを すう','breathe','breathe'],['おとなに きく','ask','help'],['もとの よていに もどす','もとの よていに もどす','home'],['やすむ','rest','bed']].forEach(([label,action,icon])=>grid.append(flowButton(label,action,icon,'wide')));panel.append(grid);} else if(step==='replan'){panel.innerHTML='<h2>あたらしい よてい</h2><p>かわりに する カードを おしてね。</p>';const grid=document.createElement('div');grid.className='reason-grid';['inside','read','play'].forEach((id)=>{const card=G.cardById(id);grid.append(flowButton(card.label,id,card.icon));});panel.append(grid);} }
-    function handleFlow(action) { if(state.flow==='reason'){state.reason=action==='おやすみ'?'holiday':action==='くるまが こしょう'?'car':'rain';state.flow='feeling';renderFlow();} else if(state.flow==='feeling'){state.flow='action';renderFlow();} else if(state.flow==='action'){state.flow='replan';renderFlow();} else if(state.flow==='replan'){const replacement=action;const index=Math.max(0,state.originalTarget.indexOf('park'));state.target=state.originalTarget.slice();if(index>=0)state.target[index]=replacement;state.order=[];state.pool=G.makePool(state.target,['brush','ball']);state.stage='arrange';applyScreen('gameScreen');render();Kit.setHint('あたらしい カードを ならべよう。');} }
-    function finishGame() { if(!state)return; state.stage='done'; removeKey(SAVE_KEY); saveRecord(); beep('finish'); applyScreen('titleScreen'); Kit.setTurn({label:'おしまい',color:'#375a7f',shape:'circle'}); Kit.setHint('さいごまで ならべたね。'); Kit.showResult({headline:'さいごまで ならべたね',lines:['あさから よるまでの ながれを みつけたね。','よていが かわっても、どうするかを えらべたね。'],figure:()=>makeHowtoCards(state.target,Math.min(2,state.target.length-1)),primary:{label:'もういちど あそぶ',onClick:startPrep},secondary:{label:'さいしょの がめんへ',onClick:goHome}}); }
+    function renderFlow() { const panel=$('flowPanel');panel.replaceChildren(); const step=state.flow; const feedback=G.changeFeedback(state.feeling,state.action); Kit.setTurn({label:'よていの おしらせ',color:'#d8943d',shape:'triangle'}); saveGame(); if(step==='notice'){panel.innerHTML='<h2>よていが かわります</h2><div class="notice-picture"></div><p>このあと、よていが ひとつ かわります。</p><button class="kit-btn-primary" data-next="reason" type="button">つぎへ</button>';panel.querySelector('.notice-picture').append(iconSvg('rain'));panel.querySelector('[data-next]').addEventListener('click',()=>{state.flow='reason';renderFlow();});} else if(step==='reason'){panel.innerHTML='<h2>なにが あったのかな？</h2><p>りゆうの えを ひとつ えらびます。</p>';const grid=document.createElement('div');grid.className='reason-grid';[['あめ','rain'],['おやすみ','bed'],['くるまが こしょう','car']].forEach(([label,icon])=>grid.append(flowButton(label,label,icon)));panel.append(grid);} else if(step==='feeling'){panel.innerHTML='<h2>どんな きもち？</h2><p>どれを えらんでも だいじょうぶです。</p>';const grid=document.createElement('div');grid.className='feeling-grid';[['びっくり','sun'],['かなしい','rain'],['がっかり','rain'],['わからない','breathe']].forEach(([label,icon])=>grid.append(flowButton(label,label,icon)));panel.append(grid);} else if(step==='action'){panel.innerHTML='<h2>どうする？</h2><p>いま できそうな ことを えらびます。</p>';const grid=document.createElement('div');grid.className='action-grid';[['かわりの よていを えらぶ','replace','inside'],['しんこきゅう','breathe','breathe'],['おとなに きく','ask','help']].forEach(([label,action,icon])=>grid.append(flowButton(label,action,icon,'wide')));panel.append(grid);} else if(step==='breathe'){panel.innerHTML=`<h2>しんこきゅう</h2><div class="notice-picture"></div><p>${feedback}</p><p>ゆっくり すって、ゆっくり はこう。</p><button class="kit-btn-primary" data-next="replan" type="button">つぎへ</button>`;panel.querySelector('.notice-picture').append(iconSvg('breathe'));panel.querySelector('[data-next]').addEventListener('click',()=>{state.flow='replan';renderFlow();});} else if(step==='adult'){panel.innerHTML=`<h2>おとなと いっしょに きめよう</h2><p>${feedback}</p><p>おとなと いっしょに、つぎを きめよう。</p><button class="kit-btn-primary" data-next="replan" type="button">つぎへ</button>`;panel.querySelector('[data-next]').addEventListener('click',()=>{state.flow='replan';renderFlow();});} else if(step==='replan'){panel.innerHTML=`<h2>あたらしい よてい</h2><p>${feedback}</p><p>かわりに する カードを おしてね。</p>`;const grid=document.createElement('div');grid.className='reason-grid';G.replacementPlan(state.reason).forEach((id)=>{const card=G.cardById(id);grid.append(flowButton(card.label,id,card.icon));});panel.append(grid);} }
+    function handleFlow(action) { if(state.flow==='reason'){state.reason=action==='おやすみ'?'holiday':action==='くるまが こしょう'?'car':'rain';state.flow='feeling';renderFlow();} else if(state.flow==='feeling'){state.feeling=action;state.flow='action';renderFlow();} else if(state.flow==='action'){state.action=action;state.flow=G.changeFlowNext('action',action);renderFlow();} else if(state.flow==='replan'){const replacement=action;const index=Math.max(0,state.originalTarget.indexOf('park'));state.target=state.originalTarget.slice();if(index>=0)state.target[index]=replacement;state.order=[];state.pool=G.makePool(state.target,['brush','ball']);state.stage='arrange';applyScreen('gameScreen');render();Kit.setHint('あたらしい カードを ならべよう。');} }
+    function finishGame() { if(!state)return; state.stage='done'; removeKey(SAVE_KEY); saveRecord(); beep('finish'); applyScreen('titleScreen'); Kit.setTurn({label:'おしまい',color:'#375a7f',shape:'circle'}); Kit.setHint('さいごまで ならべたね。'); const lines=['あさから よるまでの ながれを みつけたね。','よていが かわっても、どうするかを えらべたね。']; if(state.changed && state.feeling && state.action) lines.unshift(G.changeFeedback(state.feeling,state.action)); Kit.showResult({headline:'さいごまで ならべたね',lines,figure:()=>makeHowtoCards(state.target,Math.min(2,state.target.length-1)),primary:{label:'もういちど あそぶ',onClick:startPrep},secondary:{label:'さいしょの がめんへ',onClick:goHome}}); }
     function saveRecord() { let list=[]; try { const records=JSON.parse(localStorage.getItem(RECORD_KEY)||'[]'); if(Array.isArray(records))list=records; } catch (_) {} list.push({date:new Date().toISOString().slice(0,10),games:1,chosen:'よていの カード',rests:state?.rests||0,settings:{cardCount:Number(settings.cardCount),changePractice:Boolean(settings.changePractice)}}); saveJson(RECORD_KEY,list.slice(-30)); }
     function recordItems() { try { const records=JSON.parse(localStorage.getItem(RECORD_KEY)||'[]'); return Array.isArray(records)?records.slice(-10).reverse():[]; } catch (_) { return []; } }
     function refreshAdultTools(list) { list.replaceChildren(); const records=recordItems(); if(!records.length){const empty=document.createElement('li');empty.textContent='まだ ようすの 記録は ありません。';list.append(empty);return;} records.forEach((record)=>{const item=document.createElement('li');item.textContent=`${record.date}　あそんだ ${record.games||1}かい　${record.chosen||'よていの カード'}　やすんだ ${record.rests||0}かい`;list.append(item);}); }

@@ -79,7 +79,7 @@
     #winnerText { color: var(--green-dark); font-size: 26px; font-weight: 700; margin-bottom: 28px; }
 
     /* 6回目: 盤を主役にし、情報はその横または下へ整理する。 */
-    .board-wrap { --cell: min(72px, calc((100vw - 64px - 264px - 24px - 16px) / var(--size)), calc((100vh - 72px - 48px - 70px - 76px) / var(--size))); width: calc(var(--size) * var(--cell) + 48px); height: auto; padding: 10px 20px 20px; gap: 8px; }
+    .board-wrap { --cell: min(72px, calc((100vw - 64px - 264px - 24px - 16px) / var(--size)), calc((100dvh - var(--kit-header-height) - 48px - 70px - 76px) / var(--size))); width: calc(var(--size) * var(--cell) + 48px); height: auto; padding: 10px 20px 20px; gap: 8px; }
     .board-turn { min-height: 38px; }
     .game-heading { margin-bottom: 6px; }
     .game-heading h2 { font-size: 26px; }
@@ -99,7 +99,7 @@
       .title-buttons { align-items: center; }
       .setup-panel { width: min(100%, 560px); margin-left: auto; margin-right: auto; }
       .game-screen { padding: 18px 28px; }
-      .board-wrap { --cell: min(88px, calc((100vw - 56px) / var(--size)), calc((100vh - 72px - 36px - 72px - 250px - 76px) / var(--size))); }
+      .board-wrap { --cell: min(88px, calc((100vw - 56px) / var(--size)), calc((100dvh - var(--kit-header-height) - 36px - 72px - 250px - 76px) / var(--size))); }
     }
     .end-button.secondary { background: var(--paper); color: var(--green); border: 2px solid var(--green); box-shadow: none; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -110,7 +110,7 @@
       .title-copy { justify-self: stretch; max-width: 600px; }
       .game-screen { padding: 24px 32px; }
       .game-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
-      .board-wrap { --cell: min(64px, calc((100vw - 64px - 16px) / var(--size)), calc((100vh - 72px - 48px - 64px - 420px) / var(--size))); width: calc(var(--size) * var(--cell) + 50px); height: calc(var(--size) * var(--cell) + 102px); }
+      .board-wrap { --cell: min(64px, calc((100vw - 64px - 16px) / var(--size)), calc((100dvh - var(--kit-header-height) - 48px - 64px - 420px) / var(--size))); width: calc(var(--size) * var(--cell) + 50px); height: calc(var(--size) * var(--cell) + 102px); }
       .status-column { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
       .control-panel { grid-column: 1 / -1; }
     }
@@ -159,7 +159,7 @@
       .game-heading { grid-area: heading; min-width: 0; margin: 0; align-items: center; gap: 8px; }
       .game-heading h2 { font-size: 20px; margin: 0; white-space: nowrap; }
       .game-heading .small-note { font-size: 13px; white-space: nowrap; }
-      .board-wrap { --cell: min(60px, calc((100vw - 32px) / var(--size)), calc((100vh - 64px - 12px - 52px - 68px - 108px) / var(--size))); grid-area: board; width: calc(var(--size) * var(--cell)); height: calc(var(--size) * var(--cell) + 38px); padding: 0; border: 0; border-radius: 0; min-height: 0; align-self: center; gap: 4px; }
+      .board-wrap { --cell: min(60px, calc((100vw - 32px) / var(--size)), calc((100dvh - var(--kit-header-height) - 12px - 52px - 68px - 108px) / var(--size))); grid-area: board; width: calc(var(--size) * var(--cell)); height: calc(var(--size) * var(--cell) + 38px); padding: 0; border: 0; border-radius: 0; min-height: 0; align-self: center; gap: 4px; }
       .board-turn { min-height: 34px; padding: 3px 6px; border-width: 2px; font-size: 14px; }
       .turn-stone { width: 16px; height: 16px; }
       .score-panel { grid-area: score; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; border-radius: 10px; }
@@ -202,7 +202,7 @@
       .setup-panel { text-align: left; }
       .game-screen { padding: 8px 12px 10px; }
       .game-layout { gap: 6px; }
-      .board-wrap { --cell: min(62px, calc((100vw - 24px) / var(--size)), calc((100vh - 64px - 24px - 50px - 50px - 110px) / var(--size))); width: calc(var(--size) * var(--cell)); height: calc(var(--size) * var(--cell) + 38px); }
+      .board-wrap { --cell: min(62px, calc((100vw - 24px) / var(--size)), calc((100dvh - var(--kit-header-height) - 24px - 50px - 50px - 110px) / var(--size))); width: calc(var(--size) * var(--cell)); height: calc(var(--size) * var(--cell) + 38px); }
       .game-heading h2 { font-size: 20px; }
       .game-heading .small-note { font-size: 13px; }
       .end-panel { padding: 16px; }
@@ -221,7 +221,7 @@
       .status-column { grid-template-columns: 1fr 1fr 2fr; gap: 12px; align-items: stretch; }
       .control-panel { grid-column: auto; grid-template-columns: 1fr 1fr; align-content: center; }
       .control-panel .notice { grid-column: 1 / -1; }
-      .board-wrap { --cell: min(88px, calc((100vw - 56px) / var(--size)), calc((100vh - 72px - 36px - 72px - 310px - 76px) / var(--size))); width: calc(var(--size) * var(--cell) + 48px); height: auto; padding: 10px 20px 20px; gap: 8px; }
+      .board-wrap { --cell: min(88px, calc((100vw - 56px) / var(--size)), calc((100dvh - var(--kit-header-height) - 36px - 72px - 310px - 76px) / var(--size))); width: calc(var(--size) * var(--cell) + 48px); height: auto; padding: 10px 20px 20px; gap: 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -430,7 +430,9 @@
   --kit-radius-button: 14px;
   --kit-radius-card: 20px;
   --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
-  --kit-header-height: 72px;
+  /* 上の帯＝ボタン64px＋上下8pxずつ＋端の切り欠き。帯からボタンがはみ出して盤にかぶらないように */
+  --kit-safe-top: env(safe-area-inset-top, 0px);
+  --kit-header-height: calc(80px + var(--kit-safe-top));
   --kit-side-width: 320px;
   --kit-side-font-size: 20px;
   --kit-score-number-size: 40px;
@@ -493,7 +495,7 @@
   gap: 16px;
   height: var(--kit-header-height);
   min-height: 0;
-  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  padding: calc(8px + var(--kit-safe-top)) max(32px, env(safe-area-inset-right)) 8px max(32px, env(safe-area-inset-left));
   border-bottom: var(--kit-border-width) solid var(--kit-line);
   background: var(--kit-paper);
 }
@@ -686,8 +688,8 @@
 #kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
 
 @media (max-width: 900px) {
-  #kit-root { --kit-header-height: 64px; }
-  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root { --kit-header-height: calc(80px + var(--kit-safe-top)); }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
   #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
   #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
@@ -709,18 +711,18 @@
 }
 
 @media (max-width: 599px) {
-  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: max(4px, env(safe-area-inset-right)); padding-left: max(4px, env(safe-area-inset-left)); }
   #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
   #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
   #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-back-icon { font-size: 28px; }
-  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 13px; font-weight: 700; }
   #kit-root .kit-header-actions { gap: 4px; }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-sound-label { display: none; }
   #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
   #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
-  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 12px; letter-spacing: -.06em; font-weight: 700; line-height: 1.1; }
   #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #kit-root .kit-side { gap: 6px; }
   #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
@@ -1007,7 +1009,7 @@
 @media (max-width: 599px) {
   #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
   #kit-root .kit-score-card { min-height: 104px; }
-  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-sound-text { font-size: 12px; letter-spacing: -.06em; font-weight: 700; }
   #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
 }
 /* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
@@ -2179,6 +2181,69 @@
     if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
   }
 
+  // 盤を、遊ぶ画面の残りの場所に収める（上の帯や番・点数の欄に盤がかぶらないように）。
+  // 縦横の比が決まっている盤の枠（.kit-board-frame か data-kit-fit）だけに効かせる。
+  function boardFitAll() {
+    const visible = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const px = (v) => parseFloat(v) || 0;
+    document.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen').forEach((shell) => {
+      if (!visible(shell)) return;
+      shell.querySelectorAll('.kit-board-frame, [data-kit-fit]').forEach((frame) => {
+        if (frame.closest('.kit-modal, .kit-howto, .kit-result') || frame.hasAttribute('data-kit-nofit')) return;
+        const cs0 = getComputedStyle(frame);
+        if (cs0.aspectRatio === 'auto' && !frame.hasAttribute('data-kit-fit')) return;
+        let main = frame; while (main.parentElement && main.parentElement !== shell) main = main.parentElement;
+        if (main.parentElement !== shell) return;
+        frame.style.removeProperty('width'); frame.style.removeProperty('max-width'); frame.style.removeProperty('height');
+        const fr = frame.getBoundingClientRect(); if (!fr.width || !fr.height) return;
+        const ratio = fr.height / fr.width;
+        const scs = getComputedStyle(shell); const sr = shell.getBoundingClientRect();
+        const rowGap = px(scs.rowGap); const colGap = px(scs.columnGap);
+        const mr = main.getBoundingClientRect(); const mcs = getComputedStyle(main);
+        let availH = sr.height - px(scs.paddingTop) - px(scs.paddingBottom) - px(scs.borderTopWidth) - px(scs.borderBottomWidth);
+        let availW = mr.width - px(mcs.paddingLeft) - px(mcs.paddingRight);
+        // 同じ列に積まれた欄の高さを引く
+        [...shell.children].forEach((c) => {
+          if (c === main || !visible(c) || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed') return;
+          const r = c.getBoundingClientRect();
+          const overlapX = Math.min(r.right, mr.right) - Math.max(r.left, mr.left);
+          if (overlapX > 8) availH -= r.height + rowGap;
+        });
+        availH -= px(mcs.paddingTop) + px(mcs.paddingBottom);
+        // 遊ぶ所の中で盤の上下に積まれた物（持ち駒など）の高さを引く
+        if (main !== frame) {
+          let top = Infinity, bottom = -Infinity;
+          [...main.children].forEach((c) => { if (!visible(c) || ['absolute', 'fixed'].includes(getComputedStyle(c).position)) return; const r = c.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+          if (bottom > top) availH -= Math.max(0, (bottom - top) - fr.height);
+        }
+        const fitW = Math.floor(Math.min(fr.width, availW, availH / ratio));
+        if (fitW > 120 && fitW < fr.width - 1) {
+          frame.style.setProperty('width', fitW + 'px', 'important');
+          frame.style.setProperty('max-width', '100%', 'important');
+          if (cs0.aspectRatio !== 'auto') frame.style.setProperty('height', 'auto', 'important');
+          frame.dataset.kitFitted = String(fitW);
+        } else {
+          delete frame.dataset.kitFitted;
+        }
+      });
+    });
+  }
+  let boardFitQueued = false;
+  function queueBoardFit() {
+    if (boardFitQueued) return; boardFitQueued = true;
+    requestAnimationFrame(() => { boardFitQueued = false; boardFitAll(); requestAnimationFrame(boardFitAll); });
+  }
+  function watchBoardFit(root) {
+    window.addEventListener('resize', queueBoardFit);
+    window.addEventListener('orientationchange', queueBoardFit);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queueBoardFit);
+      root.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen, .kit-side').forEach((n) => ro.observe(n));
+    }
+    if (window.MutationObserver) new MutationObserver(queueBoardFit).observe(root, {attributes: true, attributeFilter: ['hidden', 'class'], subtree: true});
+    queueBoardFit();
+  }
+
   function mount(root, options) {
     if (current) current.destroy();
     const node = asElement(root);
@@ -2209,6 +2274,7 @@
     };
     current = state;
     makeHeader(state);
+    watchBoardFit(node);
     return window.Kit;
   }
 
@@ -2444,6 +2510,14 @@
     box-shadow: 0 0 0 1.5px rgba(34,37,42,.55), 0 4px 10px rgba(34,37,42,.22);
   }
   #kit-root .kit-result-figure .result-board .result-cell { border: 1px solid rgba(20,26,36,.38); }
+</style>
+<style id="fit-1221">
+@media (max-width: 599px) {
+  #kit-root #gameScreen .score-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 8px 14px; }
+  #kit-root #gameScreen .score-panel .score-row { min-height: 0; padding: 2px 0; border: 0; }
+  #kit-root #gameScreen .score-panel .score-number { font-size: 30px; line-height: 1.1; }
+  #kit-root #gameScreen .control-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; border: 0; background: none; box-shadow: none; }
+}
 </style>
 </head>
 <body>
@@ -2693,7 +2767,7 @@
     function startGame() { stopTimers(); state.board = L.initialBoard(state.size); state.turn = L.BLACK; state.lastMove = null; state.history = []; state.over = false; state.notice = 'きいろい わの なかから、おきたい ところを 1つ おしてね'; state.legal = L.getLegalMoves(state.board, state.turn, state.size); setScreen('game'); }
     function renderArtBoard() { const art = $('artBoard'); art.style.setProperty('--size', state.size); art.innerHTML = ''; L.initialBoard(state.size).forEach((value) => { const cell = document.createElement('i'); cell.className = 'art-cell'; if (value !== L.EMPTY) { const stone = document.createElement('b'); stone.className = `art-stone ${value === L.BLACK ? 'black' : 'light'}`; cell.append(stone); } art.append(cell); }); }
     function renderBoard() {
-      const board = $('board'); board.style.setProperty('--size', state.size); const main = board.parentElement; const cell = Math.max(window.innerWidth < 600 ? 44 : 60, Math.floor(Math.min(main.clientWidth - 4, main.clientHeight - 4) / state.size)); board.style.setProperty('--cell', `${cell}px`); board.setAttribute('aria-rowcount', state.size); board.innerHTML = '';
+      const board = $('board'); board.style.setProperty('--size', state.size); const main = board.parentElement; const cell = Math.max(window.innerWidth < 600 ? 44 : 60, Math.floor(Math.min(main.clientWidth - 40, main.clientHeight - 40) / state.size)); board.style.setProperty('--cell', `${cell}px`); board.setAttribute('aria-rowcount', state.size); board.innerHTML = '';
       const legal = new Set(state.legal);
       for (let i = 0; i < state.board.length; i++) {
         const button = document.createElement('button'); button.type = 'button'; button.className = 'cell'; button.setAttribute('role','gridcell');
