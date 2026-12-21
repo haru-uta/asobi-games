@@ -29,7 +29,9 @@
   --kit-radius-button: 14px;
   --kit-radius-card: 20px;
   --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
-  --kit-header-height: 72px;
+  /* 上の帯＝ボタン64px＋上下8pxずつ＋端の切り欠き。帯からボタンがはみ出して盤にかぶらないように */
+  --kit-safe-top: env(safe-area-inset-top, 0px);
+  --kit-header-height: calc(80px + var(--kit-safe-top));
   --kit-side-width: 320px;
   --kit-side-font-size: 20px;
   --kit-score-number-size: 40px;
@@ -92,7 +94,7 @@
   gap: 16px;
   height: var(--kit-header-height);
   min-height: 0;
-  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  padding: calc(8px + var(--kit-safe-top)) max(32px, env(safe-area-inset-right)) 8px max(32px, env(safe-area-inset-left));
   border-bottom: var(--kit-border-width) solid var(--kit-line);
   background: var(--kit-paper);
 }
@@ -285,8 +287,8 @@
 #kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
 
 @media (max-width: 900px) {
-  #kit-root { --kit-header-height: 64px; }
-  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root { --kit-header-height: calc(80px + var(--kit-safe-top)); }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
   #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
   #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
@@ -308,18 +310,18 @@
 }
 
 @media (max-width: 599px) {
-  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: max(4px, env(safe-area-inset-right)); padding-left: max(4px, env(safe-area-inset-left)); }
   #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
   #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
   #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-back-icon { font-size: 28px; }
-  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 13px; font-weight: 700; }
   #kit-root .kit-header-actions { gap: 4px; }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-sound-label { display: none; }
   #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
   #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
-  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 12px; letter-spacing: -.06em; font-weight: 700; line-height: 1.1; }
   #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #kit-root .kit-side { gap: 6px; }
   #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
@@ -606,7 +608,7 @@
 @media (max-width: 599px) {
   #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
   #kit-root .kit-score-card { min-height: 104px; }
-  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-sound-text { font-size: 12px; letter-spacing: -.06em; font-weight: 700; }
   #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
 }
 /* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
@@ -1693,6 +1695,69 @@
     if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
   }
 
+  // 盤を、遊ぶ画面の残りの場所に収める（上の帯や番・点数の欄に盤がかぶらないように）。
+  // 縦横の比が決まっている盤の枠（.kit-board-frame か data-kit-fit）だけに効かせる。
+  function boardFitAll() {
+    const visible = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const px = (v) => parseFloat(v) || 0;
+    document.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen').forEach((shell) => {
+      if (!visible(shell)) return;
+      shell.querySelectorAll('.kit-board-frame, [data-kit-fit]').forEach((frame) => {
+        if (frame.closest('.kit-modal, .kit-howto, .kit-result') || frame.hasAttribute('data-kit-nofit')) return;
+        const cs0 = getComputedStyle(frame);
+        if (cs0.aspectRatio === 'auto' && !frame.hasAttribute('data-kit-fit')) return;
+        let main = frame; while (main.parentElement && main.parentElement !== shell) main = main.parentElement;
+        if (main.parentElement !== shell) return;
+        frame.style.removeProperty('width'); frame.style.removeProperty('max-width'); frame.style.removeProperty('height');
+        const fr = frame.getBoundingClientRect(); if (!fr.width || !fr.height) return;
+        const ratio = fr.height / fr.width;
+        const scs = getComputedStyle(shell); const sr = shell.getBoundingClientRect();
+        const rowGap = px(scs.rowGap); const colGap = px(scs.columnGap);
+        const mr = main.getBoundingClientRect(); const mcs = getComputedStyle(main);
+        let availH = sr.height - px(scs.paddingTop) - px(scs.paddingBottom) - px(scs.borderTopWidth) - px(scs.borderBottomWidth);
+        let availW = mr.width - px(mcs.paddingLeft) - px(mcs.paddingRight);
+        // 同じ列に積まれた欄の高さを引く
+        [...shell.children].forEach((c) => {
+          if (c === main || !visible(c) || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed') return;
+          const r = c.getBoundingClientRect();
+          const overlapX = Math.min(r.right, mr.right) - Math.max(r.left, mr.left);
+          if (overlapX > 8) availH -= r.height + rowGap;
+        });
+        availH -= px(mcs.paddingTop) + px(mcs.paddingBottom);
+        // 遊ぶ所の中で盤の上下に積まれた物（持ち駒など）の高さを引く
+        if (main !== frame) {
+          let top = Infinity, bottom = -Infinity;
+          [...main.children].forEach((c) => { if (!visible(c) || ['absolute', 'fixed'].includes(getComputedStyle(c).position)) return; const r = c.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+          if (bottom > top) availH -= Math.max(0, (bottom - top) - fr.height);
+        }
+        const fitW = Math.floor(Math.min(fr.width, availW, availH / ratio));
+        if (fitW > 120 && fitW < fr.width - 1) {
+          frame.style.setProperty('width', fitW + 'px', 'important');
+          frame.style.setProperty('max-width', '100%', 'important');
+          if (cs0.aspectRatio !== 'auto') frame.style.setProperty('height', 'auto', 'important');
+          frame.dataset.kitFitted = String(fitW);
+        } else {
+          delete frame.dataset.kitFitted;
+        }
+      });
+    });
+  }
+  let boardFitQueued = false;
+  function queueBoardFit() {
+    if (boardFitQueued) return; boardFitQueued = true;
+    requestAnimationFrame(() => { boardFitQueued = false; boardFitAll(); requestAnimationFrame(boardFitAll); });
+  }
+  function watchBoardFit(root) {
+    window.addEventListener('resize', queueBoardFit);
+    window.addEventListener('orientationchange', queueBoardFit);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queueBoardFit);
+      root.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen, .kit-side').forEach((n) => ro.observe(n));
+    }
+    if (window.MutationObserver) new MutationObserver(queueBoardFit).observe(root, {attributes: true, attributeFilter: ['hidden', 'class'], subtree: true});
+    queueBoardFit();
+  }
+
   function mount(root, options) {
     if (current) current.destroy();
     const node = asElement(root);
@@ -1723,6 +1788,7 @@
     };
     current = state;
     makeHeader(state);
+    watchBoardFit(node);
     return window.Kit;
   }
 
@@ -2021,6 +2087,110 @@ html, body { margin: 0; padding: 0; }
   /* art-gpt-portrait：縦長の iPad では絵を低くして、題名とボタンを1画面に収める */
   @media (min-width: 600px) and (max-aspect-ratio: 1/1) { html body #kit-root .jintori-title-art { min-height: clamp(180px, 24vh, 300px) !important; } }
 </style>
+<style id="play-1221">
+/* 12/21: 点を線の角に合わせ、線（と押せる所）を点から点まで届かせる。点の外側は影で描き、盤の外へはみ出させない */
+html body #kit-root .jintori-point-grid { inset: 0; grid-template-columns: repeat(var(--point-count), 10px); grid-template-rows: repeat(var(--point-count), 10px); justify-content: space-between; align-content: space-between; }
+html body #kit-root .jintori-point-grid .jintori-point { width: 10px; height: 10px; box-shadow: 0 0 0 5px #443427; }
+html body #kit-root .jintori-demo-felt .jintori-point-grid .jintori-point { box-shadow: 0 0 0 2px #443427; }
+html body #kit-root .jintori-board .jintori-edge-layer { container-type: size; }
+html body #kit-root .jintori-board .jintori-edge { grid-template: 100% / 100%; }
+html body #kit-root .jintori-board .jintori-edge.horizontal { width: max(64px, calc(100cqw / (var(--point-count) - 1) - 34px)); }
+html body #kit-root .jintori-board .jintori-edge.vertical { height: max(64px, calc(100cqh / (var(--point-count) - 1) - 34px)); }
+html body #kit-root .jintori-board .jintori-edge.horizontal .jintori-line { width: max(20px, calc(100cqw / (var(--point-count) - 1) - 34px)); }
+html body #kit-root .jintori-board .jintori-edge.vertical .jintori-line { height: max(20px, calc(100cqh / (var(--point-count) - 1) - 34px)); }
+@media (max-width: 599px) {
+  html body #kit-root .jintori-point-grid .jintori-point { box-shadow: 0 0 0 3px #443427; }
+  html body #kit-root .jintori-board .jintori-edge.horizontal { width: max(64px, calc(100cqw / (var(--point-count) - 1) - 26px)); }
+  html body #kit-root .jintori-board .jintori-edge.vertical { height: max(64px, calc(100cqh / (var(--point-count) - 1) - 26px)); }
+  html body #kit-root .jintori-board .jintori-edge.horizontal .jintori-line { width: max(20px, calc(100cqw / (var(--point-count) - 1) - 26px)); }
+  html body #kit-root .jintori-board .jintori-edge.vertical .jintori-line { height: max(20px, calc(100cqh / (var(--point-count) - 1) - 26px)); }
+}
+</style>
+<style id="howto-1221">
+/* 12/21: あそびかたの見本。盤が切れない大きさにし、しるし・札が駒や字を隠さないようにする */
+html body #kit-root .kit-howto-figure { min-height: 0; padding: 10px 10px 18px; }
+html body #kit-root .kit-howto-figure > .jintori-demo-board { width: min(100%, 340px, calc(var(--kit-viewport-height, 100dvh) - 470px)); padding: 24px; }
+html body #kit-root .kit-howto-figure > .jintori-demo-board::before, html body #kit-root .kit-howto-figure > .jintori-demo-board::after { content: none; }
+html body #kit-root .kit-howto-figure .jintori-demo-felt, html body #kit-root .kit-howto-figure .jintori-demo-felt .jintori-edge-layer { overflow: visible; }
+html body #kit-root .kit-howto-figure > .jintori-demo-board .kit-mark-ring { width: 34px; height: 34px; }
+html body #kit-root .jintori-demo-felt .jintori-edge-layer { container-type: size; }
+html body #kit-root .jintori-demo-felt .jintori-edge { grid-template: 100% / 100%; }
+html body #kit-root .kit-howto-figure .jintori-demo-felt .jintori-edge.horizontal { width: max(44px, calc(100cqw / (var(--point-count) - 1) - 20px)); }
+html body #kit-root .kit-howto-figure .jintori-demo-felt .jintori-edge.vertical { height: max(44px, calc(100cqh / (var(--point-count) - 1) - 20px)); }
+html body #kit-root .kit-howto-figure .jintori-demo-felt .jintori-edge.horizontal .jintori-line { width: max(8px, calc(100cqw / (var(--point-count) - 1) - 20px)); }
+html body #kit-root .kit-howto-figure .jintori-demo-felt .jintori-edge.vertical .jintori-line { height: max(8px, calc(100cqh / (var(--point-count) - 1) - 20px)); }
+html body #kit-root .kit-result .jintori-demo-felt .jintori-edge.horizontal { width: max(24px, calc(100cqw / (var(--point-count) - 1) - 20px)); }
+html body #kit-root .kit-result .jintori-demo-felt .jintori-edge.vertical { height: max(24px, calc(100cqh / (var(--point-count) - 1) - 20px)); }
+html body #kit-root .kit-result .jintori-demo-felt .jintori-edge.horizontal .jintori-line { width: max(8px, calc(100cqw / (var(--point-count) - 1) - 20px)); }
+html body #kit-root .kit-result .jintori-demo-felt .jintori-edge.vertical .jintori-line { height: max(8px, calc(100cqh / (var(--point-count) - 1) - 20px)); }
+</style>
+<style id="end-1221">
+/* 12/21: おわりの窓。盤が切れず、字が読め、送らずに見えるようにする */
+/* 勝った側の札は地が濃い青なので、字は白にする */
+html body #kit-root .kit-score-card[data-winner="true"], html body #kit-root .kit-score-card[data-winner="true"] .kit-score-label, html body #kit-root .kit-score-card[data-winner="true"] .kit-score-winner { color: #fff; }
+html body #kit-root .kit-result-modal .kit-result h2 { text-wrap: balance; }
+/* 点数の札がない作品は、横長の画面でも絵を中央に置く */
+html body #kit-root .kit-result-modal .kit-result:not(:has(.kit-result-scores)) > .kit-result-figure { grid-column: 1 / -1; }
+html body #kit-root .kit-result-modal .kit-result.kit-result:not(:has(.kit-result-scores)) .kit-result-lines.kit-result-lines { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+@media (min-width: 600px) and (max-width: 1100px) { html body #kit-root .kit-result-modal .kit-result h2 { font-size: 34px; } }
+@media (min-width: 1101px) { html body #kit-root .kit-result-modal .kit-result h2 { font-size: 40px; } }
+@media (max-width: 599px) {
+  html body #kit-root .kit-result-modal .kit-result { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 16px; }
+  html body #kit-root .kit-result-modal .kit-result h2 { gap: 2px; font-size: 27px; line-height: 1.25; }
+  html body #kit-root .kit-result-modal .kit-result h2::before { width: 36px; height: 36px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-figure { height: clamp(120px, calc(100dvh - 670px), 180px); min-height: 120px; padding: 8px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-card { min-height: 78px; padding: 8px 10px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-label { font-size: 16px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-marker { width: 20px; height: 20px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-winner { top: 8px; right: 8px; font-size: 13px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-lines { font-size: 16px; line-height: 1.45; }
+}
+html body #kit-root .kit-result-modal .kit-result .kit-result-figure { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+html body #kit-root .kit-result-modal .kit-result .kit-result-figure > .jintori-demo-board { width: auto; height: 100%; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; aspect-ratio: 1; box-sizing: border-box; }
+html body #kit-root .kit-result-modal .kit-result .kit-result-figure > .jintori-demo-board { padding: 14px; }
+/* 端の線は、少し外側を押しても選べるように */
+html body #kit-root .jintori-board .jintori-edge:is(.edge-boundary-start, .edge-boundary-end)::after { content: ""; position: absolute; inset: 0; }
+html body #kit-root .jintori-board .jintori-edge.edge-boundary-start.horizontal::after { top: -14px; }
+html body #kit-root .jintori-board .jintori-edge.edge-boundary-end.horizontal::after { bottom: -14px; }
+html body #kit-root .jintori-board .jintori-edge.edge-boundary-start.vertical::after { left: -14px; }
+html body #kit-root .jintori-board .jintori-edge.edge-boundary-end.vertical::after { right: -14px; }
+@media (max-width: 599px) {
+  html body #kit-root .kit-result-modal .kit-result .kit-result-figure > .jintori-demo-board { padding: 10px; border-radius: 10px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-figure .jintori-demo-felt .jintori-point-grid .jintori-point { width: 8px; height: 8px; box-shadow: 0 0 0 1px #443427; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-figure .jintori-demo-felt .jintori-edge.horizontal .jintori-line { height: 6px; border-width: 1px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-figure .jintori-demo-felt .jintori-edge.vertical .jintori-line { width: 6px; border-width: 1px; }
+}
+@media (max-width: 599px) { html body #kit-root .kit-result-modal .kit-result .kit-score-value { font-size: 36px; } }
+/* 低い画面: はじめの画面の絵を低くし、入りきらない分は送れるように */
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root .kit-title-screen.kit-title-screen { overflow-y: auto; align-content: start; grid-template-rows: none; grid-auto-rows: max-content; }
+  html body #kit-root .kit-title-screen .kit-title-art.kit-title-art { align-self: start; min-height: 0 !important; height: 100px !important; }
+}
+@media (min-width: 900px) and (max-height: 790px) { html body #kit-root .kit-title-screen { overflow-y: auto; } }
+/* 遊ぶ画面: 案内とボタンを低くして、盤を大きく */
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root .kit-game-shell .kit-side :is(.kit-turn, .kit-hint) { min-height: 44px; padding-top: 4px; padding-bottom: 4px; font-size: 17px; line-height: 1.3; }
+  html body #kit-root .kit-game-shell :is(.kit-side, .yotei-actions) button:not(.dice-button) { min-height: 52px; }
+}
+/* 横向きのスマホは盤が入らないので、縦に持つように伝える */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 450px) and (pointer: coarse) {
+  html body::after { content: "たてに もって あそんでね"; position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 20px; background: #f6f1e7; color: #2b2a28; font-size: 28px; font-weight: 700; text-align: center; }
+}
+@media (max-width: 599px) and (max-height: 760px) { html body #kit-root .jintori-title { overflow-y: auto; height: calc(100dvh - var(--kit-header-height)); min-height: 0; grid-template-rows: none; grid-auto-rows: max-content; } }
+@media (max-width: 599px) and (max-height: 620px) { html body #kit-root .jintori-title-art { min-height: 0; height: 100px; } }
+@media (min-width: 600px) and (max-width: 899px) { html body #kit-root .kit-game-shell .kit-side.jintori-side { grid-column: 1 / -1; width: 100%; max-width: none; justify-self: stretch; } }
+@media (min-width: 600px) and (max-width: 899px) { html body #kit-root :has(> .jintori-side) { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 600px) and (max-width: 899px) {
+  html body #kit-root .jintori-title { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 28px; padding: 24px 32px; }
+  html body #kit-root .jintori-title .jintori-title-art { width: 100%; min-height: 0 !important; height: 34dvh; }
+}
+@media (max-width: 599px) {
+  html body #kit-root .jintori-mode-list > .jintori-choice { padding-left: 26px; padding-right: 6px; }
+  html body #kit-root .jintori-mode-list > .jintori-choice[aria-pressed="true"]::before { left: 8px; width: 12px; height: 12px; }
+}
+@media (max-width: 599px) and (max-height: 620px) { html body #kit-root #gameScreen .kit-side button { min-width: 0; padding-left: 8px; padding-right: 8px; } }
+@media (max-width: 599px) { html body #kit-root #gameScreen > .jintori-side { grid-template-columns: minmax(0, 1fr); } }
+</style>
 </head>
 <body>
 <div id="kit-root">
@@ -2083,7 +2253,7 @@ html, body { margin: 0; padding: 0; }
     function readSave(){try{const value=JSON.parse(localStorage.getItem(SAVE)||'null');return value&&Array.isArray(value.edges)&&Array.isArray(value.boxes)?value:null}catch(_){return null}}
     function persist(){if(state&&!state.over)save(SAVE,{version:VERSION,size:state.size,edges:state.edges,boxes:state.boxes,turn:state.turn,history:state.history,mode:state.mode,difficulty:state.difficulty})}
     function edgePosition(item,size,hit){const half=hit/2,x=item.kind==='h'?((item.col+.5)/size*100)+'%':item.col===0?half+'px':item.col===size?'calc(100% - '+half+'px)':(item.col/size*100)+'%',y=item.kind==='h'?(item.row===0?half+'px':item.row===size?'calc(100% - '+half+'px)':(item.row/size*100)+'%'):((item.row+.5)/size*100)+'%',boundary=item.kind==='h'?(item.row===0?' edge-boundary-start':item.row===size?' edge-boundary-end':''):(item.col===0?' edge-boundary-start':item.col===size?' edge-boundary-end':'');return{x,y,boundary}}
-    function makeDemo(size=3,edges=[],boxes=[],marks=[]){const frame=document.createElement('div');frame.className='kit-demo-board jintori-demo-board';const felt=document.createElement('div');felt.className='kit-felt jintori-demo-felt';felt.style.setProperty('--point-count',String(size+1));const boxLayer=document.createElement('div');boxLayer.className='jintori-box-layer';for(let i=0;i<size*size;i++){const box=document.createElement('span');box.className='jintori-box'+(boxes[i]?' player-'+boxes[i]:'');boxLayer.append(box)}felt.append(boxLayer);const pointGrid=document.createElement('div');pointGrid.className='jintori-point-grid';pointGrid.style.setProperty('--point-count',String(size+1));for(let i=0;i<(size+1)*(size+1);i++){const point=document.createElement('span');point.className='jintori-point';pointGrid.append(point)}felt.append(pointGrid);const layer=document.createElement('div');layer.className='jintori-edge-layer';for(const item of G.edgeList(size)){const button=document.createElement('span'),position=edgePosition(item,size,44);button.className='jintori-edge '+(item.kind==='h'?'horizontal':'vertical')+position.boundary+(edges.includes(item.index)?' taken player-'+(edges[item.index]||1):'');button.style.left=position.x;button.style.top=position.y;const line=document.createElement('span');line.className='jintori-line';button.append(line);layer.append(button)}felt.append(layer);for(const edge of marks){const item=G.edgeList(size).find((candidate)=>candidate.index===edge);if(!item)continue;const mark=document.createElement('span');mark.className='kit-mark-ring';mark.style.left=(item.kind==='h'?((item.col+.5)/size*100):((item.col)/size*100))+'%';mark.style.top=(item.kind==='h'?((item.row)/size*100):((item.row+.5)/size*100))+'%';felt.append(mark)}frame.append(felt);return frame}
+    function makeDemo(size=3,edges=[],boxes=[],marks=[],owners=null){const frame=document.createElement('div');frame.className='kit-demo-board jintori-demo-board';const felt=document.createElement('div');felt.className='kit-felt jintori-demo-felt';felt.style.setProperty('--point-count',String(size+1));const boxLayer=document.createElement('div');boxLayer.className='jintori-box-layer';for(let i=0;i<size*size;i++){const box=document.createElement('span');box.className='jintori-box'+(boxes[i]?' player-'+boxes[i]:'');boxLayer.append(box)}felt.append(boxLayer);const pointGrid=document.createElement('div');pointGrid.className='jintori-point-grid';pointGrid.style.setProperty('--point-count',String(size+1));for(let i=0;i<(size+1)*(size+1);i++){const point=document.createElement('span');point.className='jintori-point';pointGrid.append(point)}felt.append(pointGrid);const layer=document.createElement('div');layer.className='jintori-edge-layer';for(const item of G.edgeList(size)){const button=document.createElement('span'),position=edgePosition(item,size,44);button.className='jintori-edge '+(item.kind==='h'?'horizontal':'vertical')+position.boundary+((owners?owners[item.index]:edges.includes(item.index))?' taken player-'+((owners||edges)[item.index]||1):'');button.style.left=position.x;button.style.top=position.y;const line=document.createElement('span');line.className='jintori-line';button.append(line);layer.append(button)}felt.append(layer);for(const edge of marks){const item=G.edgeList(size).find((candidate)=>candidate.index===edge);if(!item)continue;const mark=document.createElement('span');mark.className='kit-mark-ring';mark.style.left=(item.kind==='h'?((item.col+.5)/size*100):((item.col)/size*100))+'%';mark.style.top=(item.kind==='h'?((item.row)/size*100):((item.row+.5)/size*100))+'%';felt.append(mark)}frame.append(felt);return frame}
     function howto(){const one=G.squareEdges(0,0,3).slice(0,2), two=G.squareEdges(0,0,3), three=G.squareEdges(0,0,3).concat(G.squareEdges(0,1,3),G.squareEdges(1,0,3),G.squareEdges(1,1,3));return[{title:'① せんを 1本 ひく',text:'てんと てんの あいだを おして、せんを ひこう。',figure:()=>makeDemo(3,[],[],[1])},{title:'② しかくを とる',text:'4本の せんで しかくを とじると、じぶんの じんちになるよ。',figure:()=>makeDemo(3,two,[1],[0])},{title:'③ おおい ほうが かち',text:'しかくを たくさん とった ほうが かち。とじたら もう1回だよ。',figure:()=>makeDemo(3,three,[1,1,2,2],[8])}]}
     function settingsList(){return[{group:'おと',key:'sound',label:'おとを ならす',type:'switch',value:settings.sound,onChange:(value)=>{settings.sound=Boolean(value);save(SETTINGS,settings);if(settings.sound)beep()}},{group:'あそびかた',key:'size',label:'しかくの おおきさ',type:'choice',options:[{value:3,label:'3×3'},{value:4,label:'4×4'},{value:5,label:'5×5'}],value:settings.size,onChange:(value)=>{settings.size=Number(value);save(SETTINGS,settings)}},{group:'あそびかた',key:'difficulty',label:'コンピューターの つよさ',type:'choice',options:[{value:'weak',label:'よわい'},{value:'normal',label:'ふつう'},{value:'strong',label:'つよい'}],value:settings.difficulty,onChange:(value)=>{settings.difficulty=value;save(SETTINGS,settings)}},{group:'みため',key:'hints',label:'おける せんを しめす',type:'switch',value:settings.hints,onChange:(value)=>{settings.hints=Boolean(value);save(SETTINGS,settings);if(state)render()}},{group:'あそびかた',key:'reduceMotion',label:'うごきを へらす',type:'switch',value:settings.reduceMotion,onChange:(value)=>{settings.reduceMotion=Boolean(value);save(SETTINGS,settings)}},{group:'おとなの方へ',key:'adultInfo',label:'四角を閉じた人が続けて打つ、という分かりやすい順番で遊べます。',type:'switch',value:false,onChange:null}]}
     function mountKit(){Kit.mount('#kit-root',{title:'じんとり',onBack:goHome,sound:{initial:Boolean(settings.sound),onChange:(value)=>{settings.sound=Boolean(value);save(SETTINGS,settings);if(settings.sound)beep()}},settings:settingsList(),howto:howto()});Kit.setSound(Boolean(settings.sound));}
@@ -2096,7 +2266,7 @@ html, body { margin: 0; padding: 0; }
     function undo(){if(!state||thinking||!state.history.length){Kit.setHint('まだ もどせません。');return}let steps=state.mode==='computer'?Math.min(2,state.history.length):1;let item;while(steps--)item=state.history.pop();if(!item)return;state.edges=item.edges.slice();state.boxes=item.boxes.slice();state.turn=item.turn;state.over=false;persist();render()}
     function renderBoard(){const board=$('board');board.replaceChildren();board.style.setProperty('--point-count',String(state.size+1));const boxLayer=document.createElement('div');boxLayer.className='jintori-box-layer';for(const value of state.boxes){const box=document.createElement('span');box.className='jintori-box'+(value?' player-'+value:'');boxLayer.append(box)}board.append(boxLayer);const points=document.createElement('div');points.className='jintori-point-grid';points.style.setProperty('--point-count',String(state.size+1));for(let i=0;i<(state.size+1)*(state.size+1);i++){const point=document.createElement('span');point.className='jintori-point';points.append(point)}board.append(points);const layer=document.createElement('div');layer.className='jintori-edge-layer';const legal=new Set(G.legalEdges(state.edges));for(const item of G.edgeList(state.size)){const button=document.createElement('button'),position=edgePosition(item,state.size,64);button.type='button';button.className='jintori-edge '+(item.kind==='h'?'horizontal':'vertical')+position.boundary;if(state.edges[item.index])button.classList.add('taken','player-'+state.edges[item.index]);else if(settings.hints&&legal.has(item.index)&&!thinking)button.classList.add('open');if(selectedEdge===item.index)button.classList.add('hint');button.disabled=Boolean(state.edges[item.index])||thinking||state.over||(state.mode==='computer'&&state.turn===G.COMPUTER);button.setAttribute('aria-label',`${item.kind==='h'?'よこ':'たて'}の せん ${item.row+1}ばん ${item.col+1}ばん`);button.dataset.edge=String(item.index);button.addEventListener('click',()=>handleEdge(item.index));button.style.left=position.x;button.style.top=position.y;const line=document.createElement('span');line.className='jintori-line';button.append(line);layer.append(button)}board.append(layer)}
     function render(){if(!state)return;renderBoard();const counts=G.countBoxes(state.boxes);$('selfScore').querySelector('strong').textContent=counts.player;$('opponentScore').querySelector('strong').textContent=counts.computer;$('sizeNote').textContent=`${state.size}×${state.size} の しかく`;const label=state.over?'おわり':thinking?'コンピューターが かんがえちゅう…':state.mode==='computer'?(state.turn===G.PLAYER?'あなたの ばん':'あいての ばん'):(state.turn===G.PLAYER?'あなたの ばん':'あいての ばん');Kit.setTurn({label,color:state.turn===G.PLAYER?'#3d7a5c':'#c45a6d',shape:state.turn===G.PLAYER?'circle':'square'});Kit.setHint(state.over?'ぜんぶの しかくが うまりました。':thinking?'かんがえちゅう…':selectedEdge>=0?'もういちど おすと せんを ひきます。':state.turn===G.PLAYER?'きいろい せんを えらんでね。':'あいての ばんです。');persist()}
-    function showResult(){if(!state)return;const counts=G.countBoxes(state.boxes),win=G.winner(state.boxes);Kit.showResult({headline:win===G.EMPTY?'ひきわけ':'いい しょうぶ だったね',lines:[win===G.EMPTY?'おなじ かずだったね。':win===G.PLAYER?'あなたの かち':'あいての かち'],figure:()=>makeDemo(state.size,state.edges,state.boxes),scores:[{label:'あなた',value:counts.player,color:'#3d7a5c',shape:'circle',winner:win===G.PLAYER},{label:'あいて',value:counts.computer,color:'#c45a6d',shape:'square',winner:win===G.COMPUTER}],primary:{label:'もういちど あそぶ',onClick:()=>start()},secondary:{label:'さいしょの がめんへ',onClick:goHome}})}
+    function showResult(){if(!state)return;const counts=G.countBoxes(state.boxes),win=G.winner(state.boxes);Kit.showResult({headline:win===G.EMPTY?'ひきわけ':'いい しょうぶ だったね',lines:[win===G.EMPTY?'おなじ かずだったね。':win===G.PLAYER?'あなたの かち':'あいての かち'],figure:()=>makeDemo(state.size,[],state.boxes,[],state.edges),scores:[{label:'あなた',value:counts.player,color:'#3d7a5c',shape:'circle',winner:win===G.PLAYER},{label:'あいて',value:counts.computer,color:'#c45a6d',shape:'square',winner:win===G.COMPUTER}],primary:{label:'もういちど あそぶ',onClick:()=>start()},secondary:{label:'さいしょの がめんへ',onClick:goHome}})}
     $('twoPlayerChoice').addEventListener('click',()=>setMode('two'));$('computerChoice').addEventListener('click',()=>setMode('computer'));$('startButton').addEventListener('click',()=>start());$('continueButton').addEventListener('click',()=>start(readSave()));$('howButton').addEventListener('click',()=>{Kit.openHowto(0);save(SEEN,true)});$('undoButton').addEventListener('click',undo);$('quitButton').addEventListener('click',goHome);
     // 設定は同じ目的の項目を続けて並べ、見出しが何度も切り替わらないようにする。
     settingsList=()=>[

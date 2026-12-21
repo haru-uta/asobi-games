@@ -41,7 +41,9 @@
   --kit-radius-button: 14px;
   --kit-radius-card: 20px;
   --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
-  --kit-header-height: 72px;
+  /* 上の帯＝ボタン64px＋上下8pxずつ＋端の切り欠き。帯からボタンがはみ出して盤にかぶらないように */
+  --kit-safe-top: env(safe-area-inset-top, 0px);
+  --kit-header-height: calc(80px + var(--kit-safe-top));
   --kit-side-width: 320px;
   --kit-side-font-size: 20px;
   --kit-score-number-size: 40px;
@@ -104,7 +106,7 @@
   gap: 16px;
   height: var(--kit-header-height);
   min-height: 0;
-  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  padding: calc(8px + var(--kit-safe-top)) max(32px, env(safe-area-inset-right)) 8px max(32px, env(safe-area-inset-left));
   border-bottom: var(--kit-border-width) solid var(--kit-line);
   background: var(--kit-paper);
 }
@@ -297,8 +299,8 @@
 #kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
 
 @media (max-width: 900px) {
-  #kit-root { --kit-header-height: 64px; }
-  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root { --kit-header-height: calc(80px + var(--kit-safe-top)); }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
   #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
   #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
@@ -320,18 +322,18 @@
 }
 
 @media (max-width: 599px) {
-  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: max(4px, env(safe-area-inset-right)); padding-left: max(4px, env(safe-area-inset-left)); }
   #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
   #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
   #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-back-icon { font-size: 28px; }
-  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 13px; font-weight: 700; }
   #kit-root .kit-header-actions { gap: 4px; }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-sound-label { display: none; }
   #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
   #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
-  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 12px; letter-spacing: -.06em; font-weight: 700; line-height: 1.1; }
   #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #kit-root .kit-side { gap: 6px; }
   #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
@@ -618,7 +620,7 @@
 @media (max-width: 599px) {
   #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
   #kit-root .kit-score-card { min-height: 104px; }
-  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-sound-text { font-size: 12px; letter-spacing: -.06em; font-weight: 700; }
   #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
 }
 /* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
@@ -1705,6 +1707,69 @@
     if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
   }
 
+  // 盤を、遊ぶ画面の残りの場所に収める（上の帯や番・点数の欄に盤がかぶらないように）。
+  // 縦横の比が決まっている盤の枠（.kit-board-frame か data-kit-fit）だけに効かせる。
+  function boardFitAll() {
+    const visible = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const px = (v) => parseFloat(v) || 0;
+    document.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen').forEach((shell) => {
+      if (!visible(shell)) return;
+      shell.querySelectorAll('.kit-board-frame, [data-kit-fit]').forEach((frame) => {
+        if (frame.closest('.kit-modal, .kit-howto, .kit-result') || frame.hasAttribute('data-kit-nofit')) return;
+        const cs0 = getComputedStyle(frame);
+        if (cs0.aspectRatio === 'auto' && !frame.hasAttribute('data-kit-fit')) return;
+        let main = frame; while (main.parentElement && main.parentElement !== shell) main = main.parentElement;
+        if (main.parentElement !== shell) return;
+        frame.style.removeProperty('width'); frame.style.removeProperty('max-width'); frame.style.removeProperty('height');
+        const fr = frame.getBoundingClientRect(); if (!fr.width || !fr.height) return;
+        const ratio = fr.height / fr.width;
+        const scs = getComputedStyle(shell); const sr = shell.getBoundingClientRect();
+        const rowGap = px(scs.rowGap); const colGap = px(scs.columnGap);
+        const mr = main.getBoundingClientRect(); const mcs = getComputedStyle(main);
+        let availH = sr.height - px(scs.paddingTop) - px(scs.paddingBottom) - px(scs.borderTopWidth) - px(scs.borderBottomWidth);
+        let availW = mr.width - px(mcs.paddingLeft) - px(mcs.paddingRight);
+        // 同じ列に積まれた欄の高さを引く
+        [...shell.children].forEach((c) => {
+          if (c === main || !visible(c) || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed') return;
+          const r = c.getBoundingClientRect();
+          const overlapX = Math.min(r.right, mr.right) - Math.max(r.left, mr.left);
+          if (overlapX > 8) availH -= r.height + rowGap;
+        });
+        availH -= px(mcs.paddingTop) + px(mcs.paddingBottom);
+        // 遊ぶ所の中で盤の上下に積まれた物（持ち駒など）の高さを引く
+        if (main !== frame) {
+          let top = Infinity, bottom = -Infinity;
+          [...main.children].forEach((c) => { if (!visible(c) || ['absolute', 'fixed'].includes(getComputedStyle(c).position)) return; const r = c.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+          if (bottom > top) availH -= Math.max(0, (bottom - top) - fr.height);
+        }
+        const fitW = Math.floor(Math.min(fr.width, availW, availH / ratio));
+        if (fitW > 120 && fitW < fr.width - 1) {
+          frame.style.setProperty('width', fitW + 'px', 'important');
+          frame.style.setProperty('max-width', '100%', 'important');
+          if (cs0.aspectRatio !== 'auto') frame.style.setProperty('height', 'auto', 'important');
+          frame.dataset.kitFitted = String(fitW);
+        } else {
+          delete frame.dataset.kitFitted;
+        }
+      });
+    });
+  }
+  let boardFitQueued = false;
+  function queueBoardFit() {
+    if (boardFitQueued) return; boardFitQueued = true;
+    requestAnimationFrame(() => { boardFitQueued = false; boardFitAll(); requestAnimationFrame(boardFitAll); });
+  }
+  function watchBoardFit(root) {
+    window.addEventListener('resize', queueBoardFit);
+    window.addEventListener('orientationchange', queueBoardFit);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queueBoardFit);
+      root.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen, .kit-side').forEach((n) => ro.observe(n));
+    }
+    if (window.MutationObserver) new MutationObserver(queueBoardFit).observe(root, {attributes: true, attributeFilter: ['hidden', 'class'], subtree: true});
+    queueBoardFit();
+  }
+
   function mount(root, options) {
     if (current) current.destroy();
     const node = asElement(root);
@@ -1735,6 +1800,7 @@
     };
     current = state;
     makeHeader(state);
+    watchBoardFit(node);
     return window.Kit;
   }
 
@@ -1861,6 +1927,70 @@ html, body { margin: 0; padding: 0; }
   @media (max-width: 599px) { html body #kit-root .kit-title-art { min-height: 170px !important; background-position: 78% 50% !important; } }
   /* art-gpt-portrait：縦長の iPad では絵を低くして、題名とボタンを1画面に収める */
   @media (min-width: 600px) and (max-aspect-ratio: 1/1) { html body #kit-root .kit-title-art { min-height: clamp(180px, 24vh, 300px) !important; } }
+</style>
+<style id="fit-1221">
+@media (max-width: 599px) { #kit-root .kit-header .kit-sound-text { max-width: none; overflow: visible; font-size: 14px; letter-spacing: -.06em; } }
+</style>
+<style id="title-1221">
+/* 12/21: ボタンの最低の幅がスマホの幅を超えないようにし、はじめの画面の左右の余白をそろえる */
+@media (max-width: 599px) {
+  html body #kit-root .kit-title-screen { grid-template-columns: minmax(0, 1fr); }
+  html body #kit-root .kit-title-screen button { min-width: 0; }
+}
+/* 12/21: 絵の段を絵の高さに合わせ、絵と題名が上の帯の下に隠れないようにする */
+@media (max-width: 900px) and (orientation: portrait) {
+  html body #kit-root .kit-title-screen { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); overflow-x: hidden; overflow-y: auto; }
+  html body #kit-root .kit-title-screen > .kit-title-art { align-self: start; width: 100%; }
+  html body #kit-root .kit-title-screen > .kit-title-copy { align-self: start; min-width: 0; }
+}
+</style>
+<style id="title2-1221">
+/* 12/21: 帯の「もどる」「せってい」の字を箱の中に余裕をもって収める */
+@media (max-width: 599px) {
+  html body #kit-root .kit-header .kit-back-label, html body #kit-root .kit-header .kit-settings-label, html body #kit-root .kit-header .kit-sound-text { font-size: 14px; letter-spacing: -.04em; max-width: none; overflow: visible; }
+}
+@media (max-width: 599px) { html body #kit-root .kit-title-screen > .kit-title-art { height: 170px; } }
+</style>
+<style id="play-1221">
+/* 12/21: 数の欄の字を枠から離す */
+html body #kit-root .kit-side .checkers-score { padding-right: 14px; padding-left: 14px; }
+</style>
+<style id="end-1221">
+/* 12/21: おわりの窓。盤が切れず、字が読め、送らずに見えるようにする */
+/* 勝った側の札は地が濃い青なので、字は白にする */
+html body #kit-root .kit-score-card[data-winner="true"], html body #kit-root .kit-score-card[data-winner="true"] .kit-score-label, html body #kit-root .kit-score-card[data-winner="true"] .kit-score-winner { color: #fff; }
+html body #kit-root .kit-result-modal .kit-result h2 { text-wrap: balance; }
+/* 点数の札がない作品は、横長の画面でも絵を中央に置く */
+html body #kit-root .kit-result-modal .kit-result:not(:has(.kit-result-scores)) > .kit-result-figure { grid-column: 1 / -1; }
+html body #kit-root .kit-result-modal .kit-result.kit-result:not(:has(.kit-result-scores)) .kit-result-lines.kit-result-lines { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+@media (min-width: 600px) and (max-width: 1100px) { html body #kit-root .kit-result-modal .kit-result h2 { font-size: 34px; } }
+@media (min-width: 1101px) { html body #kit-root .kit-result-modal .kit-result h2 { font-size: 40px; } }
+@media (max-width: 599px) {
+  html body #kit-root .kit-result-modal .kit-result { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 16px; }
+  html body #kit-root .kit-result-modal .kit-result h2 { gap: 2px; font-size: 27px; line-height: 1.25; }
+  html body #kit-root .kit-result-modal .kit-result h2::before { width: 36px; height: 36px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-figure { height: clamp(120px, calc(100dvh - 670px), 180px); min-height: 120px; padding: 8px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-card { min-height: 78px; padding: 8px 10px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-label { font-size: 16px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-marker { width: 20px; height: 20px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-winner { top: 8px; right: 8px; font-size: 13px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-lines { font-size: 16px; line-height: 1.45; }
+}
+/* 低い画面: はじめの画面の絵を低くし、入りきらない分は送れるように */
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root .kit-title-screen.kit-title-screen { overflow-y: auto; align-content: start; grid-template-rows: none; grid-auto-rows: max-content; }
+  html body #kit-root .kit-title-screen .kit-title-art.kit-title-art { align-self: start; min-height: 0 !important; height: 100px !important; }
+}
+@media (min-width: 900px) and (max-height: 790px) { html body #kit-root .kit-title-screen { overflow-y: auto; } }
+/* 遊ぶ画面: 案内とボタンを低くして、盤を大きく */
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root .kit-game-shell .kit-side :is(.kit-turn, .kit-hint) { min-height: 44px; padding-top: 4px; padding-bottom: 4px; font-size: 17px; line-height: 1.3; }
+  html body #kit-root .kit-game-shell :is(.kit-side, .yotei-actions) button:not(.dice-button) { min-height: 52px; }
+}
+/* 横向きのスマホは盤が入らないので、縦に持つように伝える */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 450px) and (pointer: coarse) {
+  html body::after { content: "たてに もって あそんでね"; position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 20px; background: #f6f1e7; color: #2b2a28; font-size: 28px; font-weight: 700; text-align: center; }
+}
 </style>
 </head>
 <body>

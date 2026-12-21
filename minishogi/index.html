@@ -29,7 +29,9 @@
   --kit-radius-button: 14px;
   --kit-radius-card: 20px;
   --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
-  --kit-header-height: 72px;
+  /* 上の帯＝ボタン64px＋上下8pxずつ＋端の切り欠き。帯からボタンがはみ出して盤にかぶらないように */
+  --kit-safe-top: env(safe-area-inset-top, 0px);
+  --kit-header-height: calc(80px + var(--kit-safe-top));
   --kit-side-width: 320px;
   --kit-side-font-size: 20px;
   --kit-score-number-size: 40px;
@@ -92,7 +94,7 @@
   gap: 16px;
   height: var(--kit-header-height);
   min-height: 0;
-  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  padding: calc(8px + var(--kit-safe-top)) max(32px, env(safe-area-inset-right)) 8px max(32px, env(safe-area-inset-left));
   border-bottom: var(--kit-border-width) solid var(--kit-line);
   background: var(--kit-paper);
 }
@@ -285,8 +287,8 @@
 #kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
 
 @media (max-width: 900px) {
-  #kit-root { --kit-header-height: 64px; }
-  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root { --kit-header-height: calc(80px + var(--kit-safe-top)); }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
   #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
   #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
@@ -308,18 +310,18 @@
 }
 
 @media (max-width: 599px) {
-  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: max(4px, env(safe-area-inset-right)); padding-left: max(4px, env(safe-area-inset-left)); }
   #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
   #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
   #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-back-icon { font-size: 28px; }
-  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 13px; font-weight: 700; }
   #kit-root .kit-header-actions { gap: 4px; }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-sound-label { display: none; }
   #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
   #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
-  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 12px; letter-spacing: -.06em; font-weight: 700; line-height: 1.1; }
   #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #kit-root .kit-side { gap: 6px; }
   #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
@@ -606,7 +608,7 @@
 @media (max-width: 599px) {
   #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
   #kit-root .kit-score-card { min-height: 104px; }
-  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-sound-text { font-size: 12px; letter-spacing: -.06em; font-weight: 700; }
   #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
 }
 /* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
@@ -1693,6 +1695,69 @@
     if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
   }
 
+  // 盤を、遊ぶ画面の残りの場所に収める（上の帯や番・点数の欄に盤がかぶらないように）。
+  // 縦横の比が決まっている盤の枠（.kit-board-frame か data-kit-fit）だけに効かせる。
+  function boardFitAll() {
+    const visible = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const px = (v) => parseFloat(v) || 0;
+    document.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen').forEach((shell) => {
+      if (!visible(shell)) return;
+      shell.querySelectorAll('.kit-board-frame, [data-kit-fit]').forEach((frame) => {
+        if (frame.closest('.kit-modal, .kit-howto, .kit-result') || frame.hasAttribute('data-kit-nofit')) return;
+        const cs0 = getComputedStyle(frame);
+        if (cs0.aspectRatio === 'auto' && !frame.hasAttribute('data-kit-fit')) return;
+        let main = frame; while (main.parentElement && main.parentElement !== shell) main = main.parentElement;
+        if (main.parentElement !== shell) return;
+        frame.style.removeProperty('width'); frame.style.removeProperty('max-width'); frame.style.removeProperty('height');
+        const fr = frame.getBoundingClientRect(); if (!fr.width || !fr.height) return;
+        const ratio = fr.height / fr.width;
+        const scs = getComputedStyle(shell); const sr = shell.getBoundingClientRect();
+        const rowGap = px(scs.rowGap); const colGap = px(scs.columnGap);
+        const mr = main.getBoundingClientRect(); const mcs = getComputedStyle(main);
+        let availH = sr.height - px(scs.paddingTop) - px(scs.paddingBottom) - px(scs.borderTopWidth) - px(scs.borderBottomWidth);
+        let availW = mr.width - px(mcs.paddingLeft) - px(mcs.paddingRight);
+        // 同じ列に積まれた欄の高さを引く
+        [...shell.children].forEach((c) => {
+          if (c === main || !visible(c) || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed') return;
+          const r = c.getBoundingClientRect();
+          const overlapX = Math.min(r.right, mr.right) - Math.max(r.left, mr.left);
+          if (overlapX > 8) availH -= r.height + rowGap;
+        });
+        availH -= px(mcs.paddingTop) + px(mcs.paddingBottom);
+        // 遊ぶ所の中で盤の上下に積まれた物（持ち駒など）の高さを引く
+        if (main !== frame) {
+          let top = Infinity, bottom = -Infinity;
+          [...main.children].forEach((c) => { if (!visible(c) || ['absolute', 'fixed'].includes(getComputedStyle(c).position)) return; const r = c.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+          if (bottom > top) availH -= Math.max(0, (bottom - top) - fr.height);
+        }
+        const fitW = Math.floor(Math.min(fr.width, availW, availH / ratio));
+        if (fitW > 120 && fitW < fr.width - 1) {
+          frame.style.setProperty('width', fitW + 'px', 'important');
+          frame.style.setProperty('max-width', '100%', 'important');
+          if (cs0.aspectRatio !== 'auto') frame.style.setProperty('height', 'auto', 'important');
+          frame.dataset.kitFitted = String(fitW);
+        } else {
+          delete frame.dataset.kitFitted;
+        }
+      });
+    });
+  }
+  let boardFitQueued = false;
+  function queueBoardFit() {
+    if (boardFitQueued) return; boardFitQueued = true;
+    requestAnimationFrame(() => { boardFitQueued = false; boardFitAll(); requestAnimationFrame(boardFitAll); });
+  }
+  function watchBoardFit(root) {
+    window.addEventListener('resize', queueBoardFit);
+    window.addEventListener('orientationchange', queueBoardFit);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queueBoardFit);
+      root.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen, .kit-side').forEach((n) => ro.observe(n));
+    }
+    if (window.MutationObserver) new MutationObserver(queueBoardFit).observe(root, {attributes: true, attributeFilter: ['hidden', 'class'], subtree: true});
+    queueBoardFit();
+  }
+
   function mount(root, options) {
     if (current) current.destroy();
     const node = asElement(root);
@@ -1723,6 +1788,7 @@
     };
     current = state;
     makeHeader(state);
+    watchBoardFit(node);
     return window.Kit;
   }
 
@@ -1776,7 +1842,7 @@
   #kit-root .setup-row button[aria-pressed="true"] { position: relative; padding-left: 34px; color: var(--kit-green-deep); border: 3px solid var(--kit-green); background: #e3efe6; box-shadow: none; font-weight: 800; }
   #kit-root .setup-row button[aria-pressed="true"]::before { content: ""; position: absolute; left: 12px; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--kit-green); transform: translateY(-50%); }
   #kit-root .setup-row button[aria-pressed="false"] { color: #4d463d; background: #fffdf8; }
-  #kit-root #gameScreen { height: calc(100dvh - 88px); max-width: 1260px; margin: 0 auto; padding: 12px 18px 18px; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 22px; align-items: center; }
+  #kit-root #gameScreen { height: calc(100dvh - var(--kit-header-height)); max-width: 1260px; margin: 0 auto; padding: 12px 18px 18px; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 22px; align-items: center; }
   #kit-root #gameScreen .kit-game-main { min-width: 0; min-height: 0; display: grid; place-items: center; overflow: visible; }
   #kit-root #gameScreen .kit-side > * { width: 100%; max-width: 100%; min-width: 0; }
   #kit-root .kit-board-frame { width: min(100%, calc(100dvh - 170px)); aspect-ratio: 1; padding: 18px; background: linear-gradient(135deg, #d8ae6d, #9f652f); border: 12px solid #9f652f; border-radius: 20px; box-shadow: 0 4px 0 #6d4322, 0 16px 28px rgba(60,35,10,.25); }
@@ -1814,7 +1880,7 @@
   #kit-root .demo-hand .piece { width: 48px; height: 54px; }
   #kit-root .demo-hand .piece-reading { display: none; }
   @media (max-width: 900px) {
-    #kit-root #gameScreen { height: calc(100dvh - 82px); padding: 8px 12px 10px; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; align-items: start; overflow: hidden; }
+    #kit-root #gameScreen { height: calc(100dvh - var(--kit-header-height)); padding: 8px 12px 10px; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; align-items: start; overflow: hidden; }
     #kit-root #gameScreen .kit-game-main { min-height: 0; }
     #kit-root .kit-board-frame { width: min(calc(100vw - 24px), calc(100dvh - 300px)); }
     #kit-root .kit-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 8px; }
@@ -1831,7 +1897,7 @@
     #kit-root .setup-row button { min-width: 0; flex: 1 1 0; padding-left: 12px; padding-right: 12px; }
     #kit-root .setup-row button[aria-pressed="true"] { padding-left: 28px; }
     #kit-root .setup-row button[aria-pressed="true"]::before { left: 8px; width: 12px; height: 12px; }
-    #kit-root #gameScreen { height: calc(100dvh - 78px); padding: 4px 8px 8px; grid-template-rows: minmax(0, 1fr) auto; gap: 5px; }
+    #kit-root #gameScreen { height: calc(100dvh - var(--kit-header-height)); padding: 4px 8px 8px; grid-template-rows: minmax(0, 1fr) auto; gap: 5px; }
     #kit-root .kit-board-frame { width: min(calc(100vw - 16px), calc(100dvh - 285px)); padding: 10px; border-width: 8px; }
     #kit-root .kit-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5px; }
     #kit-root .kit-turn, #kit-root .kit-hint { min-height: 58px; padding: 8px 10px; font-size: 16px; }
@@ -1865,6 +1931,94 @@
   @media (max-width: 599px) { html body #kit-root .kit-title-art { min-height: 170px !important; background-position: 78% 50% !important; } }
   /* art-gpt-portrait：縦長の iPad では絵を低くして、題名とボタンを1画面に収める */
   @media (min-width: 600px) and (max-aspect-ratio: 1/1) { html body #kit-root .kit-title-art { min-height: clamp(180px, 24vh, 300px) !important; } }
+</style>
+<style id="title-1221">
+/* 12/21: ボタンの最低の幅がスマホの幅を超えないようにし、はじめの画面の左右の余白をそろえる */
+@media (max-width: 599px) {
+  html body #kit-root .kit-title-screen { grid-template-columns: minmax(0, 1fr); }
+  html body #kit-root .kit-title-screen button { min-width: 0; }
+}
+/* 12/21: 絵の段を絵の高さに合わせ、絵と題名が上の帯の下に隠れないようにする */
+@media (max-width: 900px) and (orientation: portrait) {
+  html body #kit-root .kit-title-screen { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); overflow-x: hidden; overflow-y: auto; }
+  html body #kit-root .kit-title-screen > .kit-title-art { align-self: start; width: 100%; }
+  html body #kit-root .kit-title-screen > .kit-title-copy { align-self: start; min-width: 0; }
+}
+</style>
+<style id="title2-1221">
+/* 12/21: 帯の「もどる」「せってい」の字を箱の中に余裕をもって収める */
+@media (max-width: 599px) {
+  html body #kit-root .kit-header .kit-back-label, html body #kit-root .kit-header .kit-settings-label, html body #kit-root .kit-header .kit-sound-text { font-size: 14px; letter-spacing: -.04em; max-width: none; overflow: visible; }
+}
+</style>
+<style id="play-1221">
+/* 12/21: うごかせる駒の印が駒の字に重ならないよう、駒のあるますは外の枠だけにする */
+html body #kit-root .cell.kit-target:has(.piece)::after { display: none; }
+html body #kit-root .cell.kit-target:has(.piece)::before { inset: 2px; z-index: 3; border: 4px dashed #b4690e; border-radius: 14px; background: none; box-shadow: none; opacity: 1; }
+</style>
+<style id="howto-1221">
+/* 12/21: あそびかたの見本。盤が切れない大きさにし、しるし・札が駒や字を隠さないようにする */
+html body #kit-root .kit-howto-figure { min-height: 0; }
+html body #kit-root .kit-howto-figure > .kit-demo-board { width: min(100%, 340px, calc(var(--kit-viewport-height, 100dvh) - 470px)); }
+html body #kit-root .demo-frame::after { content: none; }
+html body #kit-root .demo-cell .demo-up { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #2f7658; font-size: 26px; font-weight: 900; line-height: 1; text-shadow: 0 1px 0 #fff7df; pointer-events: none; }
+html body #kit-root .demo-cell .kit-mark-ring { width: 92%; height: 92%; box-sizing: border-box; border-color: #ffd45c; }
+</style>
+<style id="end-1221">
+/* 12/21: おわりの窓。盤が切れず、字が読め、送らずに見えるようにする */
+/* 勝った側の札は地が濃い青なので、字は白にする */
+html body #kit-root .kit-score-card[data-winner="true"], html body #kit-root .kit-score-card[data-winner="true"] .kit-score-label, html body #kit-root .kit-score-card[data-winner="true"] .kit-score-winner { color: #fff; }
+html body #kit-root .kit-result-modal .kit-result h2 { text-wrap: balance; }
+/* 点数の札がない作品は、横長の画面でも絵を中央に置く */
+html body #kit-root .kit-result-modal .kit-result:not(:has(.kit-result-scores)) > .kit-result-figure { grid-column: 1 / -1; }
+html body #kit-root .kit-result-modal .kit-result.kit-result:not(:has(.kit-result-scores)) .kit-result-lines.kit-result-lines { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+@media (min-width: 600px) and (max-width: 1100px) { html body #kit-root .kit-result-modal .kit-result h2 { font-size: 34px; } }
+@media (min-width: 1101px) { html body #kit-root .kit-result-modal .kit-result h2 { font-size: 40px; } }
+@media (max-width: 599px) {
+  html body #kit-root .kit-result-modal .kit-result { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 16px; }
+  html body #kit-root .kit-result-modal .kit-result h2 { gap: 2px; font-size: 27px; line-height: 1.25; }
+  html body #kit-root .kit-result-modal .kit-result h2::before { width: 36px; height: 36px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-figure { height: clamp(120px, calc(100dvh - 670px), 180px); min-height: 120px; padding: 8px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-card { min-height: 78px; padding: 8px 10px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-label { font-size: 16px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-marker { width: 20px; height: 20px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-winner { top: 8px; right: 8px; font-size: 13px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-lines { font-size: 16px; line-height: 1.45; }
+}
+html body #kit-root .kit-result-modal .kit-result .kit-result-figure { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+html body #kit-root .kit-result-modal .kit-result .kit-result-figure > .kit-demo-board { width: auto; height: 100%; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; aspect-ratio: 1; box-sizing: border-box; }
+html body #kit-root .kit-result-modal .kit-result .kit-result-figure .demo-frame { padding: 5px; border-width: 5px; }
+html body #kit-root .kit-result-modal .kit-result .kit-result-figure .demo-board { container-type: size; }
+html body #kit-root .kit-result-modal .kit-result .kit-result-figure .demo-cell .piece-main { font-size: 10.5cqw; }
+html body #kit-root .kit-result-modal .kit-result:has(.kit-result-figure) .kit-result-scores .kit-score-value { font-size: 26px; white-space: nowrap; }
+@media (max-width: 599px) {
+  html body #kit-root .kit-result-modal .kit-result .kit-result-scores { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-scores .kit-score-card { grid-template: auto / auto minmax(0, 1fr) auto; min-height: 0; padding: 7px 14px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-scores .kit-score-card .kit-score-value.kit-score-value { grid-column: 3; grid-row: 1; align-self: center; font-size: 19px; white-space: nowrap; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-winner { display: none; }
+}
+/* 低い画面: はじめの画面の絵を低くし、入りきらない分は送れるように */
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root .kit-title-screen.kit-title-screen { overflow-y: auto; align-content: start; grid-template-rows: none; grid-auto-rows: max-content; }
+  html body #kit-root .kit-title-screen .kit-title-art.kit-title-art { align-self: start; min-height: 0 !important; height: 100px !important; }
+}
+@media (min-width: 900px) and (max-height: 790px) { html body #kit-root .kit-title-screen { overflow-y: auto; } }
+/* 遊ぶ画面: 案内とボタンを低くして、盤を大きく */
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root .kit-game-shell .kit-side :is(.kit-turn, .kit-hint) { min-height: 44px; padding-top: 4px; padding-bottom: 4px; font-size: 17px; line-height: 1.3; }
+  html body #kit-root .kit-game-shell :is(.kit-side, .yotei-actions) button:not(.dice-button) { min-height: 52px; }
+}
+/* 横向きのスマホは盤が入らないので、縦に持つように伝える */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 450px) and (pointer: coarse) {
+  html body::after { content: "たてに もって あそんでね"; position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 20px; background: #f6f1e7; color: #2b2a28; font-size: 28px; font-weight: 700; text-align: center; }
+}
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root #gameScreen .kit-side .piece-panel { grid-template: auto minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; padding: 8px 10px; }
+  html body #kit-root #gameScreen .kit-side .piece-panel h3 { font-size: 16px; }
+  html body #kit-root #gameScreen .kit-side .control-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body #kit-root #gameScreen .kit-side .control-panel button { min-height: 56px; }
+}
+@media (max-width: 599px) { html body #kit-root #board .cell { min-width: 0; min-height: 0; } }
 </style>
 </head>
 <body>
@@ -2186,9 +2340,9 @@
     const readProgress=()=>{const saved=read(SAVE,null);return saved&&Array.isArray(saved.board)&&saved.board.length===25&&Array.isArray(saved.hands)?saved:null;};
     const pieceNames={K:['王','おう'],G:['金','きん'],S:['銀','ぎん'],B:['角','かく'],R:['飛','ひ'],P:['歩','ふ'],'+P':['と','と'],'+S':['全','なりぎん'],'+B':['馬','うま'],'+R':['龍','りゅう']};
     const makePiece=(piece,enemy=false)=>{const node=document.createElement('span'), data=pieceNames[piece.type]||[piece.type,''];node.className='piece'+(enemy?' enemy':'')+(piece.type.startsWith('+')?' promoted':'');node.innerHTML=`<span class="piece-main">${data[0]}</span>${settings.furigana?`<small class="piece-reading">${data[1]}</small>`:''}`;return node;};
-    const makeDemo=(board,marks=[])=>{const frame=document.createElement('div');frame.className='kit-demo-board demo-frame';const grid=document.createElement('div');grid.className='demo-board';const demoMarks=marks.length===1?[marks[0],Math.max(0,marks[0]-5)]:marks;board.forEach((piece,index)=>{const cell=document.createElement('div');cell.className='demo-cell';if(piece)cell.append(makePiece(piece,piece.owner===L.ENEMY));if(demoMarks.includes(index)){const ring=document.createElement('i');ring.className='kit-mark-ring';ring.style.left='50%';ring.style.top='50%';cell.append(ring);}grid.append(cell);});frame.append(grid);return frame;};
-    const demoState=()=>{const board=L.initialBoard();board[12]=board[8];board[8]=null;return board;};
-    const howtoPages=()=>[{title:'こまを うごかす',text:'じぶんの こまを おして、いく ところを えらぶよ。',figure:()=>makeDemo(L.initialBoard(),[12])},{title:'とった こまを つかう',text:'とった こまは、あいての ばんに おけるよ。',figure:()=>{const wrap=document.createElement('div');wrap.className='demo-hand';wrap.append(makePiece({owner:L.SELF,type:'P'}));const label=document.createElement('strong');label.textContent='もちごまを おしてね';wrap.append(label);return wrap;}},{title:'おうさまを まもる',text:'おうさまを とられないように、さきに つもう。',figure:()=>makeDemo(demoState(),[12])}];
+    const makeDemo=(board,marks=[])=>{const frame=document.createElement('div');frame.className='kit-demo-board demo-frame';const grid=document.createElement('div');grid.className='demo-board';const demoMarks=marks.length===1?[marks[0],Math.max(0,marks[0]-5)]:marks;board.forEach((piece,index)=>{const cell=document.createElement('div');cell.className='demo-cell';if(piece)cell.append(makePiece(piece,piece.owner===L.ENEMY));if(demoMarks.includes(index)){const ring=document.createElement('i');ring.className='kit-mark-ring';ring.style.left='50%';ring.style.top='50%';cell.append(ring);if(!piece){const up=document.createElement('span');up.className='demo-up';up.textContent='↑';cell.append(up);}}grid.append(cell);});frame.append(grid);return frame;};
+    const demoState=()=>{const board=L.initialBoard();board[14]=board[4];board[4]=null;board[9]=null;return board;};
+    const howtoPages=()=>[{title:'こまを うごかす',text:'じぶんの こまを おして、いく ところを えらぶよ。',figure:()=>makeDemo(L.initialBoard(),[15])},{title:'とった こまを つかう',text:'とった こまは、あいての ばんに おけるよ。',figure:()=>{const wrap=document.createElement('div');wrap.className='demo-hand';wrap.append(makePiece({owner:L.SELF,type:'P'}));const label=document.createElement('strong');label.textContent='もちごまを おしてね';wrap.append(label);return wrap;}},{title:'おうさまを まもる',text:'おうさまを とられないように、さきに つもう。',figure:()=>makeDemo(demoState(),[14,24])}];
     const settingsList=()=>[{group:'あそびかた',key:'difficulty',label:'コンピューターの つよさ',type:'choice',options:[{value:'weak',label:'よわい'},{value:'normal',label:'ふつう'},{value:'strong',label:'つよい'}],value:settings.difficulty,onChange:value=>{settings.difficulty=value;saveSettings();}}, {group:'みため',key:'furigana',label:'こまに よみがなを つける',type:'switch',value:Boolean(settings.furigana),onChange:value=>{settings.furigana=Boolean(value);saveSettings();render();}}, {group:'あそびかた',key:'hints',label:'おける ところの しるし',type:'switch',value:Boolean(settings.hints),onChange:value=>{settings.hints=Boolean(value);saveSettings();render();}}, {group:'あそびかた',key:'face',label:'むかいあわせ',type:'switch',value:Boolean(settings.face),onChange:value=>{settings.face=Boolean(value);saveSettings();render();}}, {group:'おとなの方へ',key:'adultInfo',label:'おとなの方へ',type:'switch',value:false,onChange:null}];
     const beep=kind=>{if(!settings.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain();osc.frequency.value=kind==='win'?660:420;gain.gain.value=.035;osc.connect(gain).connect(audio.destination);osc.start();osc.stop(audio.currentTime+.08);}catch(_){}};
     const setScreen=(name)=>{$('titleScreen').hidden=name!=='title';$('gameScreen').hidden=name!=='game';if(name==='title'){updateContinue();applyTitle();}};

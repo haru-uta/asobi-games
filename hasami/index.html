@@ -30,7 +30,9 @@
   --kit-radius-button: 14px;
   --kit-radius-card: 20px;
   --kit-shadow-raised: 0 2px 8px rgba(43, 42, 40, .14);
-  --kit-header-height: 72px;
+  /* 上の帯＝ボタン64px＋上下8pxずつ＋端の切り欠き。帯からボタンがはみ出して盤にかぶらないように */
+  --kit-safe-top: env(safe-area-inset-top, 0px);
+  --kit-header-height: calc(80px + var(--kit-safe-top));
   --kit-side-width: 320px;
   --kit-side-font-size: 20px;
   --kit-score-number-size: 40px;
@@ -93,7 +95,7 @@
   gap: 16px;
   height: var(--kit-header-height);
   min-height: 0;
-  padding: max(8px, env(safe-area-inset-top)) 32px 8px;
+  padding: calc(8px + var(--kit-safe-top)) max(32px, env(safe-area-inset-right)) 8px max(32px, env(safe-area-inset-left));
   border-bottom: var(--kit-border-width) solid var(--kit-line);
   background: var(--kit-paper);
 }
@@ -286,8 +288,8 @@
 #kit-root .kit-demo-seat-stage .kit-seat { pointer-events: auto; }
 
 @media (max-width: 900px) {
-  #kit-root { --kit-header-height: 64px; }
-  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: 16px; padding-left: 16px; }
+  #kit-root { --kit-header-height: calc(80px + var(--kit-safe-top)); }
+  #kit-root .kit-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
   #kit-root .kit-back { min-width: 84px; padding: 0 12px; }
   #kit-root .kit-title { font-size: clamp(18px, 4vw, 28px); }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { padding: 0 9px; }
@@ -309,18 +311,18 @@
 }
 
 @media (max-width: 599px) {
-  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: 4px; padding-left: 4px; }
+  #kit-root .kit-header { grid-template-columns: 64px minmax(0, 1fr) 132px; gap: 4px; padding-right: max(4px, env(safe-area-inset-right)); padding-left: max(4px, env(safe-area-inset-left)); }
   #kit-root .kit-title { min-width: 0; font-size: 18px; letter-spacing: -.04em; }
   #kit-root .kit-back, #kit-root .kit-sound, #kit-root .kit-settings-btn { width: 64px; min-width: 64px; height: 64px; min-height: 64px; padding: 2px; }
   #kit-root .kit-back { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-back-icon { font-size: 28px; }
-  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 12px; }
+  #kit-root .kit-back-label, #kit-root .kit-sound-label, #kit-root .kit-settings-label { display: block; font-size: 13px; font-weight: 700; }
   #kit-root .kit-header-actions { gap: 4px; }
   #kit-root .kit-sound, #kit-root .kit-settings-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; }
   #kit-root .kit-sound-label { display: none; }
   #kit-root .kit-settings-icon { display: block; font-size: 28px; line-height: 1; }
   #kit-root .kit-speaker { width: 26px; height: 24px; flex-basis: 24px; transform: scale(.72); margin: -2px 0 -3px; }
-  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 10px; line-height: 1.1; }
+  #kit-root .kit-sound-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 12px; letter-spacing: -.06em; font-weight: 700; line-height: 1.1; }
   #kit-root .kit-game-shell { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
   #kit-root .kit-side { gap: 6px; }
   #kit-root .kit-status { grid-template-columns: 1fr; gap: 6px; }
@@ -607,7 +609,7 @@
 @media (max-width: 599px) {
   #kit-root .kit-result-figure { height: clamp(96px, calc(100dvh - 680px), 180px); min-height: 96px; }
   #kit-root .kit-score-card { min-height: 104px; }
-  #kit-root .kit-sound-text { font-size: 11px; font-weight: 700; }
+  #kit-root .kit-sound-text { font-size: 12px; letter-spacing: -.06em; font-weight: 700; }
   #kit-root .kit-back-label, #kit-root .kit-settings-label { font-weight: 700; }
 }
 /* スマホ：設定の小窓を高くし、最後の項目の下に余白 */
@@ -1694,6 +1696,69 @@
     if (state.soundSetting && typeof state.soundSetting.onChange === 'function') state.soundSetting.onChange(next);
   }
 
+  // 盤を、遊ぶ画面の残りの場所に収める（上の帯や番・点数の欄に盤がかぶらないように）。
+  // 縦横の比が決まっている盤の枠（.kit-board-frame か data-kit-fit）だけに効かせる。
+  function boardFitAll() {
+    const visible = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const px = (v) => parseFloat(v) || 0;
+    document.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen').forEach((shell) => {
+      if (!visible(shell)) return;
+      shell.querySelectorAll('.kit-board-frame, [data-kit-fit]').forEach((frame) => {
+        if (frame.closest('.kit-modal, .kit-howto, .kit-result') || frame.hasAttribute('data-kit-nofit')) return;
+        const cs0 = getComputedStyle(frame);
+        if (cs0.aspectRatio === 'auto' && !frame.hasAttribute('data-kit-fit')) return;
+        let main = frame; while (main.parentElement && main.parentElement !== shell) main = main.parentElement;
+        if (main.parentElement !== shell) return;
+        frame.style.removeProperty('width'); frame.style.removeProperty('max-width'); frame.style.removeProperty('height');
+        const fr = frame.getBoundingClientRect(); if (!fr.width || !fr.height) return;
+        const ratio = fr.height / fr.width;
+        const scs = getComputedStyle(shell); const sr = shell.getBoundingClientRect();
+        const rowGap = px(scs.rowGap); const colGap = px(scs.columnGap);
+        const mr = main.getBoundingClientRect(); const mcs = getComputedStyle(main);
+        let availH = sr.height - px(scs.paddingTop) - px(scs.paddingBottom) - px(scs.borderTopWidth) - px(scs.borderBottomWidth);
+        let availW = mr.width - px(mcs.paddingLeft) - px(mcs.paddingRight);
+        // 同じ列に積まれた欄の高さを引く
+        [...shell.children].forEach((c) => {
+          if (c === main || !visible(c) || getComputedStyle(c).position === 'absolute' || getComputedStyle(c).position === 'fixed') return;
+          const r = c.getBoundingClientRect();
+          const overlapX = Math.min(r.right, mr.right) - Math.max(r.left, mr.left);
+          if (overlapX > 8) availH -= r.height + rowGap;
+        });
+        availH -= px(mcs.paddingTop) + px(mcs.paddingBottom);
+        // 遊ぶ所の中で盤の上下に積まれた物（持ち駒など）の高さを引く
+        if (main !== frame) {
+          let top = Infinity, bottom = -Infinity;
+          [...main.children].forEach((c) => { if (!visible(c) || ['absolute', 'fixed'].includes(getComputedStyle(c).position)) return; const r = c.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+          if (bottom > top) availH -= Math.max(0, (bottom - top) - fr.height);
+        }
+        const fitW = Math.floor(Math.min(fr.width, availW, availH / ratio));
+        if (fitW > 120 && fitW < fr.width - 1) {
+          frame.style.setProperty('width', fitW + 'px', 'important');
+          frame.style.setProperty('max-width', '100%', 'important');
+          if (cs0.aspectRatio !== 'auto') frame.style.setProperty('height', 'auto', 'important');
+          frame.dataset.kitFitted = String(fitW);
+        } else {
+          delete frame.dataset.kitFitted;
+        }
+      });
+    });
+  }
+  let boardFitQueued = false;
+  function queueBoardFit() {
+    if (boardFitQueued) return; boardFitQueued = true;
+    requestAnimationFrame(() => { boardFitQueued = false; boardFitAll(); requestAnimationFrame(boardFitAll); });
+  }
+  function watchBoardFit(root) {
+    window.addEventListener('resize', queueBoardFit);
+    window.addEventListener('orientationchange', queueBoardFit);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(queueBoardFit);
+      root.querySelectorAll('.kit-game-shell, #gameScreen, #playScreen, .kit-side').forEach((n) => ro.observe(n));
+    }
+    if (window.MutationObserver) new MutationObserver(queueBoardFit).observe(root, {attributes: true, attributeFilter: ['hidden', 'class'], subtree: true});
+    queueBoardFit();
+  }
+
   function mount(root, options) {
     if (current) current.destroy();
     const node = asElement(root);
@@ -1724,6 +1789,7 @@
     };
     current = state;
     makeHeader(state);
+    watchBoardFit(node);
     return window.Kit;
   }
 
@@ -1978,6 +2044,116 @@ html, body { margin: 0; padding: 0; }
   #kit-root .hasami-cell:disabled, #kit-root .hasami-cell[disabled] { background-color: transparent !important; box-shadow: none !important; opacity: 1 !important; }
   #kit-root #twoPlayerChoice[aria-pressed="true"], #kit-root #computerChoice[aria-pressed="true"] { background: var(--kit-green-soft) !important; }
 </style>
+<style id="board-art-1221">
+#kit-root .hasami-board { background: url("art/wood_board.jpg") 0 0 / 420px 420px repeat, #d9b47a !important; }
+</style>
+<style id="fit-1221b">
+/* 12/21 手番の字が1行のまま欄からはみ出していた：折り返す */
+#kit-root .kit-turn { white-space: normal !important; overflow-wrap: anywhere; min-width: 0; }
+</style>
+<style id="title-1221">
+/* 12/21: ボタンの最低の幅がスマホの幅を超えないようにし、はじめの画面の左右の余白をそろえる */
+@media (max-width: 599px) {
+  html body #kit-root .kit-title-screen { grid-template-columns: minmax(0, 1fr); }
+  html body #kit-root .kit-title-screen button { min-width: 0; }
+}
+</style>
+<style id="title2-1221">
+/* 12/21: 帯の「もどる」「せってい」の字を箱の中に余裕をもって収める */
+@media (max-width: 599px) {
+  html body #kit-root .kit-header .kit-back-label, html body #kit-root .kit-header .kit-settings-label, html body #kit-root .kit-header .kit-sound-text { font-size: 16px; letter-spacing: -.05em; max-width: none; overflow: visible; }
+  /* 「もどる」の箱が題名にかぶらない幅にする */
+  html body #kit-root .kit-header { grid-template-columns: 72px minmax(0, 1fr) 156px; }
+  html body #kit-root .kit-header .kit-back, html body #kit-root .kit-header .kit-settings-btn { width: 72px; min-width: 72px; }
+  html body #kit-root .kit-header .kit-sound { width: 80px; min-width: 80px; }
+  html body #kit-root .kit-header .kit-header-actions { gap: 4px; }
+}
+</style>
+<style id="play-1221">
+/* 12/21: スマホで隣の駒と重ならないよう、駒をますの幅に収める */
+@media (max-width: 599px) { html body #kit-root #board .hasami-piece { width: 92%; min-width: 0; max-width: 92%; } }
+</style>
+<style id="howto-1221">
+/* 12/21: あそびかたの見本。盤が切れない大きさにし、しるし・札が駒や字を隠さないようにする */
+html body #kit-root .kit-howto-figure { min-height: 0; padding: 10px 10px 16px; }
+html body #kit-root .kit-howto-figure > .hasami-demo-frame { width: min(100%, 340px, calc(var(--kit-viewport-height, 100dvh) - 510px)); }
+html body #kit-root .hasami-demo-cell .kit-mark-arrow { width: 22px; height: 26px; }
+html body #kit-root .hasami-demo-cell { min-width: 0; min-height: 0; border-right: 1px solid rgba(80,55,30,.66); border-bottom: 1px solid rgba(80,55,30,.66); }
+html body #kit-root .hasami-demo-cell:nth-child(9n) { border-right: 0; }
+html body #kit-root .hasami-demo-cell:nth-last-child(-n+9) { border-bottom: 0; }
+html body #kit-root .hasami-demo-cell .hasami-demo-piece { width: 88%; height: 88%; min-width: 0; min-height: 0; padding: 0; font-size: 18px; }
+html body #kit-root .kit-result-figure .hasami-demo-cell .hasami-demo-piece { font-size: 13px; }
+</style>
+<style id="end-1221">
+/* 12/21: おわりの窓。盤が切れず、字が読め、送らずに見えるようにする */
+/* 勝った側の札は地が濃い青なので、字は白にする */
+html body #kit-root .kit-score-card[data-winner="true"], html body #kit-root .kit-score-card[data-winner="true"] .kit-score-label, html body #kit-root .kit-score-card[data-winner="true"] .kit-score-winner { color: #fff; }
+html body #kit-root .kit-result-modal .kit-result h2 { text-wrap: balance; }
+/* 点数の札がない作品は、横長の画面でも絵を中央に置く */
+html body #kit-root .kit-result-modal .kit-result:not(:has(.kit-result-scores)) > .kit-result-figure { grid-column: 1 / -1; }
+html body #kit-root .kit-result-modal .kit-result.kit-result:not(:has(.kit-result-scores)) .kit-result-lines.kit-result-lines { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+@media (min-width: 600px) and (max-width: 1100px) { html body #kit-root .kit-result-modal .kit-result h2 { font-size: 34px; } }
+@media (min-width: 1101px) { html body #kit-root .kit-result-modal .kit-result h2 { font-size: 40px; } }
+@media (max-width: 599px) {
+  html body #kit-root .kit-result-modal .kit-result { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 16px; }
+  html body #kit-root .kit-result-modal .kit-result h2 { gap: 2px; font-size: 27px; line-height: 1.25; }
+  html body #kit-root .kit-result-modal .kit-result h2::before { width: 36px; height: 36px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-figure { height: clamp(120px, calc(100dvh - 670px), 180px); min-height: 120px; padding: 8px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-card { min-height: 78px; padding: 8px 10px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-label { font-size: 16px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-marker { width: 20px; height: 20px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-winner { top: 8px; right: 8px; font-size: 13px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-lines { font-size: 16px; line-height: 1.45; }
+}
+@media (max-width: 599px) {
+  html body #kit-root .kit-result-modal .kit-result .kit-result-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body #kit-root .kit-result-modal .kit-result .kit-score-value { font-size: 32px; }
+  html body #kit-root .kit-result-modal .kit-result .kit-result-figure .hasami-demo-cell .hasami-demo-piece { font-size: 10px; }
+  /* 遊ぶ盤: 押す所をますぴったりにし、駒が隣と重ならないように。下の欄は1段にまとめて盤を大きく */
+  html body #kit-root #board .hasami-cell { min-width: 0; min-height: 0; }
+  html body #kit-root #gameScreen .kit-side { display: grid; grid-template-columns: 74px minmax(0, 1fr) 138px; gap: 8px 6px; }
+  html body #kit-root #gameScreen .kit-side > * { grid-column: 1 / -1; }
+  html body #kit-root #gameScreen .kit-side > .hasami-stats { display: contents; }
+  html body #kit-root #gameScreen .kit-side > #movesRemaining { grid-column: 1; }
+  html body #kit-root #gameScreen .kit-side .hasami-moves { display: grid; place-items: center; min-width: 0; min-height: 62px; padding: 6px 4px; font-size: 18px; line-height: 1.3; text-align: center; word-break: keep-all; }
+  html body #kit-root #gameScreen .kit-side .hasami-moves::before { display: none; }
+  html body #kit-root #gameScreen .kit-side .hasami-stat { min-width: 0; min-height: 62px; padding: 6px 10px; gap: 2px 4px; }
+  html body #kit-root #gameScreen .kit-side .hasami-stat-name { grid-column: 1 / -1; font-size: 16px; white-space: nowrap; }
+  html body #kit-root #gameScreen .kit-side .hasami-stat-note { grid-column: 1; grid-row: 2; font-size: 16px; letter-spacing: -.04em; white-space: nowrap; }
+  html body #kit-root #gameScreen .kit-side .hasami-stat-value { grid-column: 2; grid-row: 2; font-size: 26px; }
+}
+/* 低い画面: はじめの画面の絵を低くし、入りきらない分は送れるように */
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root .kit-title-screen.kit-title-screen { overflow-y: auto; align-content: start; grid-template-rows: none; grid-auto-rows: max-content; }
+  html body #kit-root .kit-title-screen .kit-title-art.kit-title-art { align-self: start; min-height: 0 !important; height: 100px !important; }
+}
+@media (min-width: 900px) and (max-height: 790px) { html body #kit-root .kit-title-screen { overflow-y: auto; } }
+/* 遊ぶ画面: 案内とボタンを低くして、盤を大きく */
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root .kit-game-shell .kit-side :is(.kit-turn, .kit-hint) { min-height: 44px; padding-top: 4px; padding-bottom: 4px; font-size: 17px; line-height: 1.3; }
+  html body #kit-root .kit-game-shell :is(.kit-side, .yotei-actions) button:not(.dice-button) { min-height: 52px; }
+}
+/* 横向きのスマホは盤が入らないので、縦に持つように伝える */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 450px) and (pointer: coarse) {
+  html body::after { content: "たてに もって あそんでね"; position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 20px; background: #f6f1e7; color: #2b2a28; font-size: 28px; font-weight: 700; text-align: center; }
+}
+@media (min-width: 900px) {
+  html body #kit-root #gameScreen .kit-side > .hasami-stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  html body #kit-root #gameScreen .hasami-stat-name { font-size: 18px; white-space: nowrap; }
+}
+@media (max-width: 599px) {
+  html body #kit-root #board { container-type: inline-size; }
+  html body #kit-root #board .hasami-piece { font-size: 7cqw; }
+}
+@media (max-width: 599px) and (max-height: 760px) { html body #kit-root .kit-game-shell .kit-side .hasami-rule-note { font-size: 0; line-height: 1.2; text-align: center; } }
+@media (max-width: 599px) and (max-height: 760px) { html body #kit-root .kit-game-shell .kit-side .hasami-rule-note::after { content: "3こか 5こ とると かち。80てで おおい ほうの かち"; font-size: 14px; letter-spacing: -.03em; white-space: nowrap; } }
+@media (max-width: 599px) {
+  html body #kit-root #gameScreen .hasami-game-main { margin-inline: -10px; }
+  html body #kit-root #gameScreen .hasami-board-frame { padding: 5px; }
+  html body #kit-root #gameScreen #board { padding: 3px; }
+}
+@media (max-width: 599px) and (max-height: 620px) { html body #kit-root #gameScreen:not([hidden]):not(.hidden) { height: calc(100dvh - var(--kit-header-height)); overflow-x: hidden; overflow-y: auto; } }
+</style>
 </head>
 <body>
 <div id="kit-root">
@@ -2002,7 +2178,7 @@ html, body { margin: 0; padding: 0; }
       <div class="hasami-stats"><div id="selfPanel" class="kit-panel hasami-stat"><span class="hasami-stat-name">あなた</span><strong id="selfCaptured" class="kit-num hasami-stat-value">0</strong><span class="hasami-stat-note">とった こま</span></div><div id="opponentPanel" class="kit-panel hasami-stat"><span id="opponentName" class="hasami-stat-name">コンピューター</span><strong id="opponentCaptured" class="kit-num hasami-stat-value">0</strong><span class="hasami-stat-note">とった こま</span></div></div>
       <p class="hasami-rule-note">このアプリの きまり：さきに 3こ または 5こ とったら かち。80て たっても きまらない ときは、とった かずが おおい ほうの かち</p>
       <div id="mobileConfirm" class="hasami-mobile-confirm hidden"><button id="cancelSelection" class="kit-btn-secondary" type="button">やめる</button><button id="confirmSelection" class="kit-btn-primary" type="button">もういちど おく</button></div>
-      <div class="hasami-actions"><button id="undoButton" class="kit-btn-primary" type="button">ひとつ もどす</button><button id="quitButton" class="kit-btn-secondary" type="button">やめる</button></div>
+      <div class="hasami-actions"><button id="undoButton" class="kit-btn-secondary" type="button">ひとつ もどす</button><button id="quitButton" class="kit-btn-secondary" type="button">やめる</button></div>
     </aside>
   </main>
 
@@ -2075,17 +2251,17 @@ html, body { margin: 0; padding: 0; }
     function saveGame() { if (state && !state.gameOver) save(SAVE, state); }
     function boardCellSize() { const board = $('board'); return board ? board.getBoundingClientRect().width / G.SIZE : 60; }
     function makePiece(player, small = false) { const piece = document.createElement('span'); piece.className = `hasami-piece ${player === G.OTHER ? 'opponent' : 'self'}${small ? ' hasami-demo-piece' : ''}`; piece.textContent = player === G.SELF ? '歩' : 'と'; piece.setAttribute('aria-hidden', 'true'); return piece; }
-    function makeDemoBoard(pattern = 0) {
+    function makeDemoBoard(pattern = 0, given = null) {
       const frame = document.createElement('div');
       frame.className = 'kit-board-frame hasami-demo-frame';
       const board = document.createElement('div');
       board.className = 'kit-felt hasami-board hasami-demo-board';
       frame.append(board);
-      const values = Array(G.SIZE * G.SIZE).fill(G.EMPTY);
+      const values = given ? given.slice() : Array(G.SIZE * G.SIZE).fill(G.EMPTY);
       if (pattern === 0) { values[72] = G.SELF; values[73] = G.SELF; values[74] = G.SELF; values[75] = G.OTHER; values[76] = G.SELF; }
       if (pattern === 1) { values[31] = G.SELF; values[32] = G.OTHER; values[33] = G.SELF; values[34] = G.OTHER; values[40] = G.SELF; }
-      if (pattern === 2) { values[40] = G.SELF; values[39] = G.OTHER; values[41] = G.SELF; values[49] = G.SELF; }
-      const mark = pattern === 0
+      if (pattern === 2) { values[38] = G.SELF; values[39] = G.OTHER; values[40] = G.SELF; }
+      const mark = given ? {index: -1} : pattern === 0
         ? {index: 74, label: 'ここから', arrow: 'down'}
         : pattern === 1
           ? {index: 40, label: 'ここへ', arrow: 'right'}
@@ -2104,13 +2280,13 @@ html, body { margin: 0; padding: 0; }
           arrow.className = 'kit-mark-arrow';
           arrow.dataset.direction = mark.arrow;
           if (mark.arrow === 'right') arrow.style.transform = 'translate(-50%, -50%) rotate(-90deg)';
-          arrow.style.left = mark.arrow === 'right' ? '140%' : '50%';
+          arrow.style.left = mark.arrow === 'right' ? '152%' : '50%';
           arrow.style.top = mark.arrow === 'right' ? '50%' : '0%';
           cell.append(arrow);
           const label = document.createElement('span');
           label.className = 'kit-mark-label';
           label.textContent = mark.label;
-          label.style.left = mark.arrow === 'right' ? '150%' : '50%';
+          label.style.left = mark.arrow === 'right' ? '200%' : '50%';
           label.style.top = mark.arrow === 'right' ? '115%' : '-115%';
           label.style.transform = mark.arrow === 'right' ? 'translate(-50%, -50%)' : 'translate(-50%, 0)';
           cell.append(label);
@@ -2143,7 +2319,7 @@ html, body { margin: 0; padding: 0; }
     function render() { if (!state) return; renderBoard(); $('selfCaptured').textContent = state.captured[G.SELF]; $('opponentCaptured').textContent = state.captured[G.OTHER]; $('movesRemaining').textContent = `のこり ${Math.max(0, G.MAX_MOVES - (Number.isInteger(state.moves) ? state.moves : 0))}て`; $('opponentName').textContent = settings.mode === 'computer' ? 'コンピューター' : 'あいて'; $('opponentPanel').classList.toggle('facing', settings.mode === 'two' && settings.facing); const win = G.winner(state); const label = thinking ? 'コンピューターが かんがえちゅう…' : win === G.SELF ? 'あなたの かち' : win === G.OTHER ? 'あいての かち' : win === G.DRAW ? 'ひきわけ' : settings.mode === 'two' ? (state.turn === G.SELF ? 'あなたの ばん' : 'あいての ばん') : (state.turn === G.SELF ? 'あなたの ばん' : 'あいての ばん'); Kit.setTurn({label,color:state.turn === G.SELF ? '#6e9f3a' : '#a96232',shape:state.turn === G.SELF ? 'circle' : 'square'}); let hint = thinking ? 'すこし まってね。' : win ? 'いい しょうぶ だったね。' : selectedFrom >= 0 ? (pendingTo >= 0 ? 'もういちど おすと うごきます。' : '金の印を えらんでね。') : state.turn === G.SELF ? 'こまを えらんで うごかしてね。' : 'あいての ばんです。'; Kit.setHint(hint); $('mobileConfirm').classList.toggle('hidden', !(selectedFrom >= 0 && pendingTo >= 0 && boardCellSize() < 44)); $('confirmSelection').onclick = () => { if (selectedFrom >= 0 && pendingTo >= 0) doMove(selectedFrom, pendingTo); }; $('cancelSelection').onclick = () => { selectedFrom = -1; pendingTo = -1; render(); }; }
     async function computerTurn() { if (!state || settings.mode !== 'computer' || state.turn !== G.OTHER || state.gameOver) return; const token = ++computerToken; thinking = true; render(); const snapshot = G.cloneState(state); const move = await G.chooseComputerMoveAsync(snapshot, G.OTHER, settings.difficulty, G.seededRng(new URLSearchParams(location.search).get('seed') || 1)); if (token !== computerToken || !state || state.turn !== G.OTHER || state.gameOver) return; thinking = false; if (move) doMove(move.from, move.to); else { state.gameOver = true; finishIfNeeded(); } }
     function undo() { if (!state || thinking || !state.history?.length) { Kit.setHint('まだ もどせません。'); return; } const steps = settings.mode === 'computer' ? Math.min(2, state.history.length) : 1; const oldHistory = state.history.slice(0, -steps); const previous = state.history[state.history.length - steps]; state = previous ? G.cloneState(previous) : G.createState(settings.target); state.history = oldHistory; selectedFrom = -1; pendingTo = -1; saveGame(); render(); }
-    function showResult() { const win = G.winner(state); const winnerLabel = win === G.SELF ? 'あなたの かち' : win === G.OTHER ? 'あいての かち' : 'ひきわけ'; beep(win === G.SELF || win === G.OTHER ? 'win' : 'place'); Kit.showResult({headline:winnerLabel, lines:[win === G.DRAW ? 'とった かずが おなじだね。' : 'いい しょうぶ だったね。'], figure:() => makeDemoBoard(2), scores:[{label:'あなた',value:`${state.captured[G.SELF]}こ`,color:'#375a7f',shape:'circle',winner:win === G.SELF},{label:'あいて',value:`${state.captured[G.OTHER]}こ`,color:'#a96232',shape:'square',winner:win === G.OTHER}], primary:{label:'もういちど あそぶ',onClick:() => startGame()}, secondary:{label:'さいしょの がめんへ',onClick:() => { state = null; updateContinue(); setScreen('home'); }}}); }
+    function showResult() { const win = G.winner(state); const winnerLabel = win === G.SELF ? 'あなたの かち' : win === G.OTHER ? 'あいての かち' : 'ひきわけ'; beep(win === G.SELF || win === G.OTHER ? 'win' : 'place'); Kit.showResult({headline:winnerLabel, lines:[win === G.DRAW ? 'とった かずが おなじだね。' : 'いい しょうぶ だったね。'], figure:() => makeDemoBoard(-1, state.board), scores:[{label:'あなた',value:`${state.captured[G.SELF]}こ`,color:'#375a7f',shape:'circle',winner:win === G.SELF},{label:'あいて',value:`${state.captured[G.OTHER]}こ`,color:'#a96232',shape:'square',winner:win === G.OTHER}], primary:{label:'もういちど あそぶ',onClick:() => startGame()}, secondary:{label:'さいしょの がめんへ',onClick:() => { state = null; updateContinue(); setScreen('home'); }}}); }
     function goHome() { computerToken++; thinking = false; state = null; updateContinue(); setScreen('home'); }
     function mount() { Kit.mount('#kit-root',{title:'はさみしょうぎ',onBack:goHome,sound:{initial:Boolean(settings.sound),onChange:value=>{settings.sound=Boolean(value);save(STORE,settings);}},settings:settingsList(),howto:howtoPages()}); Kit.setSound(Boolean(settings.sound)); applyMode(); updateContinue(); $('twoPlayerChoice').addEventListener('click',()=>{settings.mode='two';save(STORE,settings);applyMode();}); $('computerChoice').addEventListener('click',()=>{settings.mode='computer';save(STORE,settings);applyMode();}); $('startButton').addEventListener('click',()=>startGame()); $('continueButton').addEventListener('click',()=>{const saved=load(SAVE,null);startGame(saved);}); $('howtoButton').addEventListener('click',()=>{Kit.openHowto(0);save(SEEN,true);}); $('undoButton').addEventListener('click',undo); $('quitButton').addEventListener('click',goHome); if (!hasSeenHowto()) setTimeout(()=>{Kit.openHowto(0);save(SEEN,true);},0); }
     mount(); window.addEventListener('beforeunload',saveGame);
