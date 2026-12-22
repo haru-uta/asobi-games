@@ -1,0 +1,21 @@
+{
+  "name": "ババぬき",
+  "short_name": "ババぬき",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EFE6D6",
+  "theme_color": "#EFE6D6",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "art/icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
