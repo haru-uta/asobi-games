@@ -2043,6 +2043,8 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 #kit-root .sk .own { position: absolute; right: 5%; top: 5%; width: 26%; height: 26%; }
 #kit-root .sk.pop { animation: sk-pop 420ms ease; z-index: 2; }
 @keyframes sk-pop { 40% { transform: scale(1.1); } }
+/* 題名が10文字と長いので、iPad 縦・スマホでは字を小さくして「すいじ…」で切れないようにする（2026-12-22 動作確認で見つけた） */
+@media (max-width: 1000px) { #kit-root .kit-title { font-size: clamp(16px, 2.6vw, 24px); } }
 </style>
 <script>
 /* 絵と名前の表（しんけいすいじゃく・これ なあに？・ことばさがし・まちがいさがし・おかいもの で使う） */
