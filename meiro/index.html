@@ -2044,6 +2044,110 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 #kit-root .me-goal { animation: me-goal 2.4s ease-in-out infinite; }
 @keyframes me-goal { 50% { transform: scale(1.07); } }
 #kit-root .me-fig { position: relative; width: min(100%, 400px); height: 190px; margin: 14px auto; border-radius: 16px; overflow: hidden; background: #efd9a6; }
+/* 90点の直し 2026-12-23 ここから */
+/* 色：木と布のあそび箱。主は深い緑の立体、副はうすい緑の面（青い枠線をやめる） */
+#kit-root { --kit-green: #2b684c; --kit-green-hi: #3a7d5e; --kit-green-lo: #1f513a; --kit-green-deep: #173f2d; --kit-green-soft: #e3eee6; --kit-green-tint: #eef4ef; --kit-line: #e2d6c2; }
+#kit-root .kit-btn-primary { border: 1.5px solid var(--kit-green-deep); border-radius: 16px; }
+#kit-root .kit-btn-secondary { border: 1.5px solid rgba(43, 104, 76, .42); border-radius: 16px; background-color: var(--kit-green-soft); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 3px 0 #b7cdbd, 0 6px 12px rgba(40, 60, 40, .10); }
+#kit-root .kit-btn-secondary:active { box-shadow: inset 0 2px 3px rgba(23, 63, 45, .14), 0 1px 0 #b7cdbd; }
+#kit-root .kit-btn-secondary:disabled { border-color: rgba(120, 90, 50, .22); border-radius: 16px; box-shadow: 0 2px 0 rgba(120, 90, 50, .14); }
+#kit-root .a-seg button { border-radius: 16px; }
+
+/* はじめの画面：えらぶ所を1枚の札にまとめる */
+#kit-root .a-opts { padding: 14px 16px 16px; border-radius: 22px; background: rgba(255, 252, 246, .72); border: 1px solid rgba(120, 90, 50, .16); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 6px 16px rgba(60, 40, 20, .07); }
+#kit-root .a-hero { border-radius: 28px; }
+
+/* 遊ぶ画面：札の角丸・ふち・影を1つの約束にそろえる */
+#kit-root .a-side .kit-turn { border: 1px solid rgba(120, 90, 50, .18); border-radius: 18px; background: #fffcf6; box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 3px 0 rgba(120, 90, 50, .14), 0 8px 18px rgba(60, 40, 20, .08); font-weight: 800; }
+#kit-root .a-side .kit-turn::before { display: none; }
+#kit-root .a-side .kit-hint { border: 1px solid rgba(120, 90, 50, .12); border-radius: 18px; background: #f3ead9; box-shadow: none; color: #3f3a33; }
+/* 進み具合：まるの列と ほしの数を1枚の札に */
+#kit-root .a-side .a-info { padding: 12px 18px; border-radius: 18px; background: #fffcf6; border: 1px solid rgba(120, 90, 50, .18); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 3px 0 rgba(120, 90, 50, .14), 0 8px 18px rgba(60, 40, 20, .08); }
+#kit-root .a-side .a-info:empty { display: none; }
+#kit-root .a-side .a-info .a-dots, #kit-root .a-side .a-info .a-count { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+#kit-root .a-side .a-info .a-dots { align-items: center; gap: 10px; }
+#kit-root .a-side .a-info .a-dots i { width: 24px; height: 24px; border-width: 3px; box-shadow: inset 0 1px 2px rgba(90, 60, 20, .16); }
+#kit-root .a-side .a-info .a-dots i.now { box-shadow: 0 0 0 3px rgba(255, 212, 92, .38); }
+#kit-root .a-side .a-info .a-count { align-items: center; }
+#kit-root .a-side .a-info .a-count b { line-height: 1; }
+
+/* 盤：葉のもようを少し静かにし、ひつじ（スタート）と ゴールを 光のふちで目立たせる */
+#kit-root .me-box { border-radius: 26px; }
+#kit-root .me-box canvas { border-radius: 14px; filter: contrast(.92) brightness(1.04); box-shadow: 0 0 0 2px rgba(60, 35, 10, .35), 0 2px 6px rgba(0, 0, 0, .3); }
+#kit-root .me-over .me-hero { filter: drop-shadow(0 0 2px #fffdf0) drop-shadow(0 0 7px rgba(255, 244, 190, .95)) drop-shadow(0 4px 3px rgba(20, 14, 4, .4)); }
+#kit-root .me-over .me-goal { filter: drop-shadow(0 0 2px #fff6d0) drop-shadow(0 0 9px rgba(255, 214, 92, .9)) drop-shadow(0 4px 3px rgba(20, 14, 4, .4)); }
+#kit-root .me-over .me-star { stroke-width: 2.8; }
+
+/* iPad 横：右の欄を「目当て→やり方→進み具合→ボタン」の1枚の台にして、空きをなくす */
+@media (min-width: 901px) {
+  #kit-root .a-play .a-side { gap: 12px; padding: 16px; border-radius: 26px; background: linear-gradient(180deg, rgba(255, 252, 246, .86), rgba(250, 243, 230, .86)); border: 1px solid rgba(120, 90, 50, .18); box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 4px 0 rgba(120, 90, 50, .16), 0 16px 32px rgba(60, 40, 20, .12); }
+  #kit-root .a-play .a-side .kit-turn { min-height: 0; padding: 8px 6px 4px; border: 0; background: none; box-shadow: none; font-size: clamp(21px, 2vw, 25px); letter-spacing: .03em; }
+  #kit-root .a-play .a-side .kit-hint { min-height: 84px; padding: 12px 14px; font-size: 19px; line-height: 1.45; }
+  #kit-root .a-play .a-side .a-info { gap: 0; padding: 4px 16px; box-shadow: none; background: #fffdf9; }
+  #kit-root .a-play .a-side .a-info .a-dots { padding: 14px 0; justify-content: center; }
+  #kit-root .a-play .a-side .a-info .a-count { padding: 12px 0; }
+  #kit-root .a-play .a-side .a-info .a-dots + .a-count { border-top: 1.5px dashed rgba(120, 90, 50, .26); }
+  #kit-root .a-play .a-side .a-info .a-count b { font-size: 36px; }
+  #kit-root .a-play .a-side .a-acts { gap: 10px; padding-top: 14px; border-top: 1.5px solid rgba(120, 90, 50, .14); }
+  #kit-root .a-play .a-side .a-acts button { min-height: 60px; font-size: 19px; }
+}
+@media (min-width: 901px) and (min-height: 780px) {
+  #kit-root .a-play .a-side .a-acts { grid-template-columns: minmax(0, 1fr); }
+  #kit-root .a-play .a-side .a-acts button { min-height: 66px; font-size: 20px; }
+  #kit-root .a-play .a-side .kit-hint { min-height: 96px; }
+  #kit-root .a-play .a-side .a-info .a-dots { padding: 20px 0; }
+  #kit-root .a-play .a-side .a-info .a-count { padding: 18px 0; }
+}
+
+/* iPad 縦・スマホ：進み具合を1行にまとめて盤を大きく。札とボタンの間をそろえる */
+@media (max-width: 900px) {
+  #kit-root .a-play, #kit-root .a-play[data-side="bottom"] { gap: 16px; padding: 14px 20px max(18px, env(safe-area-inset-bottom)); }
+  #kit-root .a-play .a-side, #kit-root .a-play[data-side="bottom"] .a-side { gap: 12px; }
+  #kit-root .a-play .a-side .kit-turn, #kit-root .a-play .a-side .kit-hint { min-height: 68px; font-size: 20px; }
+  #kit-root .a-play .a-side .kit-turn { padding: 10px 20px; font-size: 22px; }
+  #kit-root .a-play .a-side .a-info { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 8px 22px; }
+  #kit-root .a-play .a-side .a-info .a-count { flex: 0 1 auto; gap: 18px; padding-left: 22px; border-left: 1.5px dashed rgba(120, 90, 50, .28); }
+  #kit-root .a-play .a-side .a-info .a-count b { font-size: 32px; }
+  #kit-root .a-play .a-side .a-acts { gap: 12px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 66px; font-size: 19px; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  #kit-root .a-play .a-side, #kit-root .a-play[data-side="bottom"] .a-side { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); }
+  #kit-root .a-play .a-side .kit-hint { font-size: 19px; }
+}
+@media (max-width: 599px) {
+  #kit-root .a-opts { padding: 9px 10px 10px; border-radius: 18px; }
+  #kit-root .a-hero { border-radius: 22px; }
+  #kit-root .a-go { gap: 11px; }
+  #kit-root .me-box { border-radius: 20px; }
+  #kit-root .a-play, #kit-root .a-play[data-side="bottom"] { gap: 10px; padding: 10px 10px max(12px, env(safe-area-inset-bottom)); }
+  #kit-root .a-play .a-side, #kit-root .a-play[data-side="bottom"] .a-side { gap: 8px; }
+  #kit-root .a-play .a-side .kit-turn, #kit-root .a-play .a-side .kit-hint { min-height: 54px; border-radius: 14px; }
+  #kit-root .a-play .a-side .kit-turn { padding: 6px 12px; font-size: 17px; }
+  #kit-root .a-play .a-side .kit-hint { padding: 5px 9px; font-size: 14.5px; }
+  #kit-root .a-play .a-side .a-info { gap: 10px; min-height: 48px; padding: 5px 14px; border-radius: 14px; }
+  #kit-root .a-play .a-side .a-info .a-dots { gap: 7px; }
+  #kit-root .a-play .a-side .a-info .a-dots i { width: 18px; height: 18px; border-width: 2.5px; }
+  #kit-root .a-play .a-side .a-info .a-count { gap: 12px; padding-left: 14px; font-size: 15px; }
+  #kit-root .a-play .a-side .a-info .a-count b { font-size: 24px; }
+  #kit-root .a-play .a-side .a-acts { gap: 8px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 54px; font-size: 15px; border-radius: 14px; }
+}
+/* 縦に長いスマホ：盤の上下の空きを、読みやすい1行の札と大きめのボタンに使う */
+@media (max-width: 599px) and (min-height: 800px) {
+  #kit-root .a-play .a-side, #kit-root .a-play[data-side="bottom"] .a-side { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #kit-root .a-play .a-side .kit-turn { min-height: 50px; padding: 4px 16px; font-size: 20px; }
+  #kit-root .a-play .a-side .kit-hint { min-height: 50px; padding: 4px 12px; font-size: 17px; }
+  #kit-root .a-play .a-side .a-info { min-height: 48px; }
+  #kit-root .a-play .a-side .a-acts, #kit-root .a-play[data-side="bottom"] .a-side .a-acts { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 50px; font-size: 17px; }
+}
+@media (max-width: 599px) and (max-height: 720px) {
+  #kit-root .a-play .a-side .kit-turn, #kit-root .a-play .a-side .kit-hint { min-height: 44px; }
+  #kit-root .a-play .a-side .a-info { min-height: 44px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 46px; }
+}
+/* 90点の直し ここまで */
 </style>
 <script id="logic">
 (() => {

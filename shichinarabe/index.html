@@ -2049,6 +2049,85 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 #kit-root .sn-strip.on.t-black { color: #26303c; }
 #kit-root .sn-strip.on svg { opacity: 1; filter: none; }
 #kit-root .sn-strip.last { box-shadow: 0 0 0 3px #ffd45c; }
+/* 90点の直し 2026-12-23 ここから */
+/* 1. 色の約束「木と布のあそび箱」に戻す：主のボタンは深い緑の立体、副はうすい緑の面（布の盤と同じ緑の系統。青い枠線は使わない） */
+#kit-root { --kit-green: #2b684c; --kit-green-hi: #3a7d5e; --kit-green-lo: #1f513a; --kit-green-deep: #173f2d; --kit-green-soft: #e3eee6; --kit-green-tint: #eef4ef; }
+#kit-root .kit-btn-primary { border-color: rgba(18, 48, 34, .78); box-shadow: inset 0 1px 0 rgba(244, 240, 230, .22), inset 0 -2px 0 rgba(18, 48, 34, .2), 0 4px 0 var(--kit-green-deep), 0 7px 13px rgba(23, 63, 45, .18); }
+#kit-root .kit-btn-primary:active { box-shadow: inset 0 2px 3px rgba(18, 48, 34, .26), 0 1px 0 var(--kit-green-deep), 0 3px 6px rgba(23, 63, 45, .14); }
+#kit-root .kit-btn-secondary { border: 1.5px solid rgba(31, 81, 58, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 3px 0 rgba(31, 81, 58, .28), 0 5px 10px rgba(23, 63, 45, .09); }
+#kit-root .kit-btn-secondary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .66), 0 4px 0 rgba(31, 81, 58, .32), 0 6px 11px rgba(23, 63, 45, .1); }
+#kit-root .kit-btn-secondary:active { background-color: #d3e2d7; box-shadow: inset 0 2px 3px rgba(18, 48, 34, .14), 0 1px 0 rgba(31, 81, 58, .36); }
+#kit-root .kit-btn-secondary:focus-visible { box-shadow: 0 0 0 2px var(--kit-paper), 0 0 0 5px var(--kit-focus-ring), 0 0 0 7px var(--kit-ink), 0 3px 0 rgba(31, 81, 58, .28); }
+#kit-root .kit-btn-secondary:disabled, #kit-root .kit-btn-secondary[aria-disabled="true"] { border-color: rgba(80, 60, 30, .2); box-shadow: 0 2px 0 rgba(80, 60, 30, .1); }
+
+/* 2. 次にすること：黄色は「今 押せる札」と「置ける場所」だけに使う */
+/* 2a. 置ける場所＝ならんだ札の となりのマス。ふだんは白い点線、自分の番は黄色の枠と面で示す（列の端はとなりの段と続けない） */
+#kit-root .t-slot { border-color: rgba(255, 248, 230, .3); background: rgba(0, 0, 0, .1); }
+#kit-root .t-slot .sn-n { color: rgba(255, 248, 230, .36); }
+#kit-root .t-slot:not(:nth-child(13n)):has(+ .sn-on), #kit-root .sn-on:not(:nth-child(13n)) + .t-slot { border-color: rgba(255, 248, 230, .82); background: rgba(255, 248, 230, .1); }
+#kit-root .t-slot:not(:nth-child(13n)):has(+ .sn-on) .sn-n, #kit-root .sn-on:not(:nth-child(13n)) + .t-slot .sn-n { color: rgba(255, 250, 236, .92); font-weight: 800; }
+#kit-root .a-free:has(.t-card.can) .t-slot:not(:nth-child(13n)):has(+ .sn-on), #kit-root .a-free:has(.t-card.can) .sn-on:not(:nth-child(13n)) + .t-slot { border: 3px solid #ffd45c; background: rgba(255, 212, 92, .2); box-shadow: 0 0 0 2px rgba(107, 74, 22, .45); }
+#kit-root .a-free:has(.t-card.can) .t-slot:not(:nth-child(13n)):has(+ .sn-on) .sn-n, #kit-root .a-free:has(.t-card.can) .sn-on:not(:nth-child(13n)) + .t-slot .sn-n { color: #ffe9a8; }
+/* スマホの細い札も同じ約束 */
+#kit-root .sn-strip { border-color: rgba(255, 248, 230, .24); color: rgba(255, 248, 230, .4); }
+#kit-root .sn-strip:not(.on):not(:nth-child(13n)):has(+ .sn-strip.on), #kit-root .sn-strip.on:not(:nth-child(13n)) + .sn-strip:not(.on) { border: 1.5px dashed rgba(255, 248, 230, .85); background: rgba(255, 248, 230, .1); color: rgba(255, 250, 236, .95); }
+#kit-root .sn-strip:not(.on):not(:nth-child(13n)):has(+ .sn-strip.on) svg, #kit-root .sn-strip.on:not(:nth-child(13n)) + .sn-strip:not(.on) svg { opacity: .7; }
+#kit-root .a-free:has(.t-card.can) .sn-strip:not(.on):not(:nth-child(13n)):has(+ .sn-strip.on), #kit-root .a-free:has(.t-card.can) .sn-strip.on:not(:nth-child(13n)) + .sn-strip:not(.on) { border: 2px solid #ffd45c; background: rgba(255, 212, 92, .13); color: #ffe9a8; }
+/* 2b. 手札：押せる札は明るく持ち上げ、押せない札は静かに沈める（色だけでなく、明るさ・高さ・枠でも分かる） */
+#kit-root .t-card.dim .t-in { filter: brightness(.8) saturate(.66); box-shadow: 0 0 0 1px rgba(40, 28, 10, .4), 0 1px 3px rgba(20, 14, 6, .3); }
+#kit-root .t-card.can .t-in { box-shadow: 0 0 0 3px #ffd45c, 0 0 0 5px rgba(107, 74, 22, .7), 0 10px 18px rgba(20, 14, 6, .42); }
+/* 2c. さっき置かれた札は、黄色ではなく白い縁で静かに知らせる（黄色を「押せる」だけに） */
+#kit-root .sn-last .t-in { box-shadow: 0 0 0 3px rgba(255, 252, 240, .95), 0 0 0 5px rgba(20, 50, 36, .55), 0 6px 14px rgba(20, 14, 6, .36); }
+#kit-root .sn-strip.last { box-shadow: 0 0 0 2.5px rgba(255, 252, 240, .95), 0 0 0 4px rgba(20, 50, 36, .5); }
+/* 2d. 手札の置き場：布の一段低い棚に見せる */
+#kit-root .sn-hand { background: linear-gradient(180deg, rgba(8, 26, 17, .42), rgba(8, 26, 17, .26) 28%, rgba(8, 26, 17, .3)); border-top: 2px solid rgba(255, 248, 225, .26); box-shadow: 0 6px 10px -6px rgba(0, 0, 0, .45) inset; }
+
+/* 3. ふわっと出る一言：盤をおおわない小さめの札に。影と縁もほかの札にそろえる */
+#kit-root .a-say { padding: 9px 26px; border: 2px solid #e3b23c; box-shadow: 0 2px 0 rgba(140, 100, 30, .35), 0 8px 20px rgba(30, 18, 4, .3); font-size: clamp(19px, 2.1vw, 25px); letter-spacing: .04em; }
+
+/* 4. 横の欄：角丸・影・字の大きさを1つの約束に（角丸16・影は薄い1段） */
+#kit-root .a-side .kit-turn { border-radius: 16px; font-weight: 800; background: linear-gradient(180deg, #fffefb, var(--kit-paper)); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 2px 0 rgba(120, 90, 50, .14), 0 6px 14px rgba(60, 40, 20, .08); }
+#kit-root .a-side .kit-hint { border-radius: 16px; color: var(--kit-ink); font-weight: 700; border: 1px solid var(--kit-line-soft); background: linear-gradient(180deg, #fbf7ee, var(--kit-paper)); box-shadow: 0 2px 0 rgba(120, 90, 50, .14), 0 6px 14px rgba(60, 40, 20, .08); }
+#kit-root .a-seat { border-radius: 16px; box-shadow: 0 2px 0 rgba(120, 90, 50, .1); }
+#kit-root .a-seat[data-on="true"] { border-color: var(--tint); background: #fffdf8; box-shadow: 0 0 0 4px var(--tint-a), 0 2px 0 rgba(120, 90, 50, .1); }
+#kit-root .a-seat small { color: var(--kit-muted); }
+#kit-root .a-table { box-shadow: 0 1px 0 rgba(255, 255, 255, .45) inset, 0 -2px 0 rgba(0, 0, 0, .2) inset, 0 5px 0 #6b451f, 0 14px 26px rgba(60, 35, 10, .2); }
+
+/* 5. iPad 横：「今の番」と「すること」を1枚の札にまとめ、人の札は空きを使ってゆったり並べる */
+@media (min-width: 901px) {
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .kit-turn { border-radius: 16px 16px 0 0; border-bottom: 0; min-height: 78px; padding: 14px 18px 10px; font-size: clamp(22px, 2.1vw, 26px); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .kit-hint { margin-top: -12px; border-radius: 0 0 16px 16px; border: 1px solid var(--kit-line-soft); border-top: 1px dashed rgba(120, 90, 50, .3); background: linear-gradient(180deg, #fbf7ee, var(--kit-paper)); min-height: 62px; padding: 10px 18px 12px; font-size: 18px; box-shadow: 0 2px 0 rgba(120, 90, 50, .14), 0 6px 14px rgba(60, 40, 20, .08); }
+  #kit-root .a-play:not([data-side="bottom"]) .a-seat b { font-size: 26px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-seat small { font-size: 16px; }
+}
+@media (min-width: 901px) and (min-height: 780px) {
+  #kit-root .a-play:not([data-side="bottom"]) .a-info { margin-top: 6px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-seats { gap: 10px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-seat { padding: 14px 16px; font-size: 20px; }
+}
+
+/* 6. iPad 縦：下の欄の字と札の高さをそろえ、押す所（パス・おわる）を大きく */
+@media (min-width: 600px) and (max-width: 900px) {
+  #kit-root .a-play .a-side .kit-turn { font-size: 22px; min-height: 70px; }
+  #kit-root .a-play .a-side .kit-hint { font-size: 19px; min-height: 70px; }
+  #kit-root .a-seat { padding: 11px 16px; font-size: 19px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 68px; font-size: 20px; }
+}
+
+/* 7. スマホ：字を少し大きく、札の角丸をそろえる（高さは変えない＝盤を小さくしない） */
+@media (max-width: 599px) {
+  #kit-root .a-side .kit-turn, #kit-root .a-side .kit-hint, #kit-root .a-seat { border-radius: 12px; }
+  #kit-root .a-play .a-side .kit-turn { font-size: 17px; }
+  #kit-root .a-play .a-side .kit-hint { font-size: 15px; }
+  #kit-root .a-seat { font-size: 14px; }
+  #kit-root .a-play .a-side .a-acts button { font-size: 17px; }
+  #kit-root .a-say { padding: 7px 20px; }
+}
+
+/* 8. あそびかた：下の2つのボタンを同じ幅に（左だけ長く伸びない） */
+#kit-root .kit-howto-nav button { width: min(100%, 240px); }
+#kit-root .kit-howto-nav button:first-child { justify-self: start; }
+/* 90点の直し ここまで */
 </style>
 <script id="logic">
 (() => {

@@ -2077,6 +2077,59 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
   #kit-root .bi-card header { height: 30px; font-size: 14px; padding: 0 8px; gap: 5px; } #kit-root .bi-card header .a-mark { width: 18px; height: 18px; } #kit-root .bi-card header em { font-size: 13px; }
   #kit-root .bi-out { padding: 6px 8px; gap: 5px; } #kit-root .bi-ball { width: 30px; height: 30px; font-size: 13px; }
 }
+/* 90点の直し 2026-12-23 ここから */
+/* ねらい: ①縦の iPad・スマホで盤の上下に残っていた空きを、抽選機の箱が受け取って大きくなる ②「いま押す所」は金の輪ひとつで示す（玉を出す時=まわす／押す時=マス） ③横の iPad は右の欄を出た玉の盆で使い切る */
+
+/* ---- 縦に積む組み（縦の iPad・スマホ）: 箱が余った高さを使う。札の大きさは JS のまま ---- */
+#kit-root .bi-wrap[data-wide="false"] .bi-drum { flex: 1 1 var(--dh); height: auto; min-height: var(--dh); max-height: 340px; container-type: size; container-name: bidrum; padding-left: 14px; padding-right: 14px; gap: 12px; }
+#kit-root .bi-wrap[data-wide="false"] .bi-drum > img { left: 0; }
+#kit-root .bi-wrap[data-wide="false"] .bi-now { margin-left: 100cqh; }
+#kit-root .bi-wrap[data-wide="false"] .bi-ball.big { width: clamp(78px, min(54cqh, 100cqw - 100cqh - 250px), 180px); height: auto; aspect-ratio: 1; font-size: clamp(36px, min(24cqh, 44cqw - 44cqh - 110px), 80px); }
+#kit-root .bi-wrap[data-wide="false"] .bi-go { width: clamp(190px, 27cqw, 220px); min-height: clamp(74px, 27cqh, 92px); font-size: clamp(26px, 9cqh, 30px); }
+
+/* ---- 箱・札・盆の決まりをそろえる（角丸 24 / 18、影は1種類、木のふち） ---- */
+#kit-root .bi-drum { border-radius: 24px; box-shadow: 0 0 0 4px #d9b07a, 0 5px 0 4px #b9844b, 0 16px 30px rgba(60,35,10,.22); }
+#kit-root .bi-card { border-radius: 18px; box-shadow: 0 0 0 1px rgba(120,85,40,.18), 0 4px 0 #cdb58a, 0 16px 30px rgba(60,35,10,.2); }
+#kit-root .bi-grid { gap: 3px; padding: 6px; }
+#kit-root .bi-grid button { border-radius: .09em; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 -.02em 0 rgba(150,115,65,.22) inset; }
+
+/* ---- いま押す所 = 金の輪。出た数字のマスは、どの札でも同じ強さで浮かせる ---- */
+#kit-root .bi-grid button.can { z-index: 1; background: linear-gradient(180deg, #fff8dc, #ffe17a); box-shadow: 0 0 0 .075em #e0a21a inset, 0 0 0 .03em #fffaf0, 0 .05em .13em rgba(60,35,10,.4); transform: scale(1.04); transition: transform 160ms ease; }
+#kit-root .bi-grid button.can b { font-size: .52em; color: #2b1c08; }
+#kit-root .bi-grid button.can::after { right: 9%; top: 9%; width: .15em; height: .15em; background: #c98a12; box-shadow: 0 0 0 .025em #fffaf0; }
+#kit-root .bi-grid button.open { background: radial-gradient(circle at 50% 50%, rgba(40,25,8,.16) 0 34%, rgba(0,0,0,0) 36%), #efdfba; }
+/* 押せるマスが無い時は「まわす」が次の一手。金の輪で示す。マスが光っている間は輪を外す */
+#kit-root .bi-wrap:not(:has(.bi-grid button.can)) .bi-go:not(:disabled) { outline: 4px solid #ffe08a; outline-offset: 3px; }
+#kit-root .bi-wrap[data-wide="true"] .bi-drum { gap: 20px; }
+/* いちばん新しい玉を、出た玉の列でも見分ける */
+#kit-root .bi-out .bi-ball:first-child { box-shadow: 0 0 0 2px #2b2a28, 0 0 0 5px #ffd45c, 0 4px 8px rgba(40,20,5,.35); margin: 3px 4px 3px 3px; }
+
+/* ---- 横の iPad: 右の欄を3つの段で使い切る（番号・ひとこと／出た玉の盆／おわる） ---- */
+@media (min-width: 901px) {
+  #kit-root .a-play:not([data-side="bottom"]) .a-side:has(.bi-out) .a-info { flex: 1 1 auto; grid-template-rows: auto minmax(0, 1fr); }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .bi-out { max-height: none; padding: 16px; gap: 10px; border-radius: 18px; box-shadow: 0 2px 8px rgba(60,40,20,.08), 0 2px 6px rgba(60,40,20,.08) inset; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .bi-out .bi-ball { width: 48px; height: 48px; font-size: 21px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .kit-turn { font-size: 26px; }
+}
+
+/* ---- スマホ: 箱が高くなれたら、上に抽選機と玉、下に幅いっぱいの「まわす」 ---- */
+@media (max-width: 599px) {
+  #kit-root .bi-wrap[data-wide="false"] .bi-drum { max-height: 330px; padding-left: 12px; padding-right: 12px; gap: 8px; }
+  #kit-root .bi-wrap[data-wide="false"] .bi-drum > img { height: min(100%, 100cqw - 226px); top: 0; bottom: 0; margin-block: auto; }
+  #kit-root .bi-wrap[data-wide="false"] .bi-now { margin-left: min(100cqh, 100cqw - 226px); }
+  #kit-root .bi-wrap[data-wide="false"] .bi-ball.big { width: 78px; font-size: 36px; }
+  #kit-root .bi-wrap[data-wide="false"] .bi-go { width: 104px; min-height: 60px; font-size: 21px; }
+  #kit-root .bi-drum { border-radius: 20px; box-shadow: 0 0 0 3px #d9b07a, 0 4px 0 3px #b9844b, 0 12px 24px rgba(60,35,10,.2); }
+  #kit-root .bi-card { border-radius: 14px; }
+  #kit-root .bi-grid { padding: 5px; }
+}
+@container bidrum (max-width: 559px) and (min-height: 210px) {
+  #kit-root .bi-wrap[data-wide="false"] .bi-drum > img { height: calc(100% - 88px); top: 0; bottom: auto; margin-block: 0; left: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(#000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(#000 90%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  #kit-root .bi-wrap[data-wide="false"] .bi-now { position: absolute; margin-left: 0; left: calc(100cqh - 100px); right: 10px; top: 0; height: calc(100% - 88px); }
+  #kit-root .bi-wrap[data-wide="false"] .bi-ball.big { width: clamp(78px, 100cqw - 100cqh + 62px, 128px); font-size: clamp(36px, 46cqw - 46cqh + 28px, 58px); }
+  #kit-root .bi-wrap[data-wide="false"] .bi-go { position: absolute; left: 14px; bottom: 14px; width: calc(100% - 28px); min-height: 66px; font-size: 25px; }
+}
+/* 90点の直し ここまで */
 </style>
 <script id="logic">
 (() => {

@@ -2082,6 +2082,82 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 #kit-root .mo-hand small .a-mark { width: 20px; height: 20px; }
 @media (max-width: 599px) { #kit-root .a-seat small { display: none; } }
 @media (max-width: 900px) { #kit-root .mo-guide { display: none; } }
+/* 90点の直し 2026-12-23 ここから */
+/* ねらい：盤を主役に。持ちごま置き場は盤の右わきの小さな布の皿にまとめ（上＝あいて、下＝じぶん）、3つの画面の大きさで同じ組み方にする。
+   盤の1マスの大きさは、舞台（.a-stage）の広さから CSS で決め直す（JS が入れる --c は .mo-wrap に付くので、その子で上書きする） */
+#kit-root .a-stage { container-type: size; }
+#kit-root .a-stage .mo-wrap {
+  --mo-fp: 10px; --mo-gap: 14px; --mo-tp: 8px; --mo-k: .68;
+  --mo-c: min((100cqh - var(--mo-fp) * 2 - 10px) / 5, (100cqw - var(--mo-fp) * 2 - var(--mo-gap) - var(--mo-tp) * 2) / (3 + var(--mo-k)));
+  display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; align-content: center; gap: 0 var(--mo-gap);
+}
+#kit-root .a-stage .mo-wrap > .mo-frame, #kit-root .a-stage .mo-wrap > .mo-hand { --c: var(--mo-c); }
+#kit-root .a-stage .mo-wrap > .mo-frame { grid-area: 1 / 1 / 3 / 2; padding: var(--mo-fp); border-radius: 20px; box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 -2px 0 rgba(60,34,8,.25) inset, 0 5px 0 #6b451f, 0 14px 28px rgba(50,30,8,.24); }
+#kit-root .a-stage .mo-board { border-radius: 11px; box-shadow: 0 0 0 2px #5a3d1c, 0 3px 10px rgba(0,0,0,.3) inset; }
+#kit-root .a-stage .mo-c { box-shadow: 0 0 0 1px rgba(74,49,21,.62); }
+#kit-root .a-stage .mo-c.last { box-shadow: 0 0 0 1px rgba(74,49,21,.62), 0 0 0 4px rgba(217,154,23,.6) inset; }
+#kit-root .a-stage .mo-c.from { box-shadow: 0 0 0 1px rgba(74,49,21,.62), 0 0 0 3px rgba(217,154,23,.3) inset; }
+
+/* 持ちごまの皿：木目はやめて、うすい布の皿に（木は盤とこまだけ）。空のときは「札＋こま1つ分のくぼみ」だけの小ささ */
+#kit-root .a-stage .mo-wrap .mo-hand { grid-column: 2; width: calc(var(--mo-c) * var(--mo-k) + var(--mo-tp) * 2); height: auto; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 8px var(--mo-tp) var(--mo-tp); border-radius: 16px; background: rgba(120, 90, 50, .10); box-shadow: 0 1px 3px rgba(60,34,8,.16) inset, 0 0 0 1px rgba(80,60,30,.10); }
+#kit-root .a-stage .mo-wrap .mo-hand[data-o="1"] { grid-row: 1; align-self: start; }
+#kit-root .a-stage .mo-wrap .mo-hand[data-o="0"] { grid-row: 2; align-self: end; margin-bottom: 5px; }
+#kit-root .a-stage .mo-wrap .mo-hand > div { flex-direction: column; gap: 4px; min-height: calc(var(--mo-c) * var(--mo-k)); width: 100%; align-items: center; border-radius: 12px; }
+#kit-root .a-stage .mo-wrap .mo-hand > div:empty { background: rgba(120, 90, 50, .09); box-shadow: 0 1px 2px rgba(60,34,8,.14) inset; }
+#kit-root .a-stage .mo-hand small { gap: 4px; font-size: 14px; line-height: 1.2; letter-spacing: 0; color: var(--kit-muted); }
+#kit-root .a-stage .mo-hand small .a-mark { width: 16px; height: 16px; }
+#kit-root .a-stage .mo-hand button { width: calc(var(--mo-c) * var(--mo-k)); height: calc(var(--mo-c) * var(--mo-k)); }
+
+/* こまの丸（うごける むき）：ふだんは木に彫った小さな点。えらんだ こまだけ、色の丸で はっきり見せる */
+#kit-root .mo-p circle { fill: #4a3115; stroke: none; opacity: .5; transform-box: fill-box; transform-origin: center; transform: scale(.72); }
+#kit-root .mo-p.o1 circle { fill: #33414d; }
+#kit-root .mo-p.sel circle, #kit-root .mo-hand button.sel .mo-p circle { fill: #c2463f; stroke: #fff6e3; stroke-width: 1.4; opacity: 1; transform: scale(1.1); }
+#kit-root .mo-p.o1.sel circle, #kit-root .mo-hand button.sel .mo-p.o1 circle { fill: #2f5d8a; }
+#kit-root .mo-guide .mo-p circle { opacity: .72; transform: scale(.9); }
+/* うごける ところ：はちみつ色の面＋まんなかの丸（点線はやめる） */
+#kit-root .mo-ok { inset: 6%; border: 3px solid #ffd45c; border-radius: 14px; background: rgba(255, 212, 92, .34); box-shadow: 0 0 0 1.5px rgba(80,50,10,.5); }
+
+/* 横の欄：手番＝いちばん大きい札、説明＝静かな添え書き、ボタン＝うすい緑の面。おわるは控えめ */
+#kit-root .a-side .kit-turn { font-size: 24px; font-weight: 800; letter-spacing: .04em; border: 1px solid var(--kit-line-soft); border-radius: 18px; background: linear-gradient(180deg, #fffefb 0%, var(--kit-paper) 100%); box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 2px 4px rgba(60,40,20,.06), 0 8px 18px rgba(60,40,20,.08); }
+#kit-root .a-side .kit-hint { font-size: 18px; font-weight: 600; letter-spacing: .03em; color: #3f3a33; border: 0; border-radius: 18px; background: rgba(120, 90, 50, .08); box-shadow: none; }
+#kit-root .a-side .a-seat { border-radius: 16px; font-size: 17px; letter-spacing: .03em; box-shadow: 0 1px 3px rgba(60,40,20,.07); }
+#kit-root .a-side .a-seat[data-on="true"] { border-color: var(--tint); background: #fff; box-shadow: 0 0 0 3px rgba(47, 107, 79, .16); }
+#kit-root .a-side .a-seat small { font-size: 14px; letter-spacing: 0; }
+#kit-root .a-side .mo-guide { border-radius: 16px; padding: 10px 10px 8px; gap: 6px; box-shadow: 0 1px 3px rgba(60,40,20,.07); }
+#kit-root .a-side .mo-guide .mo-p { max-width: 68px; filter: drop-shadow(0 2px 1px rgba(40,22,4,.3)); }
+#kit-root .a-side .mo-guide small { font-size: 13px; margin-top: 3px; color: var(--kit-muted); }
+#kit-root .a-side .a-acts button { font-size: 18px; font-weight: 700; letter-spacing: .04em; border-radius: 14px; color: #1f513a; border: 1px solid rgba(43, 104, 76, .30); background: linear-gradient(180deg, #f6faf6 0%, #e3eee6 100%); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 3px 0 #c3d6c8, 0 6px 12px rgba(23,63,45,.08); }
+#kit-root .a-side .a-acts button:active { box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 #c3d6c8, 0 2px 4px rgba(23,63,45,.10); }
+#kit-root .a-side .a-acts button:disabled { color: #8a8378; border-color: rgba(60, 50, 40, .14); background: #efe9dd; box-shadow: none; }
+#kit-root .a-side .a-acts button[data-act="end"] { min-height: 52px; font-size: 16px; font-weight: 600; color: var(--kit-muted); border: 1px solid rgba(80, 60, 30, .20); background: rgba(255, 253, 248, .55); box-shadow: none; }
+
+/* iPad 横：横の欄を広げて盤のすぐ隣へ。左右の空きをなくす */
+@media (min-width: 901px) {
+  #kit-root .a-play { grid-template-columns: minmax(0, 1fr) clamp(300px, 36vw, 430px); }
+  #kit-root .a-side { gap: 12px; }
+  #kit-root .a-side .a-info { gap: 12px; }
+}
+/* iPad 縦・スマホ：下の欄。おわるは幅もせまく */
+@media (max-width: 900px) {
+  #kit-root .a-play .a-side .kit-turn { font-size: 22px; }
+  #kit-root .a-play .a-side .a-acts, #kit-root .a-play[data-side="bottom"] .a-side .a-acts { grid-auto-flow: row; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; }
+}
+@media (max-width: 599px) {
+  #kit-root .a-stage .mo-wrap { --mo-fp: 8px; --mo-gap: 8px; --mo-tp: 5px; --mo-k: .62; }
+  #kit-root .a-stage .mo-wrap > .mo-frame { border-radius: 17px; }
+  #kit-root .a-stage .mo-wrap .mo-hand { border-radius: 13px; padding-top: 7px; gap: 5px; }
+  #kit-root .a-stage .mo-hand small { flex-direction: column; gap: 2px; font-size: 13px; }
+  #kit-root .a-play, #kit-root .a-play[data-side="bottom"] { gap: 12px; }
+  #kit-root .a-play .a-side, #kit-root .a-play[data-side="bottom"] .a-side { gap: 9px; }
+  #kit-root .a-play .a-side .kit-turn { min-height: 64px; font-size: 18px; border-radius: 15px; }
+  #kit-root .a-play .a-side .kit-hint { min-height: 64px; font-size: 15.5px; border-radius: 15px; }
+  #kit-root .a-play .a-side .a-seats { gap: 9px; }
+  #kit-root .a-play .a-side .a-seat { font-size: 15px; padding: 9px 12px; border-radius: 14px; }
+  #kit-root .a-play .a-side .a-acts { gap: 9px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 58px; font-size: 16px; letter-spacing: 0; }
+  #kit-root .a-play .a-side .a-acts button[data-act="end"] { min-height: 50px; font-size: 14px; }
+}
+/* 90点の直し ここまで */
 </style>
 <script id="logic">
 (() => {

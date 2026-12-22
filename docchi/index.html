@@ -2052,6 +2052,101 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 #kit-root .do-msg { font-size: clamp(23px, 3vw, 36px); font-weight: 800; } #kit-root .do-ask { font-size: clamp(16px, 2vw, 22px); font-weight: 700; color: var(--kit-muted); }
 #kit-root .do-end { display: flex; flex-wrap: wrap; justify-content: center; max-width: 590px; gap: 10px; padding: 14px; border-radius: 20px; background: #fffaf0; } #kit-root .do-end span { position: relative; } #kit-root .do-end img { width: 104px; height: 104px; border-radius: 12px; display: block; } #kit-root .do-end i { position: absolute; right: 2px; bottom: 2px; display: flex; } #kit-root .do-end .a-mark { width: 30px; height: 30px; }
 @media (max-width: 599px) { #kit-root .do-mid { min-height: 50px; margin-top: 4px; } #kit-root .do-x { min-height: 48px; font-size: 16px; min-width: 220px; } #kit-root .do-name { height: 36px; font-size: 18px; } #kit-root .do-wrap { gap: 18px; } }
+/* 90点の直し 2026-12-23 ここから */
+/* ねらい：①質問を2枚の絵の真上に大きく置き「だれに聞いているか」を一目で ②縦の画面でも絵を横に2枚ならべて大きく ③絵＞質問＞つぎへ＞ほかの操作＞おわる の強弱 */
+
+/* ---- 質問の札：絵の真上の見出しにする（全部の大きさ） ---- */
+#kit-root .a-play .a-side .kit-turn { justify-self: center; align-self: end; width: fit-content; max-width: 100%; min-height: 68px; padding: 10px 34px 10px 22px; gap: 16px; border-radius: 999px; font-size: clamp(27px, 3.1vw, 34px); font-weight: 800; letter-spacing: .05em; line-height: 1.25; white-space: nowrap; border: 1px solid rgba(108, 104, 95, .22); box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 3px 0 rgba(143, 95, 47, .16), 0 10px 22px rgba(60, 40, 20, .10); }
+#kit-root .a-play .a-side .kit-turn::before { width: 38px; height: 38px; flex-basis: 38px; }
+
+/* ---- 絵の札：絵を広く、名前の帯と影は軽く ---- */
+#kit-root .do-c { box-shadow: 0 0 0 7px #fffaf0, 0 0 0 8px #d9c7a4, 0 4px 0 8px #cdb58a, 0 16px 28px rgba(60, 40, 20, .18); }
+#kit-root .do-c.on { box-shadow: 0 0 0 7px #fffaf0, 0 0 0 12px #e3b23c, 0 4px 0 12px #b98a25, 0 16px 28px rgba(60, 40, 20, .22); }
+#kit-root .do-name { height: 44px; letter-spacing: .06em; }
+#kit-root .do-msg { letter-spacing: .04em; }
+
+/* ---- 「どっちも」：選べるが、絵より前に出ない ---- */
+#kit-root .do-x { min-height: 52px; min-width: 240px; padding: 0 26px; border-radius: 999px; border: 1.5px solid rgba(108, 104, 95, .34); background: rgba(255, 252, 246, .78); box-shadow: 0 2px 0 rgba(143, 95, 47, .14); color: var(--kit-muted); font-size: 17px; font-weight: 700; letter-spacing: .04em; }
+
+/* ---- 下の操作：つぎへ ＞ えらびなおす・ほかの しつもん ＞ ここで おわる ---- */
+#kit-root .a-acts button[data-act="end"] { color: var(--kit-muted); font-weight: 700; background: transparent; border: 1.5px solid rgba(108, 104, 95, .30); box-shadow: none; }
+#kit-root .a-acts button[data-act="end"]:hover { border-color: rgba(108, 104, 95, .5); }
+#kit-root .a-side .kit-hint { border-radius: 18px; background: rgba(236, 227, 211, .62); box-shadow: none; color: var(--kit-muted); }
+#kit-root .a-dots { align-items: center; background: rgba(255, 252, 246, .7); box-shadow: none; border: 1px solid rgba(108, 104, 95, .14); }
+
+/* ---- はじめの画面：なにをする→設定→はじめる の順に強弱 ---- */
+#kit-root .a-lead { color: var(--kit-muted); }
+#kit-root .a-opts { padding: 14px 16px 16px; border-radius: 22px; background: rgba(255, 252, 246, .62); border: 1px solid rgba(108, 104, 95, .14); }
+#kit-root .a-go .a-how { background: transparent; border: 1.5px solid rgba(108, 104, 95, .30); box-shadow: none; }
+
+/* ---- iPad 横：質問を絵の上へ、右の欄は細くして絵を大きく ---- */
+@media (min-width: 901px) {
+  #kit-root .a-play:not([data-side="bottom"]) { grid-template-columns: minmax(0, 1fr) 264px; grid-template-rows: auto minmax(0, 1fr); gap: 12px 24px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side { display: contents; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-stage { grid-area: 2 / 1 / 3 / 2; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .kit-turn { grid-area: 1 / 1 / 2 / 2; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .kit-hint { grid-area: 1 / 2 / 2 / 3; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-info { grid-area: 2 / 2 / 3 / 3; align-self: start; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts { grid-area: 2 / 2 / 3 / 3; align-self: end; }
+  #kit-root .kit-header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+}
+
+/* ---- iPad 縦・スマホ：質問→2枚の絵（横ならび）→ひとこと・進みぐあい→操作。あまった高さは上下に同じだけ分ける ---- */
+@media (max-width: 900px) {
+  #kit-root .a-play, #kit-root .a-play[data-side="bottom"] { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, .55fr) auto minmax(0, calc((100vw - 52px) / 2 + 192px)) minmax(min-content, 1fr) auto auto; gap: 14px 12px; padding-left: 26px; padding-right: 26px; }
+  #kit-root .a-play .a-side, #kit-root .a-play[data-side="bottom"] .a-side { display: contents; }
+  #kit-root .a-play .a-stage { grid-area: 3 / 1 / 4 / -1; }
+  #kit-root .a-play .a-side .kit-turn { grid-area: 2 / 1 / 3 / -1; min-height: 76px; padding: 10px 40px 10px 24px; font-size: 34px; }
+  #kit-root .a-play .a-side .kit-turn::before { width: 42px; height: 42px; flex-basis: 42px; }
+  #kit-root .a-play .a-side .kit-hint { grid-area: 4 / 1 / 5 / -1; align-self: center; justify-self: center; width: fit-content; max-width: 100%; min-height: 64px; padding: 8px 26px 8px 16px; gap: 14px; border-radius: 999px; font-size: 22px; }
+  #kit-root .a-play .a-side .kit-hint::before { flex-basis: 46px; width: 46px; height: 46px; }
+  #kit-root .a-play .a-side .a-info { grid-area: 5 / 1 / 6 / -1; justify-content: center; }
+  #kit-root .a-play .a-side .a-info .a-dots { padding: 10px 20px; gap: 9px; border-radius: 999px; }
+  #kit-root .a-play .a-side .a-info .a-dots i { width: 22px; height: 22px; }
+  #kit-root .a-play .a-side .a-acts, #kit-root .a-play[data-side="bottom"] .a-side .a-acts { grid-area: 6 / 1 / 7 / -1; display: flex; gap: 12px; }
+  #kit-root .a-play .a-side .a-acts button { flex: 1 1 auto; min-height: 72px; font-size: 20px; }
+  #kit-root .a-play .a-side .a-acts button[data-act="next"] { flex-grow: 3; font-size: 24px; }
+  #kit-root .do-name { height: 60px; font-size: 30px; }
+  #kit-root .do-msg { font-size: 30px; }
+  #kit-root .do-ask { font-size: 20px; }
+  #kit-root .do-x { min-height: 56px; min-width: 280px; font-size: 19px; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  #kit-root .kit-title { text-align: left; }
+}
+@media (min-width: 600px) and (max-width: 780px) {
+  #kit-root .kit-title { font-size: 22px; letter-spacing: 0; }
+}
+@media (max-width: 599px) {
+  #kit-root .a-play, #kit-root .a-play[data-side="bottom"] { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, .55fr) auto minmax(0, calc((100vw - 32px) / 2 + 150px)) minmax(min-content, 1fr) auto auto; gap: 10px 8px; padding-left: 16px; padding-right: 16px; }
+  #kit-root .a-play .a-side .kit-turn { min-height: 58px; padding: 6px 24px 6px 14px; gap: 12px; font-size: 24px; white-space: normal; text-wrap: balance; }
+  #kit-root .a-play .a-side .kit-turn::before { width: 30px; height: 30px; flex-basis: 30px; }
+  #kit-root .a-play .a-side .kit-hint { min-height: 52px; padding: 6px 18px 6px 12px; gap: 10px; font-size: 16.5px; }
+  #kit-root .a-play .a-side .kit-hint::before { flex-basis: 34px; width: 34px; height: 34px; }
+  #kit-root .a-play .a-side .a-info .a-dots { padding: 7px 14px; gap: 6px; }
+  #kit-root .a-play .a-side .a-info .a-dots i { width: 16px; height: 16px; }
+  #kit-root .a-play .a-side .a-acts { gap: 8px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 58px; padding: 0 6px; font-size: 15px; }
+  #kit-root .a-play .a-side .a-acts button[data-act="next"] { font-size: 19px; }
+  #kit-root .do-x { min-height: 50px; min-width: 230px; font-size: 16px; }
+  #kit-root .do-name { height: 46px; padding: 0 4px; font-size: 18px; line-height: 1.12; white-space: normal; word-break: keep-all; text-wrap: balance; }
+  #kit-root .do-msg { font-size: 23px; }
+  #kit-root .do-ask { font-size: 16px; }
+  #kit-root .a-opts { padding: 8px 10px 10px; border-radius: 16px; }
+}
+@media (max-width: 599px) and (max-height: 720px) {
+  #kit-root .a-play, #kit-root .a-play[data-side="bottom"] { grid-template-rows: minmax(0, .55fr) auto minmax(0, calc((100vw - 32px) / 2 + 136px)) minmax(min-content, 1fr) auto auto; }
+  #kit-root .a-play .a-side .kit-turn, #kit-root .a-play .a-side .kit-hint { min-height: 44px; }
+  #kit-root .a-play .a-side .kit-turn { font-size: 20px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 46px; }
+  #kit-root .do-name { height: 38px; font-size: 16px; }
+}
+@media (max-width: 380px) {
+  #kit-root .a-play .a-side .a-acts { gap: 6px; }
+  #kit-root .a-play .a-side .a-acts button { padding: 0 2px; font-size: 14px; }
+  #kit-root .a-play .a-side .kit-turn { font-size: 21px; }
+}
+/* 90点の直し ここまで */
 </style>
 <script id="logic">
 (() => {
