@@ -2126,6 +2126,22 @@ html body #kit-root .kit-result-modal .kit-result.kit-result:not(:has(.kit-resul
   html body::after { content: "たてに もって あそんでね"; position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 20px; background: #f6f1e7; color: #2b2a28; font-size: 28px; font-weight: 700; text-align: center; }
 }
 @media (max-width: 599px) and (max-height: 620px) { html body #kit-root #gameScreen .kit-side button { min-width: 0; padding-left: 8px; padding-right: 8px; } }
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root .kit-game-shell .kit-side { display: grid; grid-template-columns: minmax(0, 1fr) 66px 66px; gap: 6px; align-content: start; }
+  html body #kit-root .kit-game-shell .kit-side > * { grid-column: 1 / -1; }
+  html body #kit-root .kit-game-shell .kit-side > .kit-status { display: contents; }
+  html body #kit-root .kit-game-shell .kit-side .kit-turn { grid-column: 1; grid-row: 1; }
+  html body #kit-root .kit-game-shell .kit-side .gomoku-score { grid-row: 1; display: grid; grid-template: auto auto / minmax(0, 1fr); place-items: center; align-content: center; min-height: 44px; padding: 2px 4px; gap: 0; }
+  html body #kit-root .kit-game-shell .kit-side .gomoku-score:nth-of-type(1) { grid-column: 2; }
+  html body #kit-root .kit-game-shell .kit-side .gomoku-score:nth-of-type(2) { grid-column: 3; }
+  html body #kit-root .kit-game-shell .kit-side .gomoku-score > span { grid-column: 1; font-size: 14px; line-height: 1.1; }
+  html body #kit-root .kit-game-shell .kit-side .gomoku-score > span:last-of-type { display: none; }
+  html body #kit-root .kit-game-shell .kit-side .gomoku-score > strong { grid-column: 1; grid-row: 2; font-size: 22px; line-height: 1.1; }
+  html body #kit-root .kit-game-shell .kit-side .kit-hint { grid-row: 2; }
+  html body #kit-root .kit-game-shell .kit-side .gomoku-actions { grid-row: 3; }
+  html body #kit-root #gameScreen .gomoku-board-frame { width: min(100%, calc(100dvh - var(--kit-header-height) - 215px)); }
+  html body #kit-root #gameScreen > .kit-game-main { padding-bottom: 10px; }
+}
 </style>
 </head>
 <body>

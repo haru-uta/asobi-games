@@ -2081,6 +2081,18 @@ html body #kit-root .kit-result-modal .kit-result .kit-result-figure > .igo-resu
   html body::after { content: "たてに もって あそんでね"; position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; padding: 20px; background: #f6f1e7; color: #2b2a28; font-size: 28px; font-weight: 700; text-align: center; }
 }
 @media (max-width: 599px) and (max-height: 760px) { html body #kit-root .kit-title-screen .kit-title-art.kit-title-art.kit-title-art { height: 100px !important; max-height: 100px !important; min-height: 0 !important; aspect-ratio: auto !important; } }
+@media (max-width: 599px) and (max-height: 760px) {
+  html body #kit-root .kit-game-shell .kit-side .igo-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 2px 14px; min-height: 0; }
+  html body #kit-root .kit-game-shell .kit-side .igo-info > div { display: flex; align-items: center; justify-content: space-between; min-height: 28px; padding: 0; gap: 8px; }
+  html body #kit-root .kit-game-shell .kit-side .igo-info > div + div { border-top: 1px solid rgba(43, 42, 40, .18); }
+  html body #kit-root .kit-game-shell .kit-side .igo-info > div > span { font-size: 16px; line-height: 1.2; white-space: nowrap; }
+  html body #kit-root .kit-game-shell .kit-side .igo-info > div > strong { font-size: 20px; line-height: 1.1; }
+  html body #kit-root #gameScreen .igo-board-frame { width: min(100%, calc(100dvh - var(--kit-header-height) - 278px)); }
+  html body #kit-root #gameScreen > .kit-game-main { padding-bottom: 10px; }
+}
+@media (max-width: 359px) {
+  html body #kit-root .kit-game-shell .kit-side .igo-actions button { min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 16px; letter-spacing: -.06em; }
+}
 </style>
 </head>
 <body>
