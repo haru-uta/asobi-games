@@ -2068,6 +2068,147 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 #kit-root .ok-fig .ok-c { width: 100%; height: 100%; }
 #kit-root .ok-end { display: grid; display: flex; flex-wrap: wrap; justify-content: center; max-width: 530px; gap: 10px; padding: 14px; border-radius: 20px; background: #fffaf0; } #kit-root .ok-end img { width: 92px; height: 92px; object-fit: contain; }
 @media (max-width: 599px) { #kit-root .ok-wrap { border-radius: 18px; } #kit-root .ok-goods figcaption { padding: 4px 9px; gap: 0; display: grid; justify-items: center; border-width: 2px; } #kit-root .ok-goods figcaption span { font-size: 14px; letter-spacing: -.02em; } #kit-root .ok-goods figcaption b { font-size: 24px; } #kit-root .ok-goods { gap: 5px; padding: 6px 6px 10px; } #kit-root .ok-plus { width: 34px; height: 34px; font-size: 21px; } #kit-root .ok-goods figure { padding: 7px 6px; border-width: 3px; border-radius: 16px; } #kit-root .ok-tray { margin: 8px 10px 0; padding: 5px 10px; gap: 8px; } #kit-root .ok-tray header { min-width: 66px; font-size: 13px; } #kit-root .ok-tray header b { font-size: 25px; } #kit-root .ok-put p { font-size: 14px; } #kit-root .ok-purse { padding: 12px 8px 8px; } #kit-root .ok-coins { gap: 4px; padding: 8px 5px 5px; } #kit-root .ok-coins em { font-size: 12px; } }
+/* 90点の直し 2026-12-23 ここから */
+#kit-root {
+  --kit-green: #2b684c;
+  --kit-green-hi: #3a7d5e;
+  --kit-green-lo: #1f513a;
+  --kit-green-deep: #173f2d;
+  --kit-green-soft: #e3eee6;
+  --kit-green-tint: #eef4ef;
+  --kit-line: #d9cdb9;
+  --kit-focus-ring: #b07a1c;
+}
+
+#kit-root .kit-btn-primary {
+  color: var(--kit-paper);
+  border-color: var(--kit-green-lo);
+  background: linear-gradient(180deg, var(--kit-green-hi), var(--kit-green) 58%, var(--kit-green-lo));
+  box-shadow: 0 3px 0 var(--kit-green-deep), 0 7px 14px rgba(23, 63, 45, .2);
+}
+
+#kit-root .kit-btn-secondary {
+  color: var(--kit-green-deep);
+  border: 2px solid rgba(43, 104, 76, .34);
+  background: var(--kit-green-soft);
+  box-shadow: 0 2px 0 rgba(31, 81, 58, .24), 0 4px 10px rgba(60, 40, 20, .06);
+}
+
+#kit-root .a-acts { gap: 8px; }
+
+#kit-root .a-acts button {
+  min-height: 64px;
+  border-radius: var(--kit-radius-button);
+  border: 2px solid var(--kit-line);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+#kit-root .a-acts [data-act="pay"] {
+  color: var(--kit-paper);
+  border-color: var(--kit-green-lo);
+  background: linear-gradient(180deg, var(--kit-green-hi), var(--kit-green) 58%, var(--kit-green-lo));
+  box-shadow: 0 3px 0 var(--kit-green-deep), 0 7px 14px rgba(23, 63, 45, .2);
+}
+
+#kit-root .a-acts [data-act="pay"]:disabled {
+  color: var(--kit-green-deep);
+  border-color: rgba(43, 104, 76, .46);
+  background: var(--kit-green-tint);
+  box-shadow: 0 2px 0 rgba(31, 81, 58, .18);
+  opacity: 1;
+}
+
+#kit-root .a-acts [data-act="tip"],
+#kit-root .a-acts [data-act="clear"] {
+  color: var(--kit-green-deep);
+  border-color: rgba(43, 104, 76, .34);
+  background: var(--kit-green-soft);
+}
+
+#kit-root .a-acts [data-act="end"] {
+  color: var(--kit-muted);
+  border-color: var(--kit-line);
+  background: var(--kit-paper);
+  box-shadow: 0 2px 0 rgba(100, 80, 50, .18);
+}
+
+#kit-root .ok-coins button,
+#kit-root .ok-put button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: rgba(255, 248, 227, .14);
+}
+
+#kit-root .ok-coins button:not(:disabled):hover,
+#kit-root .ok-put button:hover {
+  border-color: rgba(255, 224, 138, .82);
+  background: rgba(255, 248, 227, .24);
+}
+
+#kit-root .ok-coins button:disabled {
+  border-color: transparent;
+  background: transparent;
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  #kit-root .a-play {
+    gap: 8px;
+    padding: 10px 14px max(12px, env(safe-area-inset-bottom));
+  }
+
+  #kit-root .a-side { gap: 8px; }
+
+  #kit-root .a-play .a-side .a-acts {
+    gap: 8px;
+    grid-template-columns: minmax(0, 1.18fr) repeat(3, minmax(0, 1fr));
+  }
+
+  #kit-root .a-play .a-side .a-acts button {
+    min-height: 60px;
+    font-size: 17px;
+  }
+
+  #kit-root .a-table {
+    padding: 10px;
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 599px) {
+  #kit-root .a-play {
+    gap: 7px;
+    padding: 8px 8px max(10px, env(safe-area-inset-bottom));
+  }
+
+  #kit-root .a-play .a-side .kit-turn,
+  #kit-root .a-play .a-side .kit-hint { min-height: 52px; }
+
+  #kit-root .a-play .a-side .a-acts {
+    gap: 6px;
+    grid-template-columns: minmax(0, 1.16fr) repeat(3, minmax(0, 1fr));
+  }
+
+  #kit-root .a-play .a-side .a-acts button {
+    min-height: 54px;
+    padding-inline: 2px;
+    font-size: 15px;
+  }
+
+  #kit-root .a-table {
+    padding: 8px;
+    border-radius: 19px;
+  }
+
+  #kit-root .ok-coins button,
+  #kit-root .ok-put button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+/* 90点の直し ここまで */
 </style>
 <script>
 /* 絵と名前の表（しんけいすいじゃく・これ なあに？・ことばさがし・まちがいさがし・おかいもの で使う） */
