@@ -2746,14 +2746,30 @@ html body #kit-root .kit-result-modal .kit-result.kit-result:not(:has(.kit-resul
     };
     const snapshot = () => ({board: state.board.slice(), turn: state.turn, lastMove: state.lastMove, over: state.over, notice: state.notice});
     const restore = (item) => { state.board = item.board.slice(); state.turn = item.turn; state.lastMove = item.lastMove; state.over = item.over; state.notice = item.notice || ''; state.legal = L.getLegalMoves(state.board, state.turn, state.size); render(); };
+    // 音の箱は、押したときに作って起こす（2026-12-23 代表「音が鳴らない」）。
+    // 前に「おと：あり」にして開き直したときも鳴るように。iPad の Safari は指で押した時でないと音を出せず、画面を離れると止まるので、押すたびに起こす。
+    // 「おと：あり」の時は、iPad が消音（マナー）でも鳴らす（navigator.audioSession。使えない端末では何もしない）
+    function ensureAudio(touch) {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (_) {}
+      try {
+        audioContext = audioContext || new AudioCtor();
+        if (audioContext.state !== 'running') { const r = audioContext.resume?.(); if (r && r.catch) r.catch(() => {}); }
+        if (touch && !audioContext.__unlocked) { const s = audioContext.createBufferSource(); s.buffer = audioContext.createBuffer(1, 1, 22050); s.connect(audioContext.destination); s.start(0); audioContext.__unlocked = true; }
+      } catch (_) { return null; }
+      return audioContext;
+    }
+    ['pointerdown', 'touchend', 'click', 'keydown'].forEach((type) => document.addEventListener(type, () => { if (state.settings.sound) ensureAudio(true); }, {capture: true, passive: true}));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && audioContext && audioContext.state !== 'running') { const r = audioContext.resume?.(); if (r && r.catch) r.catch(() => {}); } });
     function playTone() {
-      if (!state.settings.sound || !audioContext) return;
-      try { const oscillator = audioContext.createOscillator(), gain = audioContext.createGain(); oscillator.frequency.value = 420; gain.gain.setValueAtTime(.035, audioContext.currentTime); gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + .12); oscillator.connect(gain).connect(audioContext.destination); oscillator.start(); oscillator.stop(audioContext.currentTime + .12); } catch (_) {}
+      if (!state.settings.sound || !ensureAudio()) return;
+      try { const oscillator = audioContext.createOscillator(), gain = audioContext.createGain(); oscillator.frequency.value = 420; gain.gain.setValueAtTime(.15, audioContext.currentTime); gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + .12); oscillator.connect(gain).connect(audioContext.destination); oscillator.start(); oscillator.stop(audioContext.currentTime + .12); } catch (_) {}
     }
     function setScreen(screen) { stopTimers(); state.screen = screen; $('titleScreen').hidden = screen !== 'title'; $('gameScreen').hidden = screen !== 'game'; if (screen === 'game') render(); }
     function setSound(value) {
-      if (value && !state.settings.sound) { const AudioCtor = window.AudioContext || window.webkitAudioContext; if (AudioCtor) { try { audioContext = audioContext || new AudioCtor(); audioContext.resume?.(); } catch (_) {} } }
       state.settings.sound = Boolean(value); save();
+      if (value) { ensureAudio(true); playTone(); }
     }
      const miniBoard = (step, stage = 0) => {
        const board = document.createElement('div'); board.className = 'howto-board'; board.setAttribute('aria-hidden', 'true');

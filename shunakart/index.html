@@ -1937,9 +1937,16 @@ function engineSet(i,speed,on){const c=SND.ctx;if(!c)return;let e=SND.engines[i]
     o.connect(f);o2.connect(f);f.connect(g);g.connect(SND.master);o.start();o2.start();e=SND.engines[i]={o,o2,g}}
   const t=c.currentTime;e.o.frequency.setTargetAtTime(55+speed*1.5,t,.05);e.o2.frequency.setTargetAtTime(56.5+speed*1.52,t,.05);e.g.gain.setTargetAtTime(on?.028:0,t,.1)}
 function enginesOff(){engineSet(0,0,false);engineSet(1,0,false)}
-function setSound(on){SND.on=on;const b=$('#sndBtn');b.textContent=on?'\u266a \u97f3 ON':'\u266a \u97f3 OFF';b.setAttribute('aria-pressed',on);if(SND.master)SND.master.gain.value=on?.9:0;try{localStorage.setItem('schnaSnd',on?'1':'0')}catch(e){}}
+// 音の箱を起こす（2026-12-23 代表「シュナカートも音が鳴らない」）。iPad の Safari は指で押した時でないと音を出せず、画面を離れると止まる。
+// 「音 ON」の間は押すたびに起こす。ON の時は、iPad が消音（マナー）でも鳴らす（navigator.audioSession。使えない端末では何もしない）
+function audioWake(){audioInit();const c=SND.ctx;if(!c)return;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  try{if(c.state!=='running'){const r=c.resume&&c.resume();if(r&&r.catch)r.catch(()=>{})}if(!c.__unlocked){const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0);c.__unlocked=true}}catch(e){}}
+['pointerdown','touchend','click','keydown'].forEach(t=>document.addEventListener(t,()=>{if(SND.on)audioWake()},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{const c=SND.ctx;if(!document.hidden&&c&&c.state!=='running'){const r=c.resume&&c.resume();if(r&&r.catch)r.catch(()=>{})}});
+// keep: 記録を書かない（開いた時の初めの表示だけ。2026-12-23 開くたびに OFF を書いて、ON を覚えなかった）
+function setSound(on,keep){SND.on=on;const b=$('#sndBtn');b.textContent=on?'\u266a \u97f3 ON':'\u266a \u97f3 OFF';b.setAttribute('aria-pressed',on);if(SND.master)SND.master.gain.value=on?.9:0;if(!keep)try{localStorage.setItem('schnaSnd',on?'1':'0')}catch(e){}}
 
-setSound(false);
+setSound(false,true);
 // ================= input
 const keys={};
 addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&G.state!=='menu')e.preventDefault();
@@ -2618,13 +2625,13 @@ $('#podGar').onclick=()=>{G.gp=null;toGarage()};$('#podAgain').onclick=()=>{cons
 $('#gBack').onclick=toTitle;
 $('#crashBack').onclick=()=>{try{if(SND.master)SND.master.gain.value=SND.on?.9:0}catch(e){}G.paused=false;try{toTitle()}catch(e){console.error(e)}};
 document.querySelectorAll('#gTabs button').forEach(b=>b.onclick=()=>{GAR.p=+b.dataset.p;GAR.char=SAVE.players[GAR.p].pick||0;$('#gMsg').textContent='';drawGarage()});
-$('#sndBtn').onclick=()=>{audioInit();setSound(!SND.on)};
+$('#sndBtn').onclick=()=>{audioInit();setSound(!SND.on);if(SND.on){audioWake();sfx('got')}};
 document.querySelectorAll('.chip[data-diff]').forEach(c=>c.onclick=()=>{cpuDiff=+c.dataset.diff;document.querySelectorAll('.chip[data-diff]').forEach(x=>x.setAttribute('aria-pressed',x===c));try{localStorage.setItem('schnaDiff',cpuDiff)}catch(e){}});
 document.querySelectorAll('.qchip').forEach(c=>c.onclick=()=>{setQuality(c.dataset.q,true);Q.checked=true});
 document.querySelectorAll('[data-pl]').forEach(c=>c.onclick=()=>{setPadLayout(c.dataset.pl);sfx('tick')});setPadLayout(PADL.mode);
 $('#itemList').innerHTML=Object.values(ITEMS).map(i=>`<span class="ic">${i.icon}</span><span><b>${i.name}</b>　${i.desc}</span>`).join('');
 try{const s=localStorage.getItem('schnaSnd');if(s==='1')setSound(true);const d=localStorage.getItem('schnaDiff');if(d!=null){cpuDiff=+d;document.querySelectorAll('.chip[data-diff]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.diff===d))}}catch(e){}
-setSound(false);
+// 2026-12-23: ここで OFF に戻していた行（12/19 の見た目の直しで入った）を外す。前に ON にした人は ON のまま開く（リバーシと同じ）
 if(KEYART.startsWith('data:'))$('#title').style.backgroundImage=`url(${KEYART})`;
 makePortraits();
 let ql='high';try{const v=localStorage.getItem('schnaQ');if(v){ql=v;Q.checked=true}}catch(e){}setQuality(ql,false);
