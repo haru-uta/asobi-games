@@ -2211,6 +2211,44 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 }
 
 /* 90点の直し ここまで */
+/* 90点の直し 2026-12-23 ここから */
+
+/* スマホ縦（背の高い画面）：盤・札・説明・操作の間の大きな空きをなくす。
+   札と下の面を大きくして空きを使い、残りは上下に均等に配る */
+@media (max-width: 599px) and (min-height: 780px) {
+  #kit-root .su-wrap { justify-content: space-evenly; gap: 0; }
+  #kit-root .su-pad:not(:has(> :nth-child(8))) { grid-auto-rows: calc(var(--kh) * 1.42); }
+  #kit-root .a-play .a-side { gap: 8px; }
+  #kit-root .a-play .a-side .kit-turn { min-height: 64px; padding: 8px 12px; font-size: 16.5px; }
+  #kit-root .a-play .a-side .kit-hint { min-height: 64px; padding: 8px 10px; font-size: 15px; }
+  #kit-root .a-play .a-side .a-info { gap: 8px; }
+  #kit-root .a-play .a-side .a-count { min-height: 54px; padding: 8px 16px; font-size: 16px; align-items: center; }
+  #kit-root .a-play .a-side .a-count b { font-size: 30px; }
+  #kit-root .a-play .a-side .a-acts { gap: 8px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 58px; border-radius: 16px; font-size: 16.5px; }
+}
+
+/* さらに背の高いスマホ：同じ考えでもう一段大きく */
+@media (max-width: 599px) and (min-height: 880px) {
+  #kit-root .su-pad:not(:has(> :nth-child(8))) { grid-auto-rows: calc(var(--kh) * 1.6); }
+  #kit-root .a-play .a-side .kit-turn,
+  #kit-root .a-play .a-side .kit-hint { min-height: 72px; }
+  #kit-root .a-play .a-side .a-count { min-height: 60px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 64px; }
+}
+
+/* iPad横：右欄の面を少し大きくして、中ほどの空きを減らす */
+@media (min-width: 901px) and (orientation: landscape) and (min-height: 700px) {
+  #kit-root .a-play .a-side { gap: 12px; }
+  #kit-root .a-play .a-side .kit-turn { min-height: 84px; }
+  #kit-root .a-play .a-side .kit-hint { min-height: 84px; }
+  #kit-root .a-play .a-side .a-count { padding: 18px 18px; align-items: center; }
+  #kit-root .a-play .a-side .a-count b { font-size: 40px; }
+  #kit-root .a-play .a-side .a-acts { gap: 10px; }
+  #kit-root .a-play .a-side .a-acts button { min-height: 68px; }
+}
+
+/* 90点の直し ここまで */
 </style>
 <script id="logic">
 (() => {

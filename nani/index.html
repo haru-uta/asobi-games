@@ -2165,6 +2165,54 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
   #kit-root .a-acts button, #kit-root .na-pick button, #kit-root .na-name { border-radius: 16px; }
 }
 /* 90点の直し ここまで */
+/* 90点の直し 2026-12-23 ここから */
+/* 2回目。ねらい：①iPad 横の「盤・こたえ・あんない」の3列をやめ、盤と「右の1列（きく→えらぶ→あんない→ボタン）」の2つにまとめる ②かくす布を、めくれる布の札に見せる */
+
+/* ---- かくす布：1枚ずつの布の札（ぬい目・上からの光・下の厚み）。均一な青い面に見えないように ---- */
+#kit-root .na-cloth i { background-image: linear-gradient(158deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 46%, rgba(8, 18, 40, .13)), url("art/cloth.png"); background-size: auto, 200px; background-position: center; background-blend-mode: normal, soft-light; outline: 2px dashed rgba(255, 250, 235, .3); outline-offset: -8px; box-shadow: 0 0 0 1px rgba(16, 28, 52, .34) inset, 0 2px 0 rgba(255, 255, 255, .15) inset, 0 -3px 0 rgba(8, 18, 40, .2) inset; }
+#kit-root .kit-howto-figure .na-cloth i { outline-width: 1px; outline-offset: -5px; }
+@media (max-width: 599px) {
+  #kit-root .na-cloth i { outline-width: 1.5px; outline-offset: -6px; }
+}
+
+/* ---- iPad 横：盤をいっぱいに大きく。右は1列にして、上から「これ、なあに？」→こたえ4つ→あんない→ボタン の順に読める ---- */
+@media (min-width: 901px) {
+  #kit-root .a-play:not([data-side="bottom"]) { --n-gap: 28px; --n-th: 72px; --n-pg: 12px; --n-z: min(100cqh - 10px, 100cqw - 340px - var(--n-gap)); --n-rw: min(100cqw - var(--n-z) - var(--n-gap), 460px); --n-pad: calc((100cqw - var(--n-z) - var(--n-gap) - var(--n-rw)) / 2); --n-sh: max(var(--n-z) + 6px, min(100cqh, 600px)); --n-pb: clamp(72px, (var(--n-sh) - 424px) / 2, 126px); --n-ph: calc(var(--n-pb) * 2 + var(--n-pg)); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-stage { grid-area: 1 / 1; align-self: stretch; }
+  #kit-root .a-play:not([data-side="bottom"]) .na-wrap { flex-direction: row; justify-content: center; align-items: center; gap: var(--n-gap); }
+  #kit-root .a-play:not([data-side="bottom"]) .na-pick { flex: 0 0 var(--n-rw); align-self: flex-start; width: var(--n-rw); height: var(--n-ph); margin-top: calc((100cqh - var(--n-sh)) / 2 + var(--n-th) + 14px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: var(--n-pg); }
+  #kit-root .a-play:not([data-side="bottom"]) .na-pick button { min-height: 0; height: 100%; font-size: clamp(22px, 2.3vw, 28px); }
+  #kit-root .a-play:not([data-side="bottom"]) .na-pick p { grid-row: 1 / -1; display: grid; place-items: center; }
+  #kit-root .a-play:not([data-side="bottom"]) .na-pick .na-name { font-size: clamp(34px, 4vw, 50px); }
+  /* 右の列は盤の上に重ねて置く。すき間（こたえの札の場所）は下の札に指が届くよう通す */
+  #kit-root .a-play:not([data-side="bottom"]) .a-side { grid-area: 1 / 1; z-index: 2; justify-self: end; align-self: center; width: var(--n-rw); height: var(--n-sh); min-height: 0; max-height: none; margin-right: var(--n-pad); gap: 0; pointer-events: none; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side > * { pointer-events: auto; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .kit-turn { flex: none; height: var(--n-th); min-height: 0; padding: 0 20px; border: 1px solid var(--n-line); border-radius: var(--n-r); box-shadow: 0 3px 0 var(--n-lip); font-size: clamp(22px, 2.1vw, 26px); }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .kit-hint { flex: 1 1 auto; flex-direction: row; justify-content: center; align-items: center; gap: 14px; min-height: 0; margin-top: calc(var(--n-ph) + 30px); padding: 8px 18px; border-bottom: 0; border-radius: var(--n-r) var(--n-r) 0 0; font-size: 19px; line-height: 1.45; text-align: left; text-wrap: balance; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .kit-hint::before { flex: 0 0 54px; width: 54px; height: 54px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-info { flex: none; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-dots { justify-content: center; gap: 10px; padding: 12px; border-top: 1px solid var(--n-line); border-radius: 0 0 var(--n-r) var(--n-r); box-shadow: 0 3px 0 var(--n-lip), 0 8px 16px rgba(60, 40, 20, .09); }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts { flex: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 0; padding-top: 16px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts button[data-act="more"], #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts button[data-act="next"] { grid-column: 1 / -1; min-height: 76px; font-size: 23px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts button[data-act="show"], #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts button[data-act="end"] { min-height: 58px; font-size: 18px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts:has(> button[data-act="show"]) button[data-act="show"], #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts:has(> button[data-act="show"]) button[data-act="end"] { grid-column: auto; }
+}
+/* iPad 縦：こたえの札の字を、大きな盤に合う大きさに */
+@media (min-width: 600px) and (max-width: 900px) {
+  #kit-root .a-play .na-wrap:not([data-wide="true"]) .na-pick button { font-size: 24px; }
+}
+/* 高さの小さい横向き：札とボタンを少しずつ詰めて、下が切れないように */
+@media (min-width: 901px) and (max-height: 700px) {
+  #kit-root .a-play:not([data-side="bottom"]) { --n-th: 58px; --n-pg: 10px; --n-sh: max(var(--n-z) + 6px, min(100cqh, 470px)); --n-pb: clamp(58px, (var(--n-sh) - 352px) / 2, 100px); }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .kit-hint { margin-top: calc(var(--n-ph) + 22px); padding: 4px 14px; font-size: 17px; line-height: 1.35; }
+  #kit-root .a-play:not([data-side="bottom"]) .na-pick { margin-top: calc((100cqh - var(--n-sh)) / 2 + var(--n-th) + 10px); }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .kit-hint::before { flex-basis: 40px; width: 40px; height: 40px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-dots { padding: 8px 12px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts { gap: 10px; padding-top: 12px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts button[data-act="more"], #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts button[data-act="next"] { min-height: 60px; font-size: 21px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts button[data-act="show"], #kit-root .a-play:not([data-side="bottom"]) .a-side .a-acts button[data-act="end"] { min-height: 50px; font-size: 17px; }
+}
+/* 90点の直し ここまで */
 </style>
 <script>
 /* 絵と名前の表（しんけいすいじゃく・これ なあに？・ことばさがし・まちがいさがし・おかいもの で使う） */

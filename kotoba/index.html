@@ -2112,6 +2112,28 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 }
 
 /* 90点の直し ここまで */
+
+/* 90点の直し 2026-12-23 ここから */
+
+/* iPad横: 盤を高さいっぱい近くまで大きくし、絵カードを右の案内のすぐ隣へ寄せる（左上の空き・視線の移動を減らす） */
+@media (min-width: 1024px) and (min-height: 700px) {
+  #kit-root .a-play { grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; }
+  #kit-root .ko-wrap[data-wide="true"] { gap: 16px; }
+  #kit-root .ko-wrap[data-wide="true"] .ko-book { --z: min(calc(100dvh - var(--kit-header-height) - 50px), calc(100vw - 582px)); }
+  #kit-root .ko-wrap[data-wide="true"] .ko-list { --li: 62px; flex: 0 0 190px; max-width: 190px; }
+  #kit-root .ko-wrap[data-wide="true"] .ko-list figure { padding: 5px 8px; }
+  #kit-root .ko-wrap[data-wide="true"] .ko-list figcaption { font-size: 18px; }
+}
+
+/* スマホ縦（ことば3つの時）: 絵カードを大きくして、盤の上下の空きを意味のある面で埋める */
+@media (max-width: 599px) and (min-height: 800px) {
+  #kit-root .ko-wrap[data-wide="false"] { gap: 12px; }
+  #kit-root .ko-wrap[data-wide="false"] .ko-list:not(:has(figure:nth-child(4))) { --li: 62px; gap: 8px; }
+  #kit-root .ko-wrap[data-wide="false"] .ko-list:not(:has(figure:nth-child(4))) figure { padding: 6px 4px 7px; border-radius: 14px; }
+  #kit-root .ko-wrap[data-wide="false"] .ko-list:not(:has(figure:nth-child(4))) figcaption { font-size: 15px; }
+}
+
+/* 90点の直し ここまで */
 </style>
 <script>
 /* 絵と名前の表（しんけいすいじゃく・これ なあに？・ことばさがし・まちがいさがし・おかいもの で使う） */

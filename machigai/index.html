@@ -2218,6 +2218,50 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
   background: var(--kit-green-soft);
 }
 /* 90点の直し ここまで */
+/* 90点の直し 2026-12-23 ここから */
+/* 2回目：絵のまわりの空きを「木の盆と布の面」にして、2枚の絵を1つの盤にまとめる。絵の大きさは変えず、操作の段を盤のすぐ下に寄せる */
+#kit-root .ma-wrap {
+  box-sizing: border-box;
+  border: 10px solid transparent;
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 100% at 50% 35%, rgba(255,255,255,.16), rgba(255,255,255,0) 55%, rgba(0,0,0,.14)) padding-box,
+    url("art/cloth.png") padding-box,
+    linear-gradient(#8ea486, #8ea486) padding-box,
+    linear-gradient(135deg, #c99a60, #a8703a 60%, #8a5829) border-box;
+  background-blend-mode: normal, soft-light, normal, normal;
+  box-shadow: 0 2px 9px rgba(20, 30, 14, .38) inset, 0 4px 0 #6b451f, 0 12px 24px rgba(60, 35, 10, .20);
+}
+#kit-root .ma-pic {
+  box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 3px 0 #6b451f, 0 7px 12px rgba(20, 26, 10, .34);
+}
+
+/* iPad 横：盤を画面の幅いっぱいに。操作の段は少し大きくして、盤との間を詰める */
+@media (min-width: 901px) {
+  #kit-root .a-play[data-side="bottom"] { gap: 12px; padding: 12px 14px max(12px, env(safe-area-inset-bottom)); }
+  #kit-root .ma-wrap { border-width: 11px; outline: 2px dashed rgba(255, 250, 235, .42); outline-offset: -18px; }
+  #kit-root .ma-wrap[data-row="true"] { gap: 14px; }
+  #kit-root .ma-pic { width: calc(var(--w) - 8px); }
+  #kit-root .a-play[data-side="bottom"] .a-side { gap: 10px; }
+  #kit-root .a-play[data-side="bottom"] .a-side .kit-turn { min-height: 68px; font-size: 23px; }
+  #kit-root .a-play[data-side="bottom"] .a-side .kit-hint { min-height: 68px; font-size: 19px; }
+  #kit-root .a-play[data-side="bottom"] .a-side .a-acts button { min-height: 68px; font-size: 19px; }
+  #kit-root .a-play[data-side="bottom"] .a-side .a-acts { grid-auto-columns: minmax(112px, auto); }
+}
+
+/* iPad 縦：左右の空きが布の面になる。上下は木のふちの分だけ絵をわずかに引く */
+@media (min-width: 600px) and (max-width: 900px) {
+  #kit-root .a-play[data-side="bottom"] { gap: 10px; padding: 10px 14px max(10px, env(safe-area-inset-bottom)); }
+  #kit-root .ma-wrap { outline: 2px dashed rgba(255, 250, 235, .42); outline-offset: -17px; gap: 10px; }
+  #kit-root .ma-pic { width: calc(var(--w) - 20px); }
+}
+
+/* スマホ：ふちを細く。上下の空きが布の面になる */
+@media (max-width: 599px) {
+  #kit-root .ma-wrap { border-width: 6px; border-radius: 18px; gap: 8px; box-shadow: 0 2px 6px rgba(20, 30, 14, .36) inset, 0 3px 0 #6b451f, 0 8px 14px rgba(60, 35, 10, .18); }
+  #kit-root .ma-pic { width: calc(var(--w) - 10px); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 2px 0 #6b451f, 0 5px 9px rgba(20, 26, 10, .32); }
+}
+/* 90点の直し ここまで */
 </style>
 <script>
 /* 絵と名前の表（しんけいすいじゃく・これ なあに？・ことばさがし・まちがいさがし・おかいもの で使う） */

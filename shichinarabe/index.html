@@ -2128,6 +2128,56 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 #kit-root .kit-howto-nav button { width: min(100%, 240px); }
 #kit-root .kit-howto-nav button:first-child { justify-self: start; }
 /* 90点の直し ここまで */
+/* 90点の直し 2026-12-23 ここから */
+/* 2回目の直し：見る順を1本にする（①今の番と すること ②盤と手札 ③のこりの枚数 ④おわる）。面は減らさず、まとめて強弱をつける */
+
+/* 1. のこりの枚数：4枚の札を1つの木の盆にまとめ、今の番の人だけ白い札として浮かせる（箱の数を4つ→1つに） */
+#kit-root .a-seats { gap: 4px; padding: 6px; border-radius: 16px; border: 1px solid var(--kit-line-soft); background: #ece3d3; box-shadow: 0 2px 3px rgba(60, 40, 20, .1) inset, 0 1px 0 rgba(255, 255, 255, .7); }
+#kit-root .a-seat { border-radius: 11px; background: transparent; box-shadow: none; }
+#kit-root .a-seat[data-on="true"] { border-color: var(--tint); background: #fffdf8; box-shadow: 0 2px 0 rgba(120, 90, 50, .2), 0 4px 9px rgba(60, 40, 20, .12); }
+#kit-root .a-seat:not([data-on="true"]) b { font-weight: 700; }
+
+/* 2. 「ここで おわる」は一番あと：うすい緑の面のまま、平たく小さくして「パス」と競わせない */
+#kit-root .a-acts button[data-act="end"] { background: var(--kit-green-tint); border: 1.5px solid rgba(31, 81, 58, .26); box-shadow: 0 2px 0 rgba(31, 81, 58, .14); font-weight: 700; }
+#kit-root .a-acts button[data-act="end"]:active { background: #dfeae2; box-shadow: 0 1px 0 rgba(31, 81, 58, .2); }
+
+/* 3. 盤：遠いマスは静かに、置ける場所と ならんだ札だけが目に入るように */
+#kit-root .t-slot { border-color: rgba(255, 248, 230, .2); background: rgba(0, 0, 0, .07); }
+#kit-root .t-slot .sn-n { color: rgba(255, 248, 230, .28); }
+#kit-root .sn-strip { border-color: rgba(255, 248, 230, .18); color: rgba(255, 248, 230, .32); }
+
+/* 4. iPad 横：盆の中の札はゆったり、「おわる」は低く */
+@media (min-width: 901px) {
+  #kit-root .a-play:not([data-side="bottom"]) .a-seats { gap: 4px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-acts button[data-act="end"] { min-height: 50px; font-size: 16px; }
+}
+@media (min-width: 901px) and (min-height: 780px) {
+  #kit-root .a-play:not([data-side="bottom"]) .a-seat { padding: 13px 14px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-acts { gap: 12px; }
+  /* 盆を「パス」の上まで伸ばし、横の欄の空きをなくす */
+  #kit-root .a-play:not([data-side="bottom"]) .a-info { flex: 1 1 auto; max-height: 430px; }
+  #kit-root .a-play:not([data-side="bottom"]) .a-seats { height: 100%; box-sizing: border-box; grid-auto-rows: minmax(0, 1fr); }
+}
+
+/* 5. iPad 縦・スマホ：「今の番」と「すること」を、横につながった1枚の札に（左＝だれの番、右＝何をする） */
+@media (max-width: 900px) {
+  #kit-root .a-play .a-side .kit-turn { border-radius: 16px 0 0 16px; border-right: 0; box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 2px 0 rgba(120, 90, 50, .14), 0 6px 14px rgba(60, 40, 20, .08); }
+  #kit-root .a-play .a-side .kit-hint { margin-left: -10px; border-radius: 0 16px 16px 0; border: 1px solid var(--kit-line-soft); border-left: 1px dashed rgba(120, 90, 50, .32); }
+  #kit-root .a-seats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  #kit-root .a-seats { gap: 6px 8px; padding: 7px; }
+  #kit-root .a-seat { padding: 9px 14px; }
+  #kit-root .a-play .a-side .a-acts button[data-act="end"] { font-size: 18px; }
+}
+@media (max-width: 599px) {
+  #kit-root .a-play .a-side .kit-turn { border-radius: 12px 0 0 12px; }
+  #kit-root .a-play .a-side .kit-hint { margin-left: -7px; border-radius: 0 12px 12px 0; }
+  #kit-root .a-seats { gap: 3px 5px; padding: 4px; border-radius: 12px; }
+  #kit-root .a-seat { border-radius: 9px; }
+  #kit-root .a-play .a-side .a-acts button[data-act="end"] { font-size: 15px; }
+}
+/* 90点の直し ここまで */
 </style>
 <script id="logic">
 (() => {

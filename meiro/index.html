@@ -2148,6 +2148,13 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
   #kit-root .a-play .a-side .a-acts button { min-height: 46px; }
 }
 /* 90点の直し ここまで */
+/* 90点の直し 2026-12-23 ここから */
+/* 2回目：かべの葉のもようを静かにして、道（明るい面）とかべ（緑の面）をひと目で見分けられるようにする。
+   盤の上にうすい膜を1枚重ね、葉の暗い所だけを同じ緑まで持ち上げる（道・ひつじ・ほし・おうちは変えない） */
+#kit-root .me-box canvas { filter: contrast(.94) brightness(1.03) blur(.3px); }
+#kit-root .me-over::before { content: ""; position: absolute; inset: 13px; border-radius: 14px; pointer-events: none; }
+#kit-root .me-over:has(img[src*="m_sheep"])::before { background: #3f7646; mix-blend-mode: lighten; }
+/* 90点の直し ここまで */
 </style>
 <script id="logic">
 (() => {

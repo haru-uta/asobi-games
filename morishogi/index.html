@@ -2158,6 +2158,22 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
   #kit-root .a-play .a-side .a-acts button[data-act="end"] { min-height: 50px; font-size: 14px; }
 }
 /* 90点の直し ここまで */
+/* 90点の直し 2026-12-23 ここから */
+/* 2回目。ねらい：「灰色の点は何か」「次にどこを押すか」を盤の上だけで分かるようにする。
+   いま手番の人のこまだけ、ふちの点を その人の色（札の印と同じ赤・紺）で見せる＝「このこまを、点のむきへ うごかせる」。
+   あいてのこまの点は木に彫った小さな点のまま。こまを1つ えらんだら、色の点は えらんだこまだけに しぼる。 */
+#kit-root .a-play:has(.a-seat:first-child[data-on="true"]) .mo-wrap:not(:has(.sel)) .mo-p.o0 circle { fill: #c2463f; stroke: #fff6e3; stroke-width: 1.5; opacity: 1; transform: scale(.96); }
+#kit-root .a-play:has(.a-seat:last-child[data-on="true"]) .mo-wrap:not(:has(.sel)) .mo-p.o1 circle { fill: #2f5d8a; stroke: #fff6e3; stroke-width: 1.5; opacity: 1; transform: scale(.96); }
+/* 手番の人のこまは、少しだけ浮かせて「押せる」と見せる（動きは足さない） */
+#kit-root .a-play:has(.a-seat:first-child[data-on="true"]) .mo-wrap:not(:has(.sel)) .mo-c .mo-p.o0 { filter: drop-shadow(0 6px 4px rgba(40,22,4,.46)); }
+#kit-root .a-play:has(.a-seat:last-child[data-on="true"]) .mo-wrap:not(:has(.sel)) .mo-c .mo-p.o1 { filter: drop-shadow(0 -6px 4px rgba(40,22,4,.46)); }
+/* えらんだ こま：点は ふちから はみ出さない大きさに。うごける マス：はちみつ色の面を少し濃く、まんなかの丸を大きく */
+#kit-root .a-stage .mo-p.sel circle, #kit-root .a-stage .mo-hand button.sel .mo-p circle { transform: scale(1.04); }
+#kit-root .a-stage .mo-ok { background: rgba(255, 212, 92, .46); box-shadow: 0 0 0 1.5px rgba(80,50,10,.5), 0 0 0 5px rgba(255, 212, 92, .28); }
+#kit-root .a-stage .mo-ok::after { width: 24px; height: 24px; margin: -12px; background: #ffd45c; box-shadow: 0 0 0 2px rgba(80,50,10,.6), 0 0 0 5px rgba(255,246,227,.75); }
+/* 説明の札：次にすることが書いてあるので、紙の白に寄せて読みやすく（手番の札より一段しずか） */
+#kit-root .a-side .kit-hint { color: var(--ink); background: rgba(255, 253, 248, .72); box-shadow: 0 0 0 1px rgba(80,60,30,.12), 0 1px 3px rgba(60,40,20,.06); }
+/* 90点の直し ここまで */
 </style>
 <script id="logic">
 (() => {
