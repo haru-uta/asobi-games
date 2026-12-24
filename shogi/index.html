@@ -2160,6 +2160,35 @@ html body #kit-root .kit-result-modal .kit-result.kit-result:not(:has(.kit-resul
   html body #kit-root #board .shogi-piece-reading { min-height: 8px; font-size: 8px; }
 }
 </style>
+<style id="facing-1223">
+/* 12/23: むかいあわせ。縦に置いた iPad を、ふたりが上と下から向かい合って使う。
+   上の人の「あんない・ボタン」と「もちごま」をまるごと180度回し、下の人の案内は1段にまとめて盤の大きさを保つ。 */
+#kit-root .shogi-top-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px; width: 100%; }
+#kit-root .shogi-top-panel > .shogi-actions { grid-column: 1 / -1; }
+#kit-root .shogi-top-turn, #kit-root .shogi-top-hint { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 56px; padding: 8px 12px; box-sizing: border-box; border-left: 6px solid var(--shogi-top-color, var(--kit-green)); border-radius: var(--kit-radius-card); background: var(--kit-paper); color: var(--kit-ink); font-size: var(--kit-side-font-size, 20px); font-weight: 700; line-height: 1.3; box-shadow: 0 2px 4px rgba(60,40,20,.06), 0 10px 24px rgba(60,40,20,.08); }
+#kit-root .shogi-top-hint { border-left-color: var(--kit-green); font-weight: 600; }
+#kit-root .shogi-top-turn::before { content: ""; display: block; flex: 0 0 24px; width: 24px; height: 24px; border: 3px solid var(--shogi-top-color, var(--kit-green)); border-radius: 50%; background: var(--shogi-top-color, var(--kit-green)); box-sizing: border-box; }
+#kit-root .shogi-top-turn[data-shape="square"]::before { border-radius: 4px; }
+#kit-root .shogi-top-turn.mine, #kit-root #gameScreen.shogi-facing .kit-side .kit-turn.mine { background: #fff6df; }
+#kit-root #gameScreen.shogi-facing .shogi-board-area { grid-template-rows: auto minmax(36px, auto) minmax(0, 1fr) minmax(36px, auto); gap: 6px; }
+#kit-root #gameScreen.shogi-facing #topPanel, #kit-root #gameScreen.shogi-facing #opponentSeat { transform: rotate(180deg); }
+#kit-root #gameScreen.shogi-facing .kit-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px; }
+#kit-root #gameScreen.shogi-facing .kit-side > .kit-status { display: none; }
+#kit-root #gameScreen.shogi-facing .kit-side > .shogi-actions { grid-column: 1 / -1; }
+#kit-root #gameScreen.shogi-facing .kit-side :is(.kit-turn, .kit-hint) { min-height: 56px; padding: 8px 12px; line-height: 1.3; white-space: normal; }
+#kit-root #gameScreen.shogi-facing .shogi-actions button { min-height: 64px; }
+/* 上の人の番の「なる？」の窓と、おわりの窓の上の人むけの一言 */
+#kit-root #promotionModal.shogi-flip .kit-modal { transform: rotate(180deg); }
+#kit-root .shogi-top-result { transform: rotate(180deg); margin: 0; padding: 8px 12px; border: 2px dashed var(--kit-line, #c9b99a); border-radius: var(--kit-radius-card, 14px); color: var(--kit-ink); font-size: 24px; font-weight: 800; line-height: 1.3; text-align: center; }
+@media (min-width: 600px) and (orientation: portrait) {
+  html body #kit-root #gameScreen.shogi-facing .shogi-board-frame { width: auto; height: 100%; max-width: 100%; aspect-ratio: 1; }
+  /* 大きい iPad（幅900超）の縦でも、盤を真ん中に、上の人・下の人の案内を上下に置く1列にする */
+  html body #kit-root #gameScreen.shogi-facing.kit-game-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  html body #kit-root #gameScreen.shogi-facing .shogi-game-main { min-height: 0; }
+  html body #kit-root #gameScreen.shogi-facing .shogi-board-area { justify-self: center; width: min(100%, 860px); }
+  html body #kit-root #gameScreen.shogi-facing .kit-side { width: min(100%, 860px); justify-self: center; align-content: end; }
+}
+</style>
 </head>
 <body>
   <div id="kit-root">
@@ -2176,7 +2205,8 @@ html body #kit-root .kit-result-modal .kit-result.kit-result:not(:has(.kit-resul
     <main id="gameScreen" class="kit-game-shell hidden" aria-label="しょうぎの あそぶ がめん">
       <section class="kit-game-main shogi-game-main">
         <div class="shogi-board-area">
-          <section class="shogi-hand-seat" aria-label="あいての もちごま"><h3>あいての もちごま</h3><div id="opponentHand" class="shogi-hand-row"></div></section>
+          <section id="topPanel" class="shogi-top-panel hidden" hidden aria-label="うえの ひとの あんない"><div id="topTurn" class="shogi-top-turn" role="status" aria-live="polite"></div><div id="topHint" class="shogi-top-hint" role="status" aria-live="polite"></div><div class="shogi-actions"><button id="topUndo" class="kit-btn-secondary" type="button">ひとつ もどす</button><button id="topGiveUp" class="kit-btn-secondary" type="button">おわる</button></div></section>
+          <section id="opponentSeat" class="shogi-hand-seat" aria-label="あいての もちごま"><h3 id="opponentHandTitle">あいての もちごま</h3><div id="opponentHand" class="shogi-hand-row"></div></section>
           <div class="kit-board-frame shogi-board-frame"><div id="board" class="kit-felt shogi-board" role="grid" aria-label="9かける9の しょうぎばん"></div></div>
           <section class="shogi-hand-seat" aria-label="あなたの もちごま"><h3>あなたの もちごま</h3><div id="selfHand" class="shogi-hand-row"></div></section>
         </div>
@@ -2276,6 +2306,23 @@ html body #kit-root .kit-result-modal .kit-result.kit-result:not(:has(.kit-resul
     function playTone(){if(!settings.sound)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=520;g.gain.setValueAtTime(.04,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.12);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.12)}catch(_){}}
     function pieceText(p){return G.nameOf(p)}
     function playerStyle(owner){return owner===G.BLACK?{color:'#375a7f',shape:'circle'}:{color:'#d9773b',shape:'square'}}
+    // 12/23 むかいあわせ: ふたりで・縦に置いた iPad のときだけ、上の人（後手）に向けて案内・ボタン・もちごまを出す
+    const FACING_MQ=matchMedia('(orientation: portrait) and (min-width: 600px)');
+    const WAIT_TEXT='あいての ばんだよ。まってね。';
+    let lastHint='';
+    function facingOn(){return mode==='two'&&Boolean(settings.facing)&&FACING_MQ.matches}
+    function hint(text){lastHint=text||'';if(!state||!facingOn()){Kit.setHint(lastHint);return}if(state.turn===G.WHITE){$('topHint').textContent=lastHint;Kit.setHint(WAIT_TEXT)}else{Kit.setHint(lastHint);$('topHint').textContent=WAIT_TEXT}}
+    function renderFacing(check){
+      const on=facingOn();$('gameScreen').classList.toggle('shogi-facing',on);setVisible('topPanel',on);
+      $('opponentHandTitle').textContent=on?'あなたの もちごま':'あいての もちごま';
+      $('opponentSeat').setAttribute('aria-label',on?'うえの ひとの もちごま':'あいての もちごま');
+      const bottomTurn=document.querySelector('#gameScreen .kit-side .kit-turn');if(bottomTurn)bottomTurn.classList.toggle('mine',on&&state.turn===G.BLACK);
+      if(!on)return;
+      const style=playerStyle(state.turn),top=$('topTurn');
+      top.textContent=(state.turn===G.WHITE?'あなたの ばん':'あいての ばん')+(check?'・おうて！':'');
+      top.dataset.shape=style.shape;top.style.setProperty('--shogi-top-color',style.color);top.classList.toggle('mine',state.turn===G.WHITE);
+      $('topUndo').disabled=$('undoButton').disabled;$('topGiveUp').disabled=$('giveUpButton').disabled;
+    }
     function titleMode(){$('twoPlayerChoice').setAttribute('aria-pressed',String(mode==='two'));$('computerChoice').setAttribute('aria-pressed',String(mode==='computer'))}
     function showScreen(next){screen=next;setVisible('titleScreen',next==='title');setVisible('gameScreen',next==='game');if(next!=='game'){clearTimeout(timer);thinking=false;setVisible('promotionModal',false)}}
     function goHome(){showScreen('title');updateContinue()}
@@ -2324,26 +2371,26 @@ html body #kit-root .kit-result-modal .kit-result.kit-result:not(:has(.kit-resul
     function renderBoard(){const board=$('board');board.replaceChildren();board.classList.toggle('reading',Boolean(settings.reading));const moves=selected?getSelectedMoves():[];const targets=new Set(moves.map(m=>m.to));for(let i=0;i<81;i++){const cell=document.createElement('button');cell.type='button';cell.className='shogi-cell';cell.dataset.index=i;cell.setAttribute('role','gridcell');const p=state.board[i],canTarget=targets.has(i)&&settings.marks;cell.setAttribute('aria-label',(Math.floor(i/9)+1)+'ばんめの だん、'+(i%9+1)+'ばんめの れつ'+(p?' '+pieceText(p):canTarget?' おける ところ':''));if(canTarget)cell.classList.add('kit-target');if(selected&&!selected.drop&&selected.from===i)cell.classList.add('kit-target-selected');if(p)cell.append(createPiece(p));cell.disabled=thinking||(!targets.has(i)&&!(p&&p.owner===state.turn));cell.addEventListener('click',()=>cellClick(i));board.append(cell)}}
     function renderHands(){for(const [id,o] of [['opponentHand',G.WHITE],['selfHand',G.BLACK]]){const el=$(id);el.replaceChildren();for(const t of G.TYPES.slice(0,7)){const n=state.hands[o===G.BLACK?'black':'white'][t];if(!n)continue;const b=document.createElement('button');b.type='button';b.className='shogi-hand';if(selected&&selected.drop&&selected.type===t&&selected.owner===o)b.classList.add('kit-target-selected');b.append(document.createTextNode(G.NAMES[t]));const count=document.createElement('small');count.textContent=n;b.append(count);b.setAttribute('aria-label',G.NAMES[t]+'を '+n+'こ');b.disabled=thinking||state.turn!==o||(mode==='computer'&&o===G.WHITE);b.addEventListener('click',()=>handClick(o,t));el.append(b)}}}
     function getSelectedMoves(){if(!selected)return[];return selected.drop?G.legalMoves(state,state.turn).filter(m=>m.drop&&m.pieceType===selected.type):G.legalMoves(state,state.turn).filter(m=>!m.drop&&m.from===selected.from)}
-    function handClick(owner,type){if(thinking||state.turn!==owner||(mode==='computer'&&owner===G.WHITE))return;selected=selected&&selected.drop&&selected.type===type?null:{drop:true,type,owner};pending=null;Kit.setHint(selected?'おける ところの しるしを みてね。':'こまを えらんでね。');render()}
-    function cellClick(i){if(thinking)return;const p=state.board[i];if(selected){if(selected.drop){const m=getSelectedMoves().find(x=>x.to===i);if(m)chooseDestination(m);else if(p&&p.owner===state.turn){selected={from:i};pending=null;render()}else Kit.setHint('そこには おけないよ。')}else if(i===selected.from){selected=null;pending=null;Kit.setHint('こまを えらんでね。');render()}else{const ms=getSelectedMoves().filter(m=>m.to===i);if(ms.length){if(ms.length>1)openPromotion(ms);else chooseDestination(ms[0])}else if(p&&p.owner===state.turn){selected={from:i};pending=null;render()}else Kit.setHint('そのこまは いま うごかせないよ。')}}else if(p&&p.owner===state.turn&&(mode==='two'||state.turn===G.BLACK)){selected={from:i};Kit.setHint('きんの しるしを おしてね。');render()}}
-    function chooseDestination(m){if(matchMedia('(max-width: 600px)').matches&&pending!==m.to){pending=m.to;Kit.setHint('もういちど おすと おきます。');render();return}execute(m)}
-    function openPromotion(ms){promotionMove={plain:ms.find(m=>!m.promote),promote:ms.find(m=>m.promote)};setVisible('promotionModal',true);$('promoteYes').focus()}
+    function handClick(owner,type){if(thinking||state.turn!==owner||(mode==='computer'&&owner===G.WHITE))return;selected=selected&&selected.drop&&selected.type===type?null:{drop:true,type,owner};pending=null;hint(selected?'おける ところの しるしを みてね。':'こまを えらんでね。');render()}
+    function cellClick(i){if(thinking)return;const p=state.board[i];if(selected){if(selected.drop){const m=getSelectedMoves().find(x=>x.to===i);if(m)chooseDestination(m);else if(p&&p.owner===state.turn){selected={from:i};pending=null;render()}else hint('そこには おけないよ。')}else if(i===selected.from){selected=null;pending=null;hint('こまを えらんでね。');render()}else{const ms=getSelectedMoves().filter(m=>m.to===i);if(ms.length){if(ms.length>1)openPromotion(ms);else chooseDestination(ms[0])}else if(p&&p.owner===state.turn){selected={from:i};pending=null;render()}else hint('そのこまは いま うごかせないよ。')}}else if(p&&p.owner===state.turn&&(mode==='two'||state.turn===G.BLACK)){selected={from:i};hint('きんの しるしを おしてね。');render()}}
+    function chooseDestination(m){if(matchMedia('(max-width: 600px)').matches&&pending!==m.to){pending=m.to;hint('もういちど おすと おきます。');render();return}execute(m)}
+    function openPromotion(ms){promotionMove={plain:ms.find(m=>!m.promote),promote:ms.find(m=>m.promote)};$('promotionModal').classList.toggle('shogi-flip',facingOn()&&state.turn===G.WHITE);setVisible('promotionModal',true);$('promoteYes').focus()}
     function closePromotion(){setVisible('promotionModal',false);promotionMove=null}
-    function execute(m){closePromotion();pending=null;const result=G.applyMove(state,m);if(!result.valid){Kit.setHint(result.reason);return}past.push(state);state=result.state;selected=null;playTone();saveProgress();const end=G.gameResult(state);if(end){showResult(end);return}render()}
+    function execute(m){closePromotion();pending=null;const result=G.applyMove(state,m);if(!result.valid){hint(result.reason);return}past.push(state);state=result.state;selected=null;playTone();saveProgress();const end=G.gameResult(state);if(end){showResult(end);return}render()}
     function computerTurn(){if(!state||mode!=='computer'||state.turn!==G.WHITE){thinking=false;render();return}const move=G.chooseComputerMove(state,difficulty,rng);thinking=false;if(move){const result=G.applyMove(state,move);if(result.valid){past.push(state);state=result.state;playTone()}}const end=G.gameResult(state);if(end){showResult(end);return}saveProgress();render()}
-    function render(){if(!state)return;renderBoard();renderHands();$('moveCount').textContent=state.ply;$('checkState').textContent=G.isInCheck(state,state.turn)?'おうて':'―';const style=playerStyle(state.turn);const label=state.turn===G.BLACK?'あなたの ばん':mode==='computer'?'コンピューターの ばん':'あいての ばん';Kit.setTurn({label,color:style.color,shape:style.shape});const human=mode==='two'||state.turn===G.BLACK;Kit.setHint(thinking?'コンピューターが うごくよ。':human?(selected?'きんの しるしを おしてね。':'こまを えらんでね。'):'コンピューターが うごくよ。');$('undoButton').disabled=!past.length||thinking;$('giveUpButton').disabled=thinking;saveProgress();if(!human&&!thinking){thinking=true;Kit.setHint('コンピューターが うごくよ。');renderBoard();timer=setTimeout(computerTurn,reduced()?0:220)}}
+    function render(){if(!state)return;renderBoard();renderHands();$('moveCount').textContent=state.ply;const check=G.isInCheck(state,state.turn);$('checkState').textContent=check?'おうて':'―';const style=playerStyle(state.turn);const label=(state.turn===G.BLACK?'あなたの ばん':mode==='computer'?'コンピューターの ばん':'あいての ばん')+(facingOn()&&check?'・おうて！':'');Kit.setTurn({label,color:style.color,shape:style.shape});const human=mode==='two'||state.turn===G.BLACK;hint(thinking?'コンピューターが うごくよ。':human?(selected?'きんの しるしを おしてね。':'こまを えらんでね。'):'コンピューターが うごくよ。');$('undoButton').disabled=!past.length||thinking;$('giveUpButton').disabled=thinking;renderFacing(check);saveProgress();if(!human&&!thinking){thinking=true;hint('コンピューターが うごくよ。');renderBoard();timer=setTimeout(computerTurn,reduced()?0:220)}}
     function materialCount(owner){const hand=state.hands[owner===G.BLACK?'black':'white'];return state.board.filter(p=>p&&p.owner===owner).length+G.TYPES.slice(0,7).reduce((sum,t)=>sum+hand[t],0)}
     function showResult(result,early=false){
       thinking=false;clearTimeout(timer);
       const winner=early?null:(result==='black'?G.BLACK:result==='white'?G.WHITE:null);
-      const winnerName=winner===G.BLACK?'あなた':winner===G.WHITE?'あいて':'';
+      const winnerName=winner===G.BLACK?'あなた':winner===G.WHITE?'あいて':'';const facing=facingOn();
       const cardValue=owner=>early?'よく がんばった':winner===null?'ひきわけ':winner===owner?'おうを つんだ':'よく がんばった';
-      Kit.showResult({headline:early?'とちゅうで おわり':winner?winnerName+'の かち':'ひきわけ',lines:[early?'また つづきから あそべるよ。':state.ply+'て すすんだよ。',G.isSennichite(state)?'せんにちてだよ。':''].filter(Boolean),figure:()=>makeResultBoard(state),scores:[{label:'あなた',value:cardValue(G.BLACK),color:playerStyle(G.BLACK).color,shape:playerStyle(G.BLACK).shape,winner:winner===G.BLACK},{label:'あいて',value:cardValue(G.WHITE),color:playerStyle(G.WHITE).color,shape:playerStyle(G.WHITE).shape,winner:winner===G.WHITE}],primary:{label:'もういちど あそぶ',onClick:makeStart},secondary:{label:'さいしょの がめんへ',onClick:goHome}});saveProgress(true)
+      Kit.showResult({headline:early?'とちゅうで おわり':winner?winnerName+'の かち':'ひきわけ',lines:[early?'また つづきから あそべるよ。':state.ply+'て すすんだよ。',G.isSennichite(state)?'せんにちてだよ。':''].filter(Boolean),figure:()=>makeResultBoard(state),scores:[{label:facing?'したの ひと':'あなた',value:cardValue(G.BLACK),color:playerStyle(G.BLACK).color,shape:playerStyle(G.BLACK).shape,winner:winner===G.BLACK},{label:facing?'うえの ひと':'あいて',value:cardValue(G.WHITE),color:playerStyle(G.WHITE).color,shape:playerStyle(G.WHITE).shape,winner:winner===G.WHITE}],primary:{label:'もういちど あそぶ',onClick:makeStart},secondary:{label:'さいしょの がめんへ',onClick:goHome}});if(facing){const box=document.querySelector('.kit-result-modal .kit-result');if(box&&!box.querySelector('.shogi-top-result')){const t=document.createElement('p');t.className='shogi-top-result';t.textContent=early?'とちゅうで おわり。また つづきから あそべるよ。':winner===G.WHITE?'あなたの かち！ おうを つんだよ。':winner===G.BLACK?'あいての かち。よく がんばったね。':'ひきわけ。よく がんばったね。';box.prepend(t)}}saveProgress(!early)
     }
-    function saveProgress(clear){if(clear){try{localStorage.removeItem(PROGRESS_KEY)}catch(_){}return}if(state)save(PROGRESS_KEY,{state})}
-    function undo(){if(thinking||!past.length)return;state=past.pop();selected=null;pending=null;if(mode==='computer'&&past.length)state=past.pop();Kit.setHint('ひとつ もどしたよ。');saveProgress();render()}
-    function continueGame(){const progress=load(PROGRESS_KEY,null);if(!progress||!progress.state||!Array.isArray(progress.state.board))return;state=progress.state;past=[];showScreen('game');render()}
-    $('twoPlayerChoice').addEventListener('click',()=>{mode='two';titleMode()});$('computerChoice').addEventListener('click',()=>{mode='computer';titleMode()});$('startButton').addEventListener('click',makeStart);$('howtoButton').addEventListener('click',()=>Kit.openHowto(0));$('continueButton').addEventListener('click',continueGame);$('undoButton').addEventListener('click',undo);$('giveUpButton').addEventListener('click',()=>showResult('early',true));$('promoteYes').addEventListener('click',()=>promotionMove&&execute(promotionMove.promote));$('promoteNo').addEventListener('click',()=>promotionMove&&execute(promotionMove.plain));
+    function saveProgress(clear){if(clear){try{localStorage.removeItem(PROGRESS_KEY)}catch(_){}return}if(state)save(PROGRESS_KEY,{state,mode,difficulty})}
+    function undo(){if(thinking||!past.length)return;state=past.pop();selected=null;pending=null;if(mode==='computer'&&past.length)state=past.pop();hint('ひとつ もどしたよ。');saveProgress();render()}
+    function continueGame(){const progress=load(PROGRESS_KEY,null);if(!progress||!progress.state||!Array.isArray(progress.state.board))return;state=progress.state;if(progress.mode==='two'||progress.mode==='computer'){mode=progress.mode;titleMode()}past=[];selected=null;pending=null;thinking=false;showScreen('game');render()}
+    $('twoPlayerChoice').addEventListener('click',()=>{mode='two';titleMode()});$('computerChoice').addEventListener('click',()=>{mode='computer';titleMode()});$('startButton').addEventListener('click',makeStart);$('howtoButton').addEventListener('click',()=>Kit.openHowto(0));$('continueButton').addEventListener('click',continueGame);$('undoButton').addEventListener('click',undo);$('giveUpButton').addEventListener('click',()=>showResult('early',true));$('promoteYes').addEventListener('click',()=>promotionMove&&execute(promotionMove.promote));$('promoteNo').addEventListener('click',()=>promotionMove&&execute(promotionMove.plain));$('topUndo').addEventListener('click',undo);$('topGiveUp').addEventListener('click',()=>showResult('early',true));const onTurnPhone=()=>{if(state&&screen==='game')render()};if(FACING_MQ.addEventListener)FACING_MQ.addEventListener('change',onTurnPhone);else if(FACING_MQ.addListener)FACING_MQ.addListener(onTurnPhone);if(settings.facingV!==2){settings.facing=true;settings.facingV=2;saveSettings()}
     mountKit();
   })();
   </script>

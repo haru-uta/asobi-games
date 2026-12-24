@@ -686,6 +686,37 @@ button:active:not([disabled]),#touch .tbtn.on,.card:active{
 .result .rt tr.me{height:44px;font-weight:800;background:#F2B300!important}
 .result .rt tr.me td{background:#F2B300!important;font-weight:800;font-size:18px!important}
 .result .btnrow .big{height:60px;min-height:60px}
+
+/* ===== あそぶ版の仕上げ（2026-12-23）：iPad の横で遊びながら測った切れ・重なりの直し ===== */
+/* レース上部：順位の箱を「一時停止」の下・地図の左へ（古い body.touchui の top:46px が勝って重なっていた） */
+body.touchui .hp .place{top:calc(110px + env(safe-area-inset-top,0px))!important;bottom:auto!important;right:calc(160px + env(safe-area-inset-right,0px))!important}
+/* 名前・LAP・タイムの3行が56pxの枠からはみ出していた。高さは中身に合わせる */
+.hp .lap{height:auto!important;min-height:56px;line-height:1.1}
+.hp .lap .who{margin-bottom:2px}
+.hp .lap small{margin-top:4px;line-height:1.15}
+#select .card .tr{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-align:center}
+#podium{padding-top:calc(80px + env(safe-area-inset-top,0px))!important}
+/* キャラ選び：かくしキャラの「なかまになる条件」が「…」で切れて読めなかった。折り返して全部見せる */
+#select .card.locked .kd{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:15px!important;line-height:1.3;text-align:center}
+/* ガレージ：右上の「音」ボタンが「2P のマシン」にかぶっていた。板を音ボタンの下から始める */
+#garage{padding-top:calc(80px + env(safe-area-inset-top,0px))!important}
+.paints button{min-width:44px;min-height:44px}
+.buy{min-height:44px}
+/* レースのけっか：iPad の横（高さ900px以下）で8人目（多くは自分）と賞金の行がボタンの下に隠れていた */
+@media (max-height:900px){
+  .result h2{font-size:clamp(28px,4vw,40px)!important;margin-bottom:0}
+  .result .sub2{font-size:16px!important;margin-bottom:4px!important}
+  .result .rt tr,.result .rt tr.me{height:36px!important}
+  .result .rt td{padding:3px 8px!important;font-size:17px!important}
+  .result .rt td.num,.result .rt tr.me td{font-size:17px!important}
+  .result .rt td:first-child{font-size:21px!important}
+  .result .rt th{font-size:14px!important;padding:2px 8px!important}
+  .result .rt .face{width:28px!important;height:28px!important}
+  .result .earn{margin-top:4px}
+  .result .btnrow{margin-top:6px!important;padding-top:6px!important}
+  .result .btnrow .big{height:56px!important;min-height:56px!important;min-width:200px!important}
+}
+.result .rt tr.me{scroll-margin-bottom:150px}
 </style>
 
 <canvas id="gl"></canvas>
@@ -2410,6 +2441,7 @@ function finishRace(){
     else btn('ひょうしょうしきへ','gold',toPodium).focus();btn('タイトルへ','',toTitle)}
   else{btn('もういちど','red',()=>startRace(G.course)).focus();btn('コースをえらぶ','',()=>{clearRace();toCourseSel()});btn('ガレージ','gold',()=>{clearRace();toGarage()});btn('タイトルへ','',toTitle)}
   showOnly('result');musicStop();MUS.tempo=1;sfx('coin');
+  {const me=tb.querySelector('tr.me');if(me)try{me.scrollIntoView({block:'nearest'})}catch(e){}}   // 自分の行がいつも見えるように
 }
 
 // ================= podium
@@ -2466,7 +2498,7 @@ function toGarage(){G.state='garage';enginesOff();musicStop();$('#hud').hidden=t
     const ringM=new THREE.MeshBasicMaterial({color:0xffc832});ringM.color.multiplyScalar(2.2);const ring=new THREE.Mesh(new THREE.TorusGeometry(7,.14,8,96),ringM);ring.rotation.x=Math.PI/2;s.add(ring);
     const grid=new THREE.GridHelper(80,40,0x3a6aa8,0x24406e);grid.position.y=-.6;s.add(grid);
     GAR.scene=s;GAR.cam=new THREE.PerspectiveCamera(36,innerWidth/VIH(),.1,300)}
-  GAR.p=0;GAR.char=SAVE.players[0].pick||0;setSplit(false);applyLook('garage');showOnly('garage');drawGarage();$('#gBack').focus()}
+  GAR.p=0;GAR.char=SAVE.players[0].pick||0;setSplit(false);applyLook('garage');showOnly('garage');drawGarage();try{$('#gBack').focus({preventScroll:true})}catch(e){$('#gBack').focus()}$('#garage .gpanel').scrollTop=0}
 function garageModel(){if(GAR.model)disposeObj(GAR.model.root);const sv=SAVE.players[GAR.p];const c=CHARS[GAR.char];GAR.model=buildRacerMesh(c,sv.paint!=null?sv.paint:c.kart,sv.upg);GAR.scene.add(GAR.model.root)}
 function drawGarage(){
   const sv=SAVE.players[GAR.p];
@@ -2616,7 +2648,7 @@ function setPause(p){G.paused=p;$('#pause').hidden=!p;clearInput();if(!p&&docume
 // buttons
 $('#b1p').onclick=()=>{audioInit();goFull();toModeSel(1)};$('#b2p').onclick=()=>{audioInit();goFull();toModeSel(2)};$('#bgar').onclick=()=>{audioInit();goFull();toGarage()};
 $('#rotate').addEventListener('pointerdown',()=>goFull());
-$('#bhow').onclick=()=>{audioInit();showOnly('howto');$('#howBack').focus()};$('#howBack').onclick=()=>{showOnly('title');$('#bhow').focus()};
+$('#bhow').onclick=()=>{audioInit();showOnly('howto');try{$('#howBack').focus({preventScroll:true})}catch(e){$('#howBack').focus()}$('#howto').scrollTop=0};$('#howBack').onclick=()=>{showOnly('title');$('#bhow').focus()};
 $('#mGP').onclick=()=>toSelect('gp');$('#mGP2').onclick=()=>toSelect('gp2');$('#mGP3').onclick=()=>toSelect('gp3');$('#mOne').onclick=()=>toSelect('one');$('#modeBack').onclick=()=>{showOnly('title');$('#b1p').focus()};
 $('#selBack').onclick=()=>toModeSel(G.mode);$('#selGo').onclick=selGo;$('#courseBack').onclick=()=>toSelect('one');
 $('#pResume').onclick=()=>setPause(false);$('#pRetry').onclick=()=>{$('#pause').hidden=true;if(G.gp){/* keep points as before this race */}startRace(G.course)};$('#pQuit').onclick=()=>{G.paused=false;toTitle()};
